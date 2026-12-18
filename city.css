@@ -1,0 +1,60 @@
+.cityTitle{letter-spacing:.1px;font-size:19px;font-weight:800;color:#073f49}
+.citizen,.cityScene{position:relative;height:clamp(168px,46vw,213px);border-radius:23px;overflow:hidden;background:linear-gradient(116deg,#005b62 25%,#087f87 85%);color:white;box-shadow:0 11px 22px -7px #004c6638}
+.skyline{position:absolute;right:0;bottom:0;height:100%;width:auto;max-width:none}
+.cardText,.hello{position:absolute;top:13%;left:6%}
+.cardText h1,.launch .hello h1{font-size:clamp(22px,6.4vw,34px);line-height:1.32;margin:9px 0 3px;font-weight:750;letter-spacing:.04em;color:#fff}
+.cardText>span,.hello small{font-size:12px;letter-spacing:.05em;color:#ddfcf8}
+.cardOwner,.simlabel,.hello span,.enter{display:inline-flex;align-items:center;gap:5px}
+.simlabel,.hello span{font-size:11px;font-weight:600;border-radius:20px;color:#fff5bf;border:1px solid #ffeab266;background:#09373722;padding:3px 8px}
+.cardOwner{position:absolute;bottom:10%;left:6%;font-size:14px;gap:7px;text-shadow:0 1px 2px #1239}
+.cardOwner .avatar{width:25px;height:25px;border:1px solid #ffffff99;border-radius:50%}
+.coop{margin-top:16px;padding:14px 14px 7px}
+.entry{display:flex;text-align:left;width:100%;gap:12px;min-height:70px}
+.entry strong{font-size:19px}
+.entry small{margin-top:4px;font-size:12px;font-weight:450}
+.enter{background:#00796c;color:white;border-radius:26px;padding:10px 11px 10px 15px;font-size:14px;gap:1px}
+.coopart{width:65px;height:63px;background:#d8f5ee;border-radius:20px;position:relative;overflow:hidden;flex:none}
+.coopart .swim{position:absolute;bottom:-2px;width:89px;right:-10px}
+.coop .notice{margin:11px 0 9px;padding:11px 12px;background:#eaf7f2;border-radius:14px}
+.coop .notice .ico{height:33px;width:33px;border-radius:11px}
+.smallgrid{display:flex;align-items:stretch;justify-content:space-around;border-top:1px solid #e9efed;margin:11px 0 0}
+.smallgrid button{flex-direction:column;gap:6px;padding:12px 0 5px;font-size:13px;flex:1}
+.smallgrid svg{color:#00776b}
+.places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.places button{background:white;border-radius:16px;display:block;overflow:hidden;text-align:left;box-shadow:0 2px 8px #1232;padding-bottom:10px;white-space:normal}
+.places strong,.places small{display:block;margin:0 12px}
+.places strong{font-size:15px;margin-top:9px}
+.places small{font-size:12px;font-weight:400;margin-top:2px}
+.placeart{display:block;width:100%}
+dialog .placeart{border-radius:17px;max-height:184px;background:#e4f5f1}
+.placeTitle{margin-top:17px}
+.sandboxlabel{font-size:12px;text-align:center;color:var(--muted);margin:19px 0 0}
+.blip{position:absolute;width:8px;height:8px;border-radius:50%;background:#fa6740;top:4px;left:calc(50% + 8px)}
+.rail .blip{left:auto;right:16px;top:18px}
+.inIco{width:40px;height:40px;border-radius:15px;background:#e6f6f1;display:grid;place-items:center;flex:none;color:var(--green)}
+.msgRow .text{font-size:14px!important;font-weight:500!important;margin:5px 0}
+.msgRow small{display:block;max-width:100%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.moduleTitle{display:flex;gap:10px;align-items:center}
+.moduleTitle button{font-size:14px;color:var(--green);gap:0}
+.moduleTitle b{font-size:18px}
+.rail .cityTitle{padding:0;gap:8px;min-height:34px;font-size:20px}
+.rail .moduleTag{font-size:12px;display:flex;align-items:center;gap:6px;background:#edf6f4;border-radius:9px;padding:9px;color:#006456;margin:-6px 0 6px}
+.deskCode{display:none}
+.tutorialSky{width:100%;height:158px;position:relative;overflow:hidden;background:#095f65}.tutorial .tutorialSky svg.skyline{height:100%;width:auto;max-width:none;right:0;bottom:0}
+.tutorialSky .tourBadge{position:absolute;top:32px;left:18px;display:grid;gap:7px;color:white;text-shadow:0 1px 4px #07434f66;font-weight:650;font-size:18px}
+.launch .hello small{color:#fff4da}.launch .hello h1{margin-top:6px}
+.launch .cityScene .hello{top:13%}
+.skyline{mask-image:linear-gradient(to right,transparent 0,#000 24%)}
+.moduleTitle+div .smava{max-width:39vw;overflow:hidden}
+.moduleTitle+div .smava svg{flex:none}
+.launch .cityScene{margin:16px auto 14px;height:clamp(145px,41vw,196px);box-shadow:none}
+.launch .launchbrand .cityTitle{font-size:21px}
+.launch .auth{padding:20px}
+.launch .hello{top:17%;left:6%}
+.launch .hello h1{font-size:clamp(25px,7vw,36px);margin:9px 0 3px}
+.launch .under{margin-top:14px}
+.launch .hint{color:#86521d}
+@media(max-width:370px){.coop{padding:10px 11px 6px}.entry{gap:8px}.coopart{width:50px;height:53px;border-radius:16px}.coopart .swim{width:75px}.entry strong{font-size:17px}.entry small{font-size:11px}.enter{padding:9px 7px 9px 10px;font-size:13px}.cardText>span,.hello small{font-size:11px}.cardText h1{font-size:21px}.places strong,.places small{margin-left:8px}.moduleTitle{gap:6px}.moduleTitle b{font-size:16px}.moduleTitle button{font-size:13px}.cityTitle{font-size:18px}.cardOwner{bottom:8%}.citizen{height:153px}}
+@media(min-width:500px){.citizen,.cityScene{height:218px}.cardText,.hello{left:5%}.cardText>span,.hello small{font-size:14px}.skyline{mask-image:linear-gradient(to right,transparent 0,#000 24%)}.skyline:only-child{mask-image:none}.entry{gap:14px}.coop{padding:18px 19px 10px}.places button{border-radius:19px}.entry strong{font-size:21px}.places small{font-size:13px}.places strong{font-size:16px}}
+@media(min-width:960px){.launch .cityScene{height:225px;margin:28px 0 16px}.launch .launchbrand .cityTitle{font-size:28px}.launch .hello{top:20%}.deskCode{display:flex;gap:16px;align-items:center}.deskCode img{width:95px;border-radius:12px}.deskCode b{font-size:16px}.deskCode small{margin-top:5px;font-size:13px}.launch .auth{padding:34px}.launch .under{margin:0}.launch .launchbrand{max-width:482px}.cityTitle{font-size:21px}}
+@media(min-width:371px) and (max-width:499px){.citizen{height:clamp(168px,46vw,205px)}}
