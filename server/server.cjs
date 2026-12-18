@@ -1,11 +1,11 @@
 'use strict';
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{promisify}=require('node:util'),{DatabaseSync}=require('node:sqlite');
-const compile=(fn)=>fs.readFileSync(path.join(__dirname,fn),'utf8');
+const compile=(fn)=>fs.readFileSync(path.join(__dirname,'..',['core.js','support.js'].includes(fn)?'core':'web',fn),'utf8');
 const core=new Function(compile('core.js')+'\n'+compile('support.js')+'\nreturn {users,valid,newDB,doAction,settleDue,subset,auditAll,words,points,canpay,move,topics,chatReply}')();
 const {users,valid,newDB,doAction,settleDue,subset,auditAll}=core;
 const salt=()=>crypto.randomBytes(24).toString('hex'),hash=v=>crypto.createHash('sha256').update(v).digest('hex');
 const derive=promisify(crypto.scrypt);
-const db=new DatabaseSync(process.env.SAIG13_DB||path.join(__dirname,'private.db'));
+const db=new DatabaseSync(process.env.SAIG13_DB||path.join(__dirname,'..','private.db'));
 db.exec('PRAGMA journal_mode=WAL;PRAGMA synchronous=FULL;PRAGMA busy_timeout=3000;PRAGMA foreign_keys=ON;');
 db.exec('CREATE TABLE IF NOT EXISTS user(id INTEGER PRIMARY KEY, login TEXT NOT NULL UNIQUE, nick TEXT NOT NULL, salt TEXT NOT NULL, digest TEXT NOT NULL, tutorial INTEGER DEFAULT 0, created INTEGER);'+
 'CREATE TABLE IF NOT EXISTS session(id TEXT PRIMARY KEY, uid INTEGER, expires INTEGER);'+
@@ -244,13 +244,13 @@ const web=http.createServer(async(req,res)=>{
  if(!prod&&req.method==='GET'&&['/saig/13/live.html','/saig/13/qr.js','/saig/13/admin.html'].includes(req.url)){
   res.setHeader('Content-Type',req.url.endsWith('.js')?'text/javascript;charset=utf-8':'text/html;charset=utf-8');return res.end(compile(path.basename(req.url)))
  }
- if(!prod&&req.method==='GET'&&req.url==='/saig/13/phone.png'){res.setHeader('Content-Type','image/png');return res.end(fs.readFileSync(path.join(__dirname,'phone.png')))}
+ if(!prod&&req.method==='GET'&&req.url==='/saig/13/phone.png'){res.setHeader('Content-Type','image/png');return res.end(fs.readFileSync(path.join(__dirname,'..','web','phone.png')))}
  if(!prod&&req.method==='GET'&&/^\/saig\/13\/step-[1-5]\.png$/.test(req.url)){
   const file=path.basename(req.url);
-  for(const f of [path.join(__dirname,file),path.join(__dirname,'..','05-关键截图',file)])if(fs.existsSync(f)){res.setHeader('Content-Type','image/png');return res.end(fs.readFileSync(f))}
+  for(const f of [path.join(__dirname,'..','web',file),path.join(__dirname,'..','docs',file)])if(fs.existsSync(f)){res.setHeader('Content-Type','image/png');return res.end(fs.readFileSync(f))}
  }
  if(!prod&&req.method==='GET'&&['/saig/13/small.png','/saig/13/app.png','/saig/13/app.webmanifest','/saig/13/guide.pdf','/saig/13/flow.pdf'].includes(req.url)){
-  const f=path.join(__dirname,path.basename(req.url));if(fs.existsSync(f)){res.setHeader('Content-Type',f.endsWith('.png')?'image/png':f.endsWith('.pdf')?'application/pdf':'application/manifest+json');return res.end(fs.readFileSync(f))}
+  const n=path.basename(req.url),f=path.join(__dirname,'..',n.endsWith('.pdf')?'docs':'web',n);if(fs.existsSync(f)){res.setHeader('Content-Type',f.endsWith('.png')?'image/png':f.endsWith('.pdf')?'application/pdf':'application/manifest+json');return res.end(fs.readFileSync(f))}
  }
  if(!prod&&req.method==='GET'&&['/saig/13/','/saig/13/index.html'].includes(req.url.split('?')[0])){
   res.setHeader('Content-Type','text/html;charset=utf-8');return res.end(compile('index.html'))

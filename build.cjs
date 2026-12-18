@@ -1,7 +1,8 @@
 'use strict'
 const fs=require('node:fs'),path=require('node:path')
 process.chdir(__dirname)
-const read=n=>fs.readFileSync(n.startsWith('city/')?n.slice(5):n,'utf8')
+// 源文件位置：kit/ 派单组件，core/ 结算规则（前后端共用），其余在 web/
+const read=n=>{n=n.replace('city/','');return fs.readFileSync(n.startsWith('kit/')?n:['core.js','support.js'].includes(n)?'core/'+n:'web/'+n,'utf8')}
 function unique(s,k){
  const j=s.indexOf(k)
  if(j<0||j!==s.lastIndexOf(k))throw Error('Missing or duplicate '+k)
@@ -50,5 +51,5 @@ html=once(html,'/*CITY*/',['city/city.css','city/plus.css','city/travel.css'].ma
 html=once(html,'/*JS*/',app)
 html=html.split('href="./').join('href="/saig/13/').split('src="./').join('src="/saig/13/')
 if(html.includes('\uFFFD')||app.includes('</script>'))throw Error('bad output')
-fs.writeFileSync('index.html',html,'utf8')
+fs.writeFileSync('web/index.html',html,'utf8')
 console.log('one page',Buffer.byteLength(html))

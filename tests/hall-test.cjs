@@ -4,7 +4,7 @@ const assert=require('node:assert/strict'), crypto=require('node:crypto')
 const {once}=require('node:events')
 process.env.SAIG13_DB=':memory:'
 process.env.PORT='0'
-const web=require('./server.cjs')
+const web=require('../server/server.cjs')
 async function test(){
  if(!web.listening)await once(web,'listening')
  const url='http://127.0.0.1:'+web.address().port+'/saig/13/api'

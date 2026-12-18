@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 process.chdir(__dirname);
-const {doAction,settleDue,auditAll,newDB,seed,subset,remain,respond}=new Function(['core.js','support.js'].map(f=>fs.readFileSync(f,'utf8')).join('\n')+';return {doAction,settleDue,auditAll,newDB,seed,subset,remain,respond}')();
+const {doAction,settleDue,auditAll,newDB,seed,subset,remain,respond}=new Function(['core.js','support.js'].map(f=>fs.readFileSync('../core/'+f,'utf8')).join('\n')+';return {doAction,settleDue,auditAll,newDB,seed,subset,remain,respond}')();
 const start=Date.parse('2026-12-18T10:00:00+08:00');
 let t=start,s=newDB();
 function action(u,type,q={}){const r=doAction(s,u,{type,...q},t++);assert(auditAll(s).ok);return r}

@@ -2,5 +2,10 @@
   "name":"tt13-campus",
   "version":"1.0.0",
   "private":true,
+  "scripts":{
+    "build":"node build.cjs",
+    "test":"node tests/test.cjs && node tests/hall-test.cjs",
+    "start":"node server/local.cjs"
+  },
   "dependencies":{"web-push":"4.0.0"}
 }
