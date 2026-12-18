@@ -2,10 +2,10 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f3f6fb"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; manifest-src 'self'; form-action 'none'; base-uri 'none'">
-<meta name="apple-mobile-web-app-title" content="青年卡沙盒"><meta name="mobile-web-app-capable" content="yes">
-<link rel="manifest" href="./app.webmanifest"><link rel="icon" href="./app.png"><link rel="apple-touch-icon" href="./app.png">
-<title>武汉市青年卡 · 豚豚互助 | 比赛沙盒</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; worker-src 'self'; connect-src 'self'; img-src 'self' data:; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="apple-mobile-web-app-title" content="武汉青年卡"><meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/saig/13/mobile/mobile.webmanifest"><link rel="icon" href="/saig/13/app.png"><link rel="apple-touch-icon" href="/saig/13/app.png">
+<title>武汉市青年卡 · 豚豚互助</title>
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#102f33;--green:#007969;--line:#e3ece9;--muted:#577272;--paper:#f2f7f5;--light:#e6f6ef;--bar:calc(72px + env(safe-area-inset-bottom));--pad:16px}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
@@ -85,8 +85,10 @@ dialog .placeart{border-radius:17px;max-height:184px;background:#e4f5f1}
 @media(min-width:500px){.citizen,.cityScene{height:218px}.cardText,.hello{left:5%}.cardText>span,.hello small{font-size:14px}.skyline{mask-image:linear-gradient(to right,transparent 0,#000 24%)}.skyline:only-child{mask-image:none}.entry{gap:14px}.coop{padding:18px 19px 10px}.places button{border-radius:19px}.entry strong{font-size:21px}.places small{font-size:13px}.places strong{font-size:16px}}
 @media(min-width:960px){.launch .cityScene{height:225px;margin:28px 0 16px}.launch .launchbrand .cityTitle{font-size:28px}.launch .hello{top:20%}.deskCode{display:flex;gap:16px;align-items:center}.deskCode img{width:95px;border-radius:12px}.deskCode b{font-size:16px}.deskCode small{margin-top:5px;font-size:13px}.launch .auth{padding:34px}.launch .under{margin:0}.launch .launchbrand{max-width:482px}.cityTitle{font-size:21px}}
 @media(min-width:371px) and (max-width:499px){.citizen{height:clamp(168px,46vw,205px)}}
+
 .staffHero{background:linear-gradient(118deg,#005559,#008273);color:white;padding:22px;border-radius:22px;margin-bottom:16px}.staffNumbers{display:flex;gap:15px;margin-top:20px}.staffNumbers>div{flex:1}.staffNumbers strong{font-size:27px}.staffNumbers small{color:#c9f4eb}.lineBtn{color:#fff;border:1px solid #8dd4c5;padding:6px 16px;border-radius:16px}.staff .tabs{display:flex;justify-content:space-between;gap:5px}.staff .tabs button{flex:1}.ticket .mini{margin-top:10px}.staff .menu b{display:block;text-align:left}.staff .menu small{text-align:left}.staff .menu .grow{display:flex;align-items:start;flex-direction:column;line-height:1.15;gap:3px}.staff .menu .grow small{margin-top:-9px}.magic{background:linear-gradient(110deg,#ebf2ff,#e5edfc);margin:12px 0;color:#1d4980}.magic .sound{width:42px;height:42px;background:white;border-radius:13px;display:grid;place-items:center}.magic small{color:#526e96}.planIntro{display:flex;align-items:center;gap:11px;margin-bottom:14px}.planIntro small{margin:3px 0}.lastLine{background:#007569;color:#fff;padding:11px 15px;max-width:85%;width:fit-content;border-radius:18px 18px 5px 18px;margin:12px 0 12px auto}.summaryFields button{font-size:14px;display:flex;justify-content:space-between;text-align:right;width:100%;min-height:42px;border-top:1px solid var(--line);white-space:normal}.summaryFields button small{flex-shrink:0;font-size:13px;color:var(--muted)}.summaryFields button b{flex:1}.summaryFields{margin-top:10px}.summaryFields .editing{color:#00796c;background:var(--light)}.voiceForm{margin:13px 0;padding:15px}.voiceLine{display:flex;align-items:center;gap:9px}.voiceLine input{flex:1;min-width:0}.voiceForm .record{background:#e0f6ec;display:flex;align-items:center;width:100%;height:54px;border-radius:15px;color:#00796c;font-size:16px;margin:10px 0}.record.live{background:#ffede1;color:#a84818}.voiceForm small{line-height:1.7}.question{margin:10px 0;font-weight:600}.reviewHistory p{background:#fff;padding:9px;margin:6px 0;border-radius:9px}.reviewHistory summary{font-size:13px;color:var(--muted);cursor:pointer}.citizen+.notice{margin:14px 0 0}.summaryFields .editing small{color:#087161}.staff input{margin-bottom:12px}
 .jumpBox{display:flex;align-items:center;justify-content:space-between;gap:9px;background:#fff;border:1px solid #d5e8e2;border-radius:18px;margin:0 0 13px;padding:12px 15px}.jumpBox small{font-size:12px;margin-top:3px}.jumpBox .outline{color:#006b5e;border-color:#9acfc5;min-height:43px;font-size:14px;padding:8px 12px}
+
 /* Shared youth card service theme */
 :root{--ink:#122441;--green:#0865e9;--light:#eaf3ff;--paper:#f3f6fb;--muted:#667790;--line:#e9eef6;--pad:14px;--orange:linear-gradient(110deg,#ff9e17,#ff6518);--ocean:linear-gradient(116deg,#0652d9 0%,#1479f6 55%,#57bbff);--shadow:0 3px 14px #1c49920a}
 body{background:var(--paper);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -191,8 +193,349 @@ nav.tabbar,.foot{border-top-color:#eaf0f7;box-shadow:0 -4px 18px #093b6c08}
  .cityTop{min-height:58px}.cityTop .cityTitle{font-size:22px}
 }
 
+.kit button.pause{pointer-events:none}
+.kit .followup{margin:0 0 14px;border:1px solid #cce3db;border-radius:16px;overflow:hidden}
+.kit #sheet details{margin-top:10px;color:var(--green)}
+.kit #sheet summary{cursor:pointer}
+.kit .match{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
+.kit .match>svg,.kit .match>.avatar{width:38px;height:38px}
+.kit .match>div{min-width:0;flex:1;overflow-wrap:anywhere}
+.kit .match p,.kit .askbox p{font-size:13px;color:var(--gray)}
+.kit .askbox>.top,.kit .scores>.top{margin-top:0}
+.kit .askbox>p{margin:6px 0}
+.kit .starrow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
+.kit .starrow button.soft{padding:6px;background:#fff3d7;color:#895208}
+.kit .chips.dishes{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:max-content}
+.kit .chips.dishes button{padding:6px 10px}
+.kit #prefs p{font-size:12px;margin:4px 0 10px}
+.kit *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.kit body,.kit h1,.kit h2,.kit h3,.kit p{margin:0}
+.kit body{min-height:100dvh}
+.kit button,.kit input,.kit textarea,.kit select{font:inherit;color:inherit}
+.kit button,.kit a{color:inherit;text-decoration:none;cursor:pointer}
+.kit button{background:none;padding:0;border:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;user-select:none}
+.kit button:focus-visible,.kit a:focus-visible{outline:3px solid #65cdb2;outline-offset:1px}
+.kit button:active:not(:disabled){transform:scale(.985)}
+.kit button:disabled{opacity:.5;cursor:default}
+.kit button.pause{cursor:wait}
+.kit svg{display:block;flex:none}
+.kit h1{font-size:23px;line-height:1.38}
+.kit h2{font-size:20px}
+.kit h3{font-size:17px}
+.kit h1,.kit h2,.kit h3,.kit b,.kit strong{font-weight:650}
+.kit p,.kit small{color:var(--gray);font-size:13px;overflow-wrap:anywhere}
+.kit p{margin:5px 0}
+.kit small{font-size:12px}
+.kit #phone{position:relative;max-width:510px;margin:0 auto;background:var(--bg);box-shadow:0 0 45px #0639330d;min-height:100dvh;overflow-wrap:anywhere}
+.kit header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #ebf0ef}
+.kit header:empty{display:none}
+.kit main{padding:15px 16px calc(94px + env(safe-area-inset-bottom))}
+.kit nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(510px,100%);display:flex;background:white;border-top:1px solid var(--line);padding:5px 4px calc(6px + env(safe-area-inset-bottom));z-index:6}
+.kit nav:empty{display:none}
+.kit .tab{flex:1;flex-direction:column;gap:3px;font-size:12px;color:var(--gray);min-height:53px}
+.kit .tab.on{color:var(--green);font-weight:bold}
+.kit .tab.on svg{stroke-width:2.3}
+.kit .bar,.kit .switchline,.kit .roleline{padding:0 17px;gap:8px}
+.kit .bar{height:59px}
+.kit .brand,.kit .row,.kit .between,.kit .numbers,.kit .buttons,.kit .chips,.kit .profile,.kit .links a,.kit .ticket,.kit .tabs,.kit .person,.kit .checks label,.kit .view,.kit .line,.kit .link,.kit .location,.kit .tag,.kit .signal{display:flex;align-items:center;gap:9px}
+.kit .between{justify-content:space-between}
+.kit .brand{font-size:17px;color:#103e36;letter-spacing:.3px}
+.kit .signal,.kit .quiet{font-size:13px;color:var(--gray);min-height:37px;gap:5px}
+.kit .dot,.kit .alert{display:inline-block;width:7px;height:7px;background:#12a877;border-radius:50%}
+.kit .dot.bad,.kit .alert{background:#f4814f}
+.kit .switchline,.kit .roleline{padding-bottom:12px}
+.kit .switch{flex:1;max-width:276px;background:#eff4f3;border-radius:14px;display:flex;padding:3px;gap:3px}
+.kit .switch button{flex:1;min-height:38px;color:var(--gray);font-weight:600;font-size:14px;border-radius:11px;position:relative}
+.kit .switch button.current{color:white;background:var(--green);box-shadow:0 3px 6px #05393019}
+.kit .switch .alert{position:absolute;right:6px;top:5px}
+.kit .link{color:var(--green);font-size:14px;font-weight:600;min-height:35px;gap:5px}
+.kit .cash{color:#25554d;font-size:13px;gap:3px}
+.kit .cash b,.kit .price{font-size:19px;font-variant-numeric:tabular-nums;line-height:1.25}
+.kit .primary,.kit .soft,.kit .round{background:#eaf3f0;color:#145649;font-size:14px;font-weight:600;border-radius:13px;padding:11px 16px;min-height:44px}
+.kit .primary{color:white;background:var(--green)}
+.kit .primary:hover{background:#006b5b}
+.kit .round{min-width:34px;min-height:34px;padding:0;border-radius:11px}
+.kit .small{padding:8px 16px;min-height:38px}
+.kit .wide{width:100%;margin-top:10px}
+.kit .buttons{margin-top:16px;justify-content:flex-end;flex-wrap:wrap}
+.kit .buttons button{flex:1}
+.kit .box,.kit .hero,.kit .runner{display:block;background:white;border:1px solid #e7eeec;border-radius:20px;padding:17px;margin:0 0 13px;box-shadow:0 3px 10px #18383204}
+.kit .box:last-child{margin-bottom:0}
+.kit .top{margin:19px 1px 11px;min-height:28px}
+.kit .box .top:first-child{margin-top:0}
+.kit .title{margin:1px 0 14px}
+.kit .tag{display:inline-flex;white-space:nowrap;font-size:12px;font-weight:600;color:#006c58;background:var(--light);border-radius:8px;padding:4px 9px}
+.kit .warm{background:#fff0cd;color:#915111}
+.kit .redtag{background:#ffe7db;color:#a74a23}
+.kit .red,.kit .error,.kit #warn{color:#ae3e1d}
+.kit .error:not(:empty),.kit #warn:not(:empty){margin:14px 0 0;font-size:14px}
+.kit .foot,.kit .loader{text-align:center;color:var(--gray);font-size:12px;padding:15px 0}
+.kit .loader{padding-top:30vh}
+.kit .jump{display:inline-flex;font-size:13px}
+.kit .jump svg{width:15px}
+.kit .auth{padding-top:clamp(10px,4vh,56px)}
+.kit .banner{border-radius:22px;overflow:hidden;position:relative;aspect-ratio:410/210;background:#085965}
+.kit .skyline{width:100%}
+.kit .bannertext{position:absolute;left:7%;top:14%;color:white}
+.kit .bannertext .row{font-size:15px;font-weight:600;gap:7px}
+.kit .bannertext h1{font-size:27px;margin:12px 0 4px}
+.kit .bannertext span{font-size:12px;color:#effffa}
+.kit .loginbox{margin-top:17px;padding:22px}
+.kit .auth .box>.between:last-child{margin:17px 0 -6px}
+.kit label{display:block;min-width:0}
+.kit label>span{font-size:13px;color:var(--gray);display:block;margin-bottom:5px}
+.kit input:not([type="checkbox"]),.kit select{appearance:none;width:100%;min-height:44px;min-width:0;display:block;background:#f7faf9;outline:0;border:1px solid #d8e6e1;border-radius:12px;padding:9px 11px;font-size:16px;color:var(--ink)}
+.kit select{background:#f7faf9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath stroke='%23456c61' stroke-width='1.5' fill='none' d='m1 1 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;padding-right:29px}
+.kit input:focus,.kit select:focus{border-color:#219879!important}
+.kit form>label,.kit form>.split{margin:13px 0}
+.kit form>label:first-child{margin-top:0}
+.kit .split,.kit .samples{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.kit .hero{padding:0 12px 12px;background:linear-gradient(125deg,#d2f5e0,#c3ebdf 64%,#9bdbd1);border-color:#c6eee1;position:relative;overflow:hidden}
+.kit .greet{height:106px;display:flex;align-items:center;padding:0 6px;isolation:isolate;position:relative}
+.kit .greet h1{font-size:clamp(18px,5.15vw,24px);letter-spacing:-.6px}
+.kit .greet p{color:#406c63;margin-top:6px}
+.kit .greet .swim{width:40%;max-width:164px;position:absolute;bottom:0;right:-13px;z-index:-1}
+.kit .ask{background:white;border-radius:15px;padding:13px 13px 11px;box-shadow:0 3px 12px #0d73670b}
+.kit .ask textarea{font-size:16px;line-height:1.55;outline:0;resize:none;width:100%;display:block;border:0;background:none;margin:0 0 8px;padding:0 2px}
+.kit .ask .quiet{margin-right:auto;margin-left:4px}
+.kit .ask textarea::placeholder,.kit input::placeholder{color:#819490}
+.kit .samples{grid-template-columns:repeat(4,1fr);padding:15px 8px;gap:4px}
+.kit .sample{flex-direction:column;gap:6px;font-size:13px}
+.kit .pic{border-radius:15px;background:#dbf3ee;width:47px;height:47px;display:grid;place-items:center;flex:none}
+.kit .pic svg{width:35px;height:35px}
+.kit .pic0{background:#ffeaca}
+.kit .pic1{background:#fff2d9}
+.kit .pic2{background:#e0f1ff}
+.kit .pic3{background:#efebff}
+.kit .bannerlink{width:100%;justify-content:flex-start;color:#795009;background:#fff1d1;padding:13px;border-radius:15px}
+.kit .bannerlink svg:last-child{margin-left:auto}
+.kit .empty{text-align:center;color:var(--gray);padding:26px 16px;display:grid;justify-items:center;gap:9px}
+.kit .empty b{font-size:14px;font-weight:500}
+.kit .empty>svg{color:#83afa3}
+.kit .runner{background:linear-gradient(122deg,#006659,#087a69 62%,#138c79);color:#fff;border:0;padding:18px}
+.kit .runner .location{color:#fff;gap:6px}
+.kit .numbers{margin-top:19px;justify-content:space-between;gap:0}
+.kit .numbers div{flex:1;padding:0 10px;text-align:center;border-right:1px solid #ffffff35}
+.kit .numbers div:last-child{border-right:0}
+.kit .runner small{color:#dbf3ea}
+.kit .numbers strong,.kit .runner h1{display:block;font-size:26px;line-height:1.3;font-variant-numeric:tabular-nums}
+.kit .runner h1{font-size:31px;margin:6px 0 12px}
+.kit .runner.wallet{font-size:14px}
+.kit .chips{gap:8px;overflow:auto;scrollbar-width:none;margin-bottom:14px}
+.kit .chips button{padding:8px 13px;border-radius:11px;min-height:36px;color:var(--gray);font-size:13px;background:#fff}
+.kit .chips button.chosen{color:var(--green);background:#d5f2e7;font-weight:bold}
+.kit .task{white-space:normal;width:100%;text-align:left;cursor:pointer;color:var(--ink);font-size:15px;font-weight:400;line-height:1.55}
+.kit .price,.kit .price small{color:#bd531d}
+.kit .price small{font-size:13px}
+.kit .task h3{margin-top:9px}
+.kit .tail{border-top:1px solid var(--line);padding-top:12px;margin-top:13px}
+.kit .tail p{font-size:12px;margin-bottom:0}
+.kit .view{color:var(--green);font-size:14px;gap:2px;white-space:nowrap}
+.kit .view.accent{border-radius:12px;background:var(--gold);color:#402f12;padding:10px 12px;font-weight:bold}
+.kit .route{margin:13px 0}
+.kit .route>div{display:flex;align-items:center;gap:10px;position:relative;min-height:25px}
+.kit .route>div+div{margin-top:12px}
+.kit .route>div:first-child:after{content:"";position:absolute;left:10px;top:24px;height:14px;border-left:1px dashed #849a97}
+.kit .route i{display:grid;place-items:center;width:21px;height:21px;border-radius:7px;font-size:12px;color:white;background:#0b8971;font-style:normal;flex:none}
+.kit .route>div+div i{background:#df8247}
+.kit .route b{font-size:15px}
+.kit .deadline{color:#ac521a}
+.kit .summary .item{margin:15px 0;border-top:1px solid var(--line);padding-top:14px}
+.kit .issue{color:#a54d19}
+.kit .thread p{background:#f4f8f7;padding:10px;border-radius:12px}
+.kit .event{display:flex;gap:11px;padding:11px 0;align-items:flex-start;border-bottom:1px solid var(--line);font-size:14px}
+.kit .event:last-child{border:0}
+.kit .event i{margin-top:7px;flex:none;background:var(--green);width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 4px #e4f5f0}
+.kit .event strong{margin-left:auto}
+.kit .event p{font-size:12px;margin:4px 0 0}
+.kit .links{padding:0 16px}
+.kit .line{width:100%;min-height:55px;border-bottom:1px solid var(--line);font-size:14px;padding:7px 0;white-space:normal}
+.kit .line:last-child{border:0}
+.kit .line>svg{color:var(--green)}
+.kit .line .grow{margin-left:auto;text-align:right;color:var(--gray);font-size:13px}
+.kit .avatar{width:42px;height:42px}
+.kit .profile{display:flex}
+.kit .bubble{max-width:94%;width:max-content;background:#d9f2e9;border-radius:15px 15px 3px 15px;margin-left:auto;padding:10px 14px;font-size:14px}
+.kit .reply{display:flex;gap:9px;align-items:flex-start;margin:12px 0 14px}
+.kit .reply p{color:#2c524a;font-size:14px;margin:2px 0}
+.kit .reply b{font-size:13px}
+.kit .formbox,.kit .pick{padding:15px}
+.kit .metadata{margin:-8px 0 4px}
+.kit .metadata .link{font-size:13px}
+.kit .choices{display:flex;gap:7px}
+.kit .choices button{flex:1;padding:9px 6px;background:#fff;border:1px solid #d6e8e2}
+.kit .person{padding:12px 11px;width:100%;border:1px solid var(--line);border-radius:13px;text-align:left;justify-content:flex-start}
+.kit .person.picked{background:#effbf6;border-color:#7fc4ae}
+.kit .person p{font-size:12px;margin:1px 0 0}
+.kit .person i{display:grid;place-items:center;margin-left:auto;width:20px;height:20px;border-radius:50%;border:1px solid #aac0b9}
+.kit .picked i{background:var(--green);color:white;border:0}
+.kit .person+.person{margin-top:8px}
+.kit .next{margin-top:18px;border:1px solid #d3e6e0;border-radius:16px}
+.kit .pick+.wide{margin-top:1px}
+.kit dialog{width:min(435px,94vw);max-height:88dvh;border:0;border-radius:22px;padding:20px;color:var(--ink);box-shadow:0 20px 50px #17332f35}
+.kit dialog::backdrop{background:#0f2b2a76;backdrop-filter:blur(2px)}
+.kit dialog>.between:first-child{margin-bottom:14px}
+.kit dialog p{font-size:14px;line-height:1.7}
+.kit .ticket{align-items:start;flex-direction:column;gap:2px;padding:14px;border-radius:14px;background:#eef6f3}
+.kit .ticket p{margin:0}
+.kit .checks{margin:12px 0}
+.kit .checks label{padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.kit .checks input{margin:0 1px;width:21px;height:21px;accent-color:var(--green)}
+.kit #toast{position:fixed;bottom:calc(80px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:13px 20px;font-size:14px;background:#123f37;color:white;border-radius:15px;z-index:10;width:max-content;max-width:min(92vw,455px);text-align:center}
+.kit #joinCode{text-align:center;font-size:28px;font-weight:bold;letter-spacing:4px;margin:20px 0;padding:16px;background:var(--light);border-radius:15px}
+.kit .adminhead{margin-bottom:15px}
+.kit .adminhead label{flex:1;max-width:75%}
+.kit .adminhead label>span{display:none}
+.kit .breakdown .between,.kit .rowgrid,.kit .bars>div{padding:8px 0;font-size:14px}
+.kit .bars>div{display:grid;grid-template-columns:58px 1fr 35px;gap:10px;align-items:center}
+.kit .bars b{text-align:right}
+.kit progress{height:11px;width:100%;border:0;border-radius:10px;overflow:hidden;accent-color:var(--green)}
+.kit progress::-webkit-progress-bar{background:#e5efeb}
+.kit progress::-webkit-progress-value{background:var(--green);border-radius:10px}
+.kit .rowgrid{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:right;border-bottom:1px solid var(--line)}
+.kit .rowgrid>*:first-child{text-align:left}
+.kit .record p{margin:10px 0}
+@media(max-width:363px){.kit main{padding-left:11px;padding-right:11px}
+.kit .hero{padding:0 9px 10px}
+.kit .bar,.kit .switchline,.kit .roleline{padding-left:12px;padding-right:12px}
+.kit .brand{font-size:16px}
+.kit .switch button{gap:4px;font-size:13px}
+.kit .cash b,.kit .price{font-size:16px}
+.kit .ask .quiet{font-size:12px;margin-left:0}
+.kit .primary,.kit .soft{padding:10px 12px}
+.kit .greet p{font-size:12px}
+.kit .box{padding:13px}
+.kit .links{padding:0 13px}
+.kit .samples{padding:13px 6px}
+.kit .choices button{padding:7px 4px;font-size:13px}
+.kit select{font-size:14px}
+.kit .chips{gap:6px}
+.kit .chips button{padding:8px 10px}
+.kit .tag{padding:4px 6px}
+.kit .task .row{gap:5px}
+}@media(min-width:700px){.kit #phone{min-height:100vh}
+.kit .auth{padding-top:24px}
+}.kit .dispatch{display:flex;gap:4px;padding:4px;background:#eff5f3;border-radius:14px;margin:10px 0}
+.kit .dispatch button{border-radius:10px;color:#526967;flex:1;padding:0 2px;min-height:41px;display:flex;gap:5px;align-items:center;justify-content:center;font-weight:650;font-size:14px}
+.kit .dispatch button.active{background:white;color:#007361;box-shadow:0 2px 6px #12453d16}
+.kit .dispatch.filters{background:#e1ece9;margin:0 0 14px}
+.kit .dispatch.filters button{font-size:13px;min-height:36px}
+.kit .pick p.dispatchNote{font-size:13px;line-height:1.65;margin:10px 0 0;color:#536e68}
+.kit .grab .claim{background:#ffcc50;border-radius:14px;color:#493208;min-width:86px;font-size:17px;font-weight:750;min-height:45px}
+.kit .grab .tail{gap:10px}
+.kit .grab .tail b{font-size:13px}
+.kit .grab .tail p{font-size:12px}
+.kit .grab .route{margin:15px 0}
+.kit .grab .deadline{color:var(--green)}
+.kit .ticket .route{margin:9px 0}
+@media(max-width:350px){.kit .dispatch button{font-size:13px}
+.kit .dispatch button svg{display:none}
+.kit .grab .claim{min-width:72px}
+}.kit .androidFile{display:flex;align-items:center;gap:10px;text-decoration:none;border:1px solid #b7e3d5;border-radius:15px;padding:15px;color:#006656;background:#f6fffb;font-weight:700;margin:16px 0}
+.kit .androidFile svg:last-child{margin-left:auto}
+.kit .androidOptions{display:flex;justify-content:space-between;margin-top:12px}
+.kit #ttPair{display:block;color:#036e5a;letter-spacing:3px;text-align:center;font:bold 24px/2.2 monospace;user-select:all;-webkit-user-select:all}
+.kit .deviceRow{display:flex;gap:8px;padding:0;margin:12px 0 16px}
+.kit .deviceRow button{flex:1;min-width:0;display:flex;gap:6px;align-items:center;justify-content:center;color:#24534b;border:1px solid #dce8e4;background:#fff;font-size:14px;font-weight:650;min-height:49px;border-radius:16px}
+.kit .deviceRow .live{background:#d9f5e9;color:#006656;border-color:#c2ead9;font-size:13px}
+.kit .deviceInfo{padding:16px;border-radius:16px;background:#eef8f4;margin:14px 0 18px}
+.kit .deviceInfo p{line-height:1.65;font-size:14px;margin:8px 0 0;color:#47665f}
+.kit .pickupGeo p,.kit .pickupGeo small{font-size:12px;line-height:1.55;color:#48665e}
+.kit .pickupGeo .link{padding:6px 0;font-size:13px}
+@media(max-width:370px){.kit .deviceRow button{font-size:13px;gap:3px}
+.kit .deviceRow .live{font-size:12px}
+.kit .deviceRow button svg:last-child{display:none}
+}
+.kit{--gray:#637590;--gold:#ffad28;--bg:var(--paper);font-size:15px;line-height:1.55;color:var(--ink)}
+.kit .box,.kit .hero,.kit .runner{margin:0 0 14px;border-radius:17px;box-shadow:var(--shadow);border:none}
+.kit .box{padding:16px;background:#fff;display:block}
+.kit .box.task{width:100%}
+.kit .switchline{padding:0 0 12px}
+.kit .switch{background:#dceafd;max-width:270px}
+.kit .switch button,.kit .quiet,.kit .soft,.kit .round,.kit .link{color:#125dc3}
+.kit .round,.kit .soft,.kit .tag,.kit .bannerlink,.kit .reply .brand{background:#e8f2ff;color:#135bc8}
+.kit .tag.warm,.kit .starrow button.soft{background:#fff2df;color:#ad5100}
+.kit .hero,.kit .runner{background:var(--ocean);color:white}
+.kit .hero{padding:0 14px 14px;position:relative;overflow:hidden}
+.kit .greet,.kit .greet p,.kit .runner h1,.kit .runner small,.kit .runner span,.kit .runner .location,.kit .runner .numbers strong{color:white}
+.kit .greet{height:100px}
+.kit .greet .swim{right:-6px;bottom:4px;max-height:96px}
+.kit .ask{background:white;color:var(--ink)}
+.kit textarea,.kit input:not([type=checkbox]),.kit select{border-color:#dce6f4;background-color:#f7faff;border-radius:10px;box-shadow:none}
+.kit .ask textarea{padding:8px;border:0;background:white}
+.kit .primary,.kit .primary:hover,.kit .claim,.kit .grab .claim{background:var(--orange);color:#fff;border:none}
+.kit .switch .current,.kit .route i,.kit .person.picked i{background:#0969ec;color:#fff}
+.kit .picked,.kit .chips .chosen,.kit .bubble,.kit .ticket,.kit .dispatch,.kit .dispatch.filters{background:#eaf3ff;color:var(--green);border-color:#88bbff}
+.kit .chips .chosen,.kit .dispatch button.active,.kit .price,.kit .cash b,.kit .sky{color:var(--green)}
+.kit .price,.kit .deadline,.kit .grab .deadline{color:#e46713}
+.kit .route div+div i{background:#ff8826}
+.kit .kitExtras{background:white;border-radius:14px;padding:10px 16px;margin-bottom:12px}
+.kit .kitFoot{text-align:center;color:var(--gray);font-size:12px;padding:16px 0}
+.kit .samples{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.kit .samples .sample{display:flex;flex-direction:column;align-items:center;min-width:0}
+.kit .row,.kit .between{flex-wrap:nowrap}
+.kit .checks input{accent-color:var(--green);flex:none}
+.kit .reply p{color:#264e88}
+.kit .alert{background:#ff7e21}
+.kit .followup{border-color:#d1e3fc}
+.kit .adminhead{margin:8px 0 14px}
+.kit .tag,.kit .line,.kit .sample,.kit .task,.kit .switch,.kit .route,.kit .chips,.kit .person,.kit .row{min-width:0}
+.kit dialog{color:var(--ink)}
+.kit dialog p{font-size:14px}
+.kit dialog::backdrop{background:#0c244c70}
+.kit .formbox{display:flex;flex-direction:column;gap:12px}
+.kit .formbox .split,.kit #prefs .split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kit .formbox label{margin:0}
+.kit button.bannerlink{margin:0 0 12px}
+.kit #words{line-height:1.5;font-size:16px;height:auto;min-height:44px;resize:none}
+.kit .ask .link,.kit .ask .quiet{font-size:14px}
+.kit .box.scores,.kit .box.askbox{border:1px solid #d6e6ff}
+.kit .switch button.current{color:white}
+.kit .reply>svg{border-radius:12px}
+.kit .reply>svg rect{fill:#176bff}
+.kit .price small{display:inline;color:inherit}
+.kit .price{white-space:nowrap}
+.kit .shell,.kit .empty{margin-top:12px}
+.kit .box.scores+.box,.kit .box.askbox+.box{margin-top:8px}
+.kit .box:last-child{margin-bottom:12px}
+.kit input:focus,.kit textarea:focus,.kit select:focus{border-color:#106eec;outline-color:#106eec}
+.kit .greet .swim{border-radius:14px}
+.kit .greet p{margin-top:4px}
+.kit .greet h1{letter-spacing:0}
+.kit .hero+.samples{margin-top:12px}
+.kit .runner .location{padding:0}
+#toast:not(:empty){background:#11376a}
+.kit .ask button{width:auto}
+.kit .sample b,.kit .person b,.kit .kitExtras button{font-size:14px}
+.kit .bars progress{accent-color:#1475ff}
+.kit #warn{color:#be3419}
+.staff .staffTabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));overflow:visible;gap:3px;padding:4px}
+.staff .staffTabs button{min-width:0;font-size:14px;padding:9px 0;white-space:nowrap}
+.staff .staffHero{background:var(--ocean)}
+.staff .staffHero button{color:white}
+.staff .kit .links{padding:0 12px}
+.marketLinks button{flex:1}
+.kit .askbox .match svg{flex:none}
+nav.tabbar button{min-width:0}
+.hallChoice{display:grid;width:100%;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.hallChoice a{border-radius:16px;color:white;text-decoration:none;background:linear-gradient(115deg,#0877fa,#0057dc);box-shadow:0 4px 14px #055cbc23;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:62px}
+.hallChoice a+a{background:linear-gradient(115deg,#005194,#102f70)}
+.kit .hallTitle{padding:4px 2px 12px;margin:0}
+.kit .hallTitle h2{font-size:22px;line-height:1.3;margin:2px 0 0;color:#122c50;letter-spacing:1px}
+.kit .hallTitle small{color:#576c88;line-height:1.6;font-size:12px}
+.kit .hallTitle .cash{border-radius:23px;background:white;padding:9px 12px;border:1px solid #dcecff}
+.kit .hallOnline{color:white;font-size:13px}
+.kit .grab .row{flex-wrap:wrap}
+.kit .grab .price{flex:none}
+.kit .task.grab .claim{min-height:44px;min-width:90px}
+.kit .grab .row small{font-size:11px;letter-spacing:.2px}
+.kit .hallTitle+.runner{margin-top:0}
+@media(max-width:400px){.staff .staffTabs{grid-template-columns:repeat(4,1fr)}.kit .box{padding:12px}.kit .greet h1{font-size:18px}.kit .primary,.kit .soft{padding-left:11px;padding-right:11px}.kit .kitExtras{padding:10px 12px}.kit .hero{padding:0 10px 10px}.kit .switch button{font-size:13px;gap:3px;padding:0 4px}.kit .ask .quiet{font-size:12px}.kit .ask .link{font-size:13px}}
+
+
 </style></head><body>
 <div id="root"><div class="loading">正在打开豚豚互助…</div></div><dialog id="sheet" aria-labelledby="sheetTitle"></dialog><div id="toast" role="status"></div>
+<div class="kit"><dialog id="youthSheet" aria-labelledby="modalTitle"></dialog></div>
 <script>'use strict';
 const users={a:'小禾',b:'阿远',c:'可可',d:'小川',m:'林老师'};
 const people=['a','b','c','d'];
@@ -511,13 +854,11 @@ function auth(){
  const file=location.protocol==='file:';
  const online=file?'<a class="btn full" href="https://js-sfhy.com/saig/13/">打开在线版</a><div class="box">在线版可注册账号、邀请同伴和跨设备接单。本机可直接体验示例。</div>':
  form(signup?'register':'login',(signup?field('昵称','nick','placeholder="起个虚拟昵称" maxlength="10" required autocomplete="nickname"'):'')+field('账号','login','required maxlength="20" placeholder="字母开头，4 至 20 位" autocorrect="off" autocapitalize="off" autocomplete="username"')+password('密码','password',!signup)+(signup?'<p class="hint">请用虚拟昵称和新密码，勿填真实资料。</p>':'')+(signup?'':'<p class="hint">请用比赛账号，勿填官方青年卡密码。</p>'),signup?'注册并进入':'登录');
- root.innerHTML=`<div class="launch">${cityLaunch(file)}<div class="auth"><div class="bt"><h2>${signup?'创建比赛账号':file?'打开青年卡':'比赛账号登录'}</h2>${file?'':btn((signup?'去登录':'注册账号')+ic('right',16),'flip','link')}</div>${online}${btn('先体验一下','demo','soft full')}<div class="bt" style="margin-top:7px"><a class="link" href="${file?'https://js-sfhy.com/saig/13/live.html':'./live.html'}" style="font-size:14px;text-decoration:none;color:#0965db;font-weight:650">现场配对</a>${btn(ic('hint',17)+'新手指引','tour','link')}${btn('隐私说明','privacy','link')}</div></div><div class="under">参赛作品 · 仅用虚拟积分 · 未接入官方账户</div></div>`
+ root.innerHTML=`<div class="launch">${cityLaunch(file)}${file||signup?'':`<div class="hallChoice"><a href="?side=send">${ic("send",23)} 我要派单</a><a href="?side=take">${ic("people",23)} 我要接单</a></div>`}<div class="auth"><div class="bt"><h2>${signup?'创建比赛账号':file?'打开青年卡':'账号登录'}</h2>${file?'':btn((signup?'去登录':'注册账号')+ic('right',16),'flip','link')}</div>${online}${file?btn('离线练习','demo','soft full'):''}<div class="bt" style="margin-top:7px"><a class="link" href="${file?'https://js-sfhy.com/saig/13/live.html':'/saig/13/live.html'}" style="font-size:14px;text-decoration:none;color:#0965db;font-weight:650">扫码入口</a>${btn(ic('hint',17)+'新手指引','tour','link')}${btn('隐私说明','privacy','link')}</div></div><div class="under">参赛作品 · 仅用虚拟积分 · 未接入官方账户</div></div>`
 
 }
 function nav(){
- if(inCity())return cityNav();
- const items=role==='m'?[['home','工作台','home'],['orders','调解单','list'],['me','我的','user']]:[['home','互助','home'],['orders','互助单','list'],['new','发互助','plus'],['chat','客服','chat'],['me','我的','user']];
- return items.map(([k,l,i])=>btn((k==='new'?'<span>'+ic(i,25)+'</span>':ic(i,23))+l,'go:'+k,k==='new'?'mid':screen===k?'active':'')).join('')
+ return appNav()
 }
 function person(){
  return btn(avatar(role)+esc(users[role])+ic('down',16),demo?'roles':'spaces','smava link')
@@ -571,7 +912,7 @@ function trace(o){
 function detail(){
  const o=activeOrder();if(!o)return title('互助详情')+empty('订单不存在','请返回订单列表');
  const a=role===o.a,b=role===o.b,m=role==='m';
- const hints={wait:'接单剩余 <b id="countdown" data-due="'+o.due+'"></b> ，无人接单将自动退回。',taken:'已接单。请按约定交接，积分仍在担保中。',sent:a?'请核对物品和数量。没收齐可申请调解。':'已标记送达，等待发单人确认。',review:'积分继续冻结，等待调解员核实。双方可补充说明。',paid:'已转入'+esc(users[o.b])+'的可用积分。',back:(o.ruling?'调解员裁定退回。':'接单超时。')+'已退还'+esc(users[o.a])+'。'};
+ const hints={wait:(o.campus?'已发到接单大厅，等待接单。':'')+'接单剩余 <b id="countdown" data-due="'+o.due+'"></b> ，无人接单将自动退回。',taken:'已接单。请按约定交接，积分仍在担保中。',sent:a?'请核对物品和数量。没收齐可申请调解。':'已标记送达，等待发单人确认。',review:'积分继续冻结，等待调解员核实。双方可补充说明。',paid:'已转入'+esc(users[o.b])+'的可用积分。',back:(o.ruling?'调解员裁定退回。':'接单超时。')+'已退还'+esc(users[o.a])+'。'};
  const acts=[];
  if(b&&o.state==='wait')acts.push(btn('接下互助','take','btn'));
  if(b&&o.state==='taken')acts.push(btn('标记送达','send','btn'));
@@ -583,13 +924,13 @@ function detail(){
  if(!open(o)&&!m&&!o.reason)acts.push(btn('查账本','go:ledger','soft'));
  const stepOwner=({wait:o.b,taken:o.b,sent:o.a,review:'m'})[o.state];
  return title('互助详情',fromDetail,person())+`<div class="detailhead ${o.state}"><div class="bt"><h1>${status[o.state]}</h1><b class="lead num">${fee(o.n)} 分</b></div><p>${hints[o.state]}</p></div>
- ${a&&o.state==='wait'?'<div class="jumpBox"><div><b>超时演示</b><small>仅快进本单</small></div>'+btn(ic('clock',17)+'快进15分钟','jump','outline')+'</div>':''}
+ ${a&&o.state==='wait'?'<div class="jumpBox"><div><b>无人接单退回</b><small>仅快进本单</small></div>'+btn(ic('clock',17)+'快进15分钟','jump','outline')+'</div>':''}
  ${demo&&stepOwner&&role!==stepOwner?'<div style="margin-bottom:12px">'+note('switch','切换为'+esc(users[stepOwner]),stepOwner==='m'?'用调解员身份查看双方说明':'以这位同学的身份继续体验','role:'+stepOwner)+'</div>':''}
  <div class="card"><div class="row">${pic(o.cat)}<div><h2>${esc(o.title)}</h2><small>${sn(o)}　·　${o.cat}</small></div></div>${o.desc?'<p>'+esc(o.desc)+'</p>':''}
  <div class="meta"><p><small>发起人</small><b>${esc(users[o.a])}</b></p><p><small>接单人</small><b>${esc(users[o.b])}</b></p><p><small>下单时间</small>${time(o.at)}</p><p><small>接单期限</small>${time(o.due)}</p></div></div>
  ${o.reason?'<div class="card"><h3>争议进展</h3><p>'+esc(o.reason)+'</p><div class="box">'+(o.ruling?'裁定依据　'+esc(o.ruling):o.thread.some(e=>e.u==='m')?'调解员已回复，请查看调解记录。':'已转人工，尚未收到调解员回复。')+'</div>'+btn('调解记录 · '+o.thread.length+' 条'+ic('right',15),'thread:'+o.id,'link')+'</div>':''}
  ${!m&&!o.reason&&!(o.campus&&o.state==='wait')&&(open(o)||o.thread)?note('chat',open(o)?'联系对方':'查看留言',o.thread?.length?(unseen(o)?'有新留言 · ':'')+esc(o.thread.at(-1).text):'商量交接时间和物品数量','thread:'+o.id):''}
- ${trace(o)}<div class="foot">${acts.join('')}</div>`
+  ${!demo?delivery.result(o):''}${trace(o)}<div class="foot">${acts.join('')}</div>`
 }
 function bubble(u,txt,at,own=false){
  return '<div class="talk '+(own?'mine':'')+'">'+(u==='bot'?'<div class="bot">'+brand()+'</div>':avatar(u))+'<div class="body"><small>'+esc(u==='bot'?'豚豚 · 智能客服':(users[u]||'同学')+(u==='m'&&users[u]!=='调解员'?' · 调解员':''))+(at?'　'+time(at).slice(0,11):'')+'</small><div class="bubble '+(own?'mine':'')+'">'+esc(txt)+'</div></div></div>'
@@ -630,21 +971,21 @@ function ledger(){
 }
 function me(){
  const m=role==='m';
- return title('我的','card',person())+'<div class="card"><div class="row">'+avatar(role)+'<div class="grow"><h2>'+esc(users[role])+'</h2><small>'+(demo?'虚拟同学体验区':account.group?'现场第 '+account.group+' 组':esc(account.rooms.find(x=>x.id===sid)?.owner)+'的空间')+' · '+(m?'调解员':role==='a'?'创建人':'同伴')+'</small></div>'+btn(!demo&&account.group?'组别':'切换',demo?'roles':'spaces','soft mini')+'</div></div>'+
- '<div class="card list">'+(!m?menu('积分账本','go:ledger','ledger',fee(wallet().cash)+' 分')+menu('限额设置','go:limits','cap','单笔 '+fee(wallet().cap)):'')+
- (demo?menu('切换身份','roles','switch')+menu('重置体验','reset','clock'):account.group?menu('现场配对','spaces','people','第 '+account.group+' 组'):((role==='a'?menu('邀请同伴','invite','people'):'')+menu('加入空间','join','plus')+menu('我的空间','spaces','switch')+menu('修改密码','password','lock')))+
- '</div><div class="card list">'+(!demo?menu('问题反馈','feedback','chat',account.unread?'有新回复':''):'')+menu('新手指引','tour','hint')+(!m?menu('智能客服','go:chat','chat'):'')+menu('使用说明','help','list')+menu('隐私说明','privacy','shield')+(!demo?menu('进入体验区','demo','switch'):'')+'</div>'+
+ return title('我的','card',person())+'<div class="card"><div class="row">'+avatar(role)+'<div class="grow"><h2>'+esc(users[role])+'</h2><small>'+(demo?'虚拟同学体验区':account.side?'校园互助':account.group?'现场第 '+account.group+' 组':esc(account.rooms.find(x=>x.id===sid)?.owner)+'的空间')+' · '+(m?'调解员':account?.side?(account.side==='send'?'派单用户':'接单方'):role==='a'?'创建人':'同伴')+'</small></div>'+btn(account?.side?'身份':!demo&&account.group?'组别':'切换',demo?'roles':'spaces','soft mini')+'</div></div>'+
+  '<div class="card list">'+(!m?menu('积分账本','go:ledger','ledger',fee(wallet().cash)+' 分')+(demo?'':delivery.profileLinks())+menu('限额设置','go:limits','cap','单笔 '+fee(wallet().cap)):'')+
+ (demo?menu('切换身份','roles','switch')+menu('重置体验','reset','clock'):account.side?menu('扫码入口','spaces','people','独立账号'):account.group?menu('现场配对','spaces','people','第 '+account.group+' 组'):((role==='a'?menu('邀请同伴','invite','people'):'')+menu('加入空间','join','plus')+menu('我的空间','spaces','switch')+menu('修改密码','password','lock')))+
+ '</div><div class="card list">'+(!demo?menu('问题反馈','feedback','chat',account.unread?'有新回复':''):'')+menu('新手指引','tour','hint')+(!m?menu('智能客服','go:chat','chat'):'')+menu('使用说明','help','list')+menu('隐私说明','privacy','shield')+(!demo&&!account.side?menu('离线练习','demo','switch'):'')+'</div>'+
  (location.protocol!=='file:'?'<div class="card list">'+menu('添加到桌面','install','plus','手机快捷入口')+'</div>':'')+
  (demo?btn(account?'回到我的账号':'登录或注册','leaveDemo','btn full'):btn('退出登录','logout','outline full'))+
- '<div class="sitefoot">豚豚互助 · 仅用虚拟积分<br>'+(location.protocol==='file:'?'':'<a href="./guide.pdf" target="_blank" rel="noopener">一页说明</a><a href="./flow.pdf" target="_blank" rel="noopener">状态图</a>'+Array.from({length:5},(_,i)=>'<a href="./step-'+(i+1)+'.png" rel="noopener" target="_blank">图'+(i+1)+'</a>').join(''))+'</div>'
+ '<div class="sitefoot">豚豚互助 · 仅用虚拟积分<br>'+(location.protocol==='file:'?'':'<a href="/saig/13/guide.pdf" target="_blank" rel="noopener">一页说明</a><a href="/saig/13/flow.pdf" target="_blank" rel="noopener">状态图</a>'+Array.from({length:5},(_,i)=>'<a href="/saig/13/step-'+(i+1)+'.png" rel="noopener" target="_blank">图'+(i+1)+'</a>').join(''))+'</div>'
 }
 function paint(keep=false){
  if(!model)return auth();
  const prev=scrollY;
  if(role==='m'&&['new','chat','ledger','limits'].includes(screen))screen='home';
  document.body.dataset.page=screen;
- const content=({voice,feedback,card:cityCard,inbox,home,orders:orderList,new:make,me,detail,ledger,limits,chat,thread})[screen]();
- const qr=location.protocol==='file:'?'':'<div class="scan"><img class="qr" alt="手机扫码打开豚豚互助" src="./phone.png"><b>扫码打开青年卡</b><a href="./live.html" target="_blank" rel="noopener" style="color:#0965db;font-weight:650">双人扫码配对 ↗</a></div>';
+ const content=unifiedPage()
+ const qr=location.protocol==='file:'?'':'<div class="scan"><img class="qr" alt="手机扫码打开豚豚互助" src="/saig/13/phone.png"><b>扫码打开青年卡</b><a href="/saig/13/live.html" target="_blank" rel="noopener" style="color:#0965db;font-weight:650">派单和接单入口 ↗</a></div>';
  root.innerHTML='<div class="layout"><aside class="rail">'+btn(flower()+'武汉市青年卡','go:card','logo cityTitle')+(!inCity()?'<div class="moduleTag">'+ic('left',14)+'青年卡　/　豚豚互助</div>':'')+nav()+qr+'</aside><main class="wrapbox">'+(!netOK&&!demo?'<div class="box gold">网络暂时不通，正在重新连接</div>':'')+content+(['card','inbox','home','orders','me','new','ledger','limits'].includes(screen)?'<nav class="tabbar">'+nav()+'</nav>':'')+'</main></div>';
  if(screen==='new')preview();tickTime();window.scrollTo(0,keep?prev:0)
 }
@@ -714,15 +1055,15 @@ function cityCard(){
  const m=role==='m',isChat=focus&&(focus.reason||unseen(focus));
  const notify=focus?note(isChat?'chat':'bell',alarm?(alarm.reason?'有新的争议或留言':'收到订单留言'):review?'有互助正在调解':pending.length+' 笔互助等你处理',esc(focus.title)+' · '+(isChat?(focus.reason?'调解记录':'联系对方'):status[focus.state]),(isChat?'thread:':'order:')+focus.id):'';
  const title=m?'豚豚调解台':'豚豚互助';
- const shortcuts=m?[['订单列表','orders','list'],['查看消息','inbox','bell'],['我的','me','user']]:[['发互助','new','plus'],['互助单','orders','list'],['积分账本','ledger','ledger'],['语音发单','voice','mic']];
+ const shortcuts=account?.side==='take'?[['接单大厅','take','people'],['我的配送','orders','list'],['积分账本','ledger','ledger'],['消息','inbox','bell']]:m?[['订单列表','orders','list'],['查看消息','inbox','bell'],['我的','me','user']]:[['发互助','new','plus'],['互助单','orders','list'],['积分账本','ledger','ledger'],['语音发单','voice','mic']];
  const card='<div class="citizen">'+skyline()+'<div class="cardText"><div class="simlabel">'+ic('shield',15)+(demo?'体验区':account?.group?'现场第 '+account.group+' 组':'比赛沙盒')+'</div><h1>武汉市青年卡</h1><span>江城有你　青春有约</span></div><div class="cardOwner">'+avatar(role)+'<b>'+esc(users[role])+'</b></div></div>';
  const main='<div class="card coop">'+btn('<span class="coopart">'+swim()+'</span><span class="grow"><strong>'+title+'</strong><small>'+(m?'核实双方说明 · 处理争议':'校园互助 · 虚拟积分担保')+'</small></span><span class="enter">'+(m?'去处理':'进入')+ic('right',15)+'</span>','go:home','entry')+notify+ 
  '<div class="smallgrid">'+shortcuts.map(([t,k,i])=>btn(ic(i,25)+t,'go:'+k)).join('')+'</div>'+
- (!m?'<div class="fastlane">'+topics.slice(0,4).map((name,i)=>btn(pic(name)+name,'quick:'+i)).join('')+'</div>':'')+'</div>';
+ (!m&&account?.side!=='take'?'<div class="fastlane">'+topics.slice(0,4).map((name,i)=>btn(pic(name)+name,'quick:'+i)).join('')+'</div>':'')+'</div>';
  const stampCount=spots.filter((x,i)=>storage.get(spotKey(i))==='yes').length;
  const find=btn('<span>'+ic('pin',17)+'武汉</span><i></i>'+ic('search',18)+'<span class="grow">搜服务、订单、景点</span><b>搜索</b>','find','finder','aria-label="搜索服务、订单和景点"');
  return '<div class="top cityTop">'+cityTitle()+'<div class="row">'+btn(ic('hint',18)+'指引','tour','link')+btn(ic('chat',20),'go:inbox','link','aria-label="卡内消息"')+'</div></div>'+find+card+replyTip()+main+
- (!demo&&!m&&!account?.group?'<div class="marketLinks"><a class="soft" href="/saig/13/mobile/#send">豚豚派单</a><a class="btn" href="/saig/13/mobile/#take">全校抢单</a></div>':'')+
+ (hasDispatch()?(account.side?btn(account.side==='take'?'进入接单大厅':'我要派单','go:'+account.side,'btn full'):'<div class="marketLinks">'+btn('我要派单','go:send','soft')+btn(account.group?'同组接单':'接单大厅','go:take','btn')+'</div>')+delivery.reminders('card'):'')+
  section('江城漫游','<small>我的足迹　'+stampCount+' / 3</small>')+'<div class="places">'+spots.map(([n,s],i)=>btn(placeArt(i)+'<strong>'+n+'</strong><small>'+(storage.get(spotKey(i))==='yes'?'已打卡 ✓':s)+'</small>','visit:'+i)).join('')+'</div>'+
  '<div class="sandboxlabel">比赛沙盒 · 仅用虚拟积分 · 不连接官方卡账户</div>'
 }
@@ -735,18 +1076,20 @@ function inbox(){
  }).join('')+'</div>':empty('还没有消息','在这里查看互助邀请、订单进度和调解留言。',btn('进入互助','go:home','soft mini')))
 }
 function cityLaunch(file){
- return '<div class="launchbrand">'+cityTitle()+'<div class="cityScene">'+skyline()+'<div class="hello"><span>'+ic('shield',16)+'比赛沙盒</span><h1>豚豚互助</h1><small>校园互助 · 虚拟积分担保</small></div></div>'+(file?'':'<div class="deskCode"><img src="./phone.png" alt="手机扫码打开"><div><b>扫码用手机打开</b><small>登录后，从青年卡进入豚豚互助</small></div></div>')+'</div>'
+ return '<div class="launchbrand">'+cityTitle()+'<div class="cityScene">'+skyline()+'<div class="hello"><span>'+ic('shield',16)+'比赛沙盒</span><h1>豚豚互助</h1><small>校园互助 · 虚拟积分担保</small></div></div>'+(file?'':'<div class="deskCode"><img src="/saig/13/phone.png" alt="手机扫码打开"><div><b>扫码用手机打开</b><small>登录后，从青年卡进入豚豚互助</small></div></div>')+'</div>'
 }
 glyphs.search='M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5';
 function findService(){
  const tools=[['豚豚互助','go:home','people'],['互助单','go:orders','list'],['卡内消息','go:inbox','bell'],['新手指引','tour','hint']];
- if(role!=='m')tools.push(['发互助','go:new','plus'],['语音发单','go:voice','mic'],['积分账本','go:ledger','ledger'],['智能客服','go:chat','chat'],...topics.map((t,i)=>[t,'quick:'+i,'send']));
+ if(hasDispatch()&&!account.side)tools.push(['帮我带饭','quick:1','people'],[account.group?'同组接单':'全校抢单','go:take','people'],['我的信用','kit:credit','star'],['带饭与隐私','kit:prefs','shield'])
+ if(account?.side==='take')tools.push(['接单大厅','go:take','people'],['积分账本','go:ledger','ledger'],['智能客服','go:chat','chat']);else if(role!=='m')tools.push(['发互助','go:new','plus'],['语音发单','go:voice','mic'],['积分账本','go:ledger','ledger'],['智能客服','go:chat','chat'],...topics.map((t,i)=>[t,'quick:'+i,'send']));
  const places=spots.map(([t],i)=>[t,'visit:'+i,'pin']);
  show('搜一搜','<div class="findBox">'+ic('search')+'<input type="search" id="searchCity" autocomplete="off" maxlength="35" aria-label="搜索内容" placeholder="搜服务、订单、景点"></div><div id="findList" aria-live="polite"></div>');
  const input=$('searchCity'),out=$('findList');
  function update(){
   const query=input.value.trim().toLowerCase(),match=x=>x.toLowerCase().includes(query);
-  const links=[...tools,...places].filter(([t])=>match(t)),orders=mine().filter(o=>match(o.title)||match(o.cat)||match(sn(o))).slice(0,query?20:3);
+  const links=[...tools,...places].filter(([t])=>match(t)||t==='帮我带饭'&&/带份饭|帮我带一份饭|吃饭|点餐|外卖/.test(query)),orders=mine().filter(o=>match(o.title)||match(o.cat)||match(sn(o))).slice(0,query?20:3);
+  if(query&&hasDispatch())links.unshift(...delivery.dishes.filter(([name])=>match(name)))
   out.innerHTML=(links.length?section('服务与景点')+'<div class="findLinks">'+links.map(([label,k,g])=>btn(ic(g,16)+label,k,'soft mini')).join('')+'</div>':'')+(orders.length?section(query?'互助单':'最近互助')+list(orders):'')||'<p>暂时没找到，试试其他关键词。</p>'
  }
  input.oninput=update;update();input.focus()
@@ -871,6 +1214,7 @@ async function confirmVoice(){
  const f=draft.facts;valid(!nextSlot(f)&&!draft.editing,'请先补全任务');valid(peers().includes(draft.b),'请选择同伴');canpay(model,role,points(f.value),now());
  const desc='地点：'+f.pick+'，要求：'+f.goods+'，交接：'+f.dest+'，送达：'+f.when;
  valid(desc.length<=110,'交接说明太长，请点一下草稿精简内容');
+ if(hasDispatch())return delivery.simple({type:'new',cat:f.cat,b:draft.b,ttl:Number(draft.ttl),value:f.value,title:f.cat==='其他'?f.title:f.cat+' · '+f.goods.slice(0,20),desc})
  const id=await action({type:'new',cat:f.cat,b:draft.b,ttl:draft.ttl,value:f.value,title:f.cat==='其他'?f.title:({'取快递':'帮取快递','带餐':'帮带餐','借还书':'帮忙借还书','打印':'帮忙打印'})[f.cat]+' · '+f.goods.slice(0,20),desc});
  orderId=id;fromDetail='home';draft=null;setPage('detail');toast('派单成功，已冻结积分')
 }
@@ -952,17 +1296,20 @@ async function getAdmin(reload=false){
  try{
   const result=await api('desk');
   if(!account?.operator)return;
-  if(!reload){model=null;demo=false;screen='admin';storage.set('mode','online');adminTab='反馈';adminSearch='';if(sheet.open)sheet.close()}
+  await delivery.loadPanel(account)
+  if(!account?.operator)return
+  if(!reload){model=null;demo=false;screen='admin';document.body.dataset.page='admin';storage.set('mode','online');adminTab='总览';adminSearch='';if(sheet.open)sheet.close()}
   const old=adminData;adminData=result;adminStamp=Date.now();
-  if(!reload||(!sheet.open&&!$('finduser')?.matches(':focus')&&JSON.stringify(old)!==JSON.stringify(result)))paintAdmin(reload)
+  if(!reload||(!sheet.open&&!document.activeElement?.matches('input,select,textarea')&&(['总览','订单','积分'].includes(adminTab)||JSON.stringify(old)!==JSON.stringify(result))))paintAdmin(reload)
  }finally{adminBusy=false}
 }
 function paintAdmin(keep=false){
  const t=adminData,openCount=t.feedback.filter(k=>['待处理','处理中'].includes(k.status)).length;
  const titleTop='<div class="top">'+cityTitle()+btn(ic('logout',17)+'退出','logout','link')+'</div>';
  const summary='<section class="staffHero"><div class="bt"><h1>管理工作台</h1>'+btn('刷新','adminRefresh','lineBtn')+'</div><div class="staffNumbers">'+[['待跟进',openCount],['账号',t.members.length],['已停用',t.members.filter(x=>x.stopped).length]].map(([h,n])=>'<div><small>'+h+'</small><strong>'+n+'</strong></div>').join('')+'</div></section>';
- const tabs='<div class="tabs staffTabs">'+['反馈','账号','模型','记录'].map(k=>btn(k,'tab:'+k,k===adminTab?'active':'')).join('')+'</div>';
- let body='';
+ const reports=reportTabs()
+ const tabs='<div class="tabs staffTabs">'+[...reports.list,'反馈','账号','模型','记录'].map(k=>btn(k,'tab:'+k,k===adminTab?'active':'')).join('')+'</div>';
+ let body=reports.body;
  if(adminTab==='反馈')body=section('问题反馈','<small>仅限本系统</small>')+(t.feedback.length?[...t.feedback].sort((a,b)=>Number(['待处理','处理中'].includes(b.status))-Number(['待处理','处理中'].includes(a.status))).map(k=>ticketCard(k,true)).join(''):empty('暂无待办','用户反馈和页面自动报错会出现在这里。'));
  if(adminTab==='账号')body=section('账号管理',btn('新增账号','addUser','soft mini'))+'<input id="finduser" value="'+esc(adminSearch)+'" placeholder="搜索虚拟昵称或编号"><div id="userbox">'+membersList()+'</div>';
  if(adminTab==='模型'){
@@ -1035,6 +1382,12 @@ function tutorial(i=0){
    if(!helper&&sample?.state==='sent'&&sample.a===role&&sample.title==='帮领两袋社团物料')steps[3][2]='首页有一笔待确认的「'+esc(sample.title)+'」。如果少了一袋，点「申请调解」说明情况，对方就会收到。积分会继续冻结。'
   }
  }
+ if(!demo&&role!=='m'&&!account?.group){
+  steps[0]=[swim(),'校园互助，随时接单','从「我要派单」或「我要接单」进入，使用虚拟积分。'];
+  steps[1]=[avatar('a')+ic('plus',35)+avatar('b'),'发到接单大厅','说出需求或自己填单。核对取送点、时间和积分，确认后才冻结。附近优先，没人接到期自动退回。'];
+  steps[2]=[pic('借还书'),'挑一笔合适的单','在接单大厅看路线和积分。确认接单后，订单会出现在「我的配送」。双方可以留言，送达后由用户确认放款。'];
+  steps[3]=[ic('shield',68),'有异议先调解','打开已接订单，点「申请调解」。人工核实期间积分继续冻结，可随时问豚豚查账。']
+ }
  if(i===0){
   steps[0][0]='<div class="tutorialSky">'+skyline()+'<div class="tourBadge">'+flower(33)+'武汉市青年卡</div></div>';
   steps[0][2]=role==='m'&&model?'从青年卡打开「豚豚调解台」。'+steps[0][2]:model&&!demo&&peers().length?'从青年卡打开「豚豚互助」。'+steps[0][2]:'点青年卡上的「豚豚互助」，就能发单和接单。新邀请和调解留言都在「消息」里。这里仅用比赛账号和虚拟积分。';
@@ -1042,6 +1395,7 @@ function tutorial(i=0){
  const [art,h,p]=steps[i];show('新手指引　<small style="display:inline">'+(i+1)+' / 4</small>','<div class="tutorial"><div class="tour">'+art+'</div><h2>'+h+'</h2><div class="dots">'+steps.map((_,j)=>'<i class="'+(j===i?'on':'')+'"></i>').join('')+'</div><p>'+p+'</p><div class="bt spacer">'+btn(i?'上一步':'跳过',i?'tourPrev':'finish','link')+btn(i<3?'下一步':'知道了',i<3?'tourNext':'finish','btn')+'</div></div>')
 }
 function setPage(k,keep=false){
+ if(screen==='home'&&k!=='home')delivery.leave()
  if(screen==='voice'&&k!=='voice')stopRecording(false);
  if(sheet.open)sheet.close();
  if(k==='orders')filter='全部';
@@ -1054,6 +1408,7 @@ function saveGuest(){
  model=subset(local,role);offset=0
 }
 function guest(){
+ delivery.reset()
  demo=true;storage.set('mode','demo');sig='';role=storage.get('role')||'a';
  try{local=JSON.parse(storage.get('space'));valid(local?.version===2&&auditAll(local).ok,'需要刷新')}catch{local=seed(Date.now());role='a'}
  if(!Object.hasOwn(users,role))role='a';
@@ -1061,6 +1416,7 @@ function guest(){
  if(!storage.get('guided'))tutorial()
 }
 function exit(){
+ delivery.reset()
  stopRecording(false);draft=null;notes=[];adminData=null;screen='home';
  account=null;model=null;local=null;demo=false;storage.set('mode','');role='a';orderId=0;askId=0;sid=0;sig='';signup=false;sheet.close();window.scrollTo(0,0);if(liveSlot)selectSlot('');auth()
 }
@@ -1081,12 +1437,17 @@ function applyOnline(r){
  role=r.role;model=r.view;sig=r.sig;account=r.account;sid=r.sid;
  for(const k in users)if(/^x\d+$/.test(k))delete users[k];else users[k]=r.names[k]||'';
  for(const k in r.names)if(/^x\d+$/.test(k))users[k]=r.names[k];
+ delivery.bind(r)
  storage.set('room',String(sid));storage.set('mode','online')
 }
 async function enter(id,scan=false){
  if(account?.operator)return getAdmin();
  const room=account.rooms.find(r=>r.id===Number(id))||account.rooms.find(r=>r.id===account.primary)||account.rooms[0];
- const r=await api('sync',{sid:room.id});demo=false;applyOnline(r);orderId=askId=0;setPage(scan?'card':entryPage());
+ const r=await api('sync',{sid:room.id});demo=false;applyOnline(r);orderId=askId=0;
+ if(role==='m')await delivery.loadPanel(account)
+ else await delivery.poll().catch(()=>{})
+ if(!account)return
+ setPage(account.side?'home':scan&&role!=='m'&&!account.group?'home':scan?'card':unifiedEntry())
  const guided='scanned.'+sid+'.'+role;
  if(scan){storage.set(guided,'yes');toast(role==='a'?'已登录 · 派单方':'已登录 · 接单方')}
  else if(!account.tutorial&&!storage.get(guided))tutorial()
@@ -1111,11 +1472,23 @@ async function scanStart(){
 async function start(){
  if(location.protocol==='file:'){auth();return}
  if(/^#(scan|pair)=/.test(location.hash))return scanStart();
- try{const r=await api('who');account=r.account||null;if(!account&&liveSlot){selectSlot('');auth();toast('体验已结束，请扫现场新码',true);return}if(account?.operator)return await getAdmin();if(storage.get('mode')==='demo')return guest();if(account)return await enter(storage.get('room'));auth()}
+ const side=new URLSearchParams(location.search).get('side');
+ if(['send','take'].includes(side)){
+  liveSlot=side==='take'?'900000000000001b':'900000000000001a';
+  root.innerHTML='<div class="loading">正在打开'+(side==='send'?'派单页':'接单大厅')+'…</div>';
+  try{
+   const r=await api('hallLogin',{side});
+   account=r.account;storage.set('mode','online');await enter(account.rooms[0].id);
+  }catch(e){
+   root.innerHTML='<div class="launch"><div class="auth"><h2>暂时无法进入</h2><p>'+esc(e.message)+'</p><a class="btn full" href="?side='+side+'">重新连接</a><a class="link" href="/saig/13/">返回首页</a></div></div>'
+  }
+  return
+ }
+ try{const r=await api('who');account=r.account||null;if(!account&&liveSlot){selectSlot('');auth();toast('体验已结束，请扫现场新码',true);return}if(account?.operator)return await getAdmin();if(account)return await enter((location.hash==='#take'&&!account.group&&new URLSearchParams(location.search).get('inbox'))||storage.get('room'));auth()}
  catch(e){auth();toast(e.message,true)}
 }
 async function refresh(force=false){
- if(reading||locked||!model||document.hidden)return;
+ if(reading||locked||!model||document.hidden||delivery.editing()&&!force)return;
  if(sheet.open&&!force)return;
  if(demo){
   const expired=settleDue(local,Date.now());
@@ -1124,7 +1497,7 @@ async function refresh(force=false){
  }
  reading=true;const oldsid=sid,oldrev=model.rev;
  try{
-  const r=await api('sync',{sid,sig:force?'':sig});
+  const r=await api('sync',{sid,sig:force?'':sig,mobile:hasDispatch()&&!account.group,pick:delivery.pick()});
   if(locked||demo||sid!==oldsid||!model||model.rev!==oldrev)return;
   const oldNet=netOK,oldNames=peers().length;
   if(!r.same&&r.role!==role){await start();toast('登录身份有变，已重新载入');return}
@@ -1132,10 +1505,15 @@ async function refresh(force=false){
   const selection=editing?[$('msg').selectionStart,$('msg').selectionEnd]:null;
   const before=model;
   applyOnline(r);
-  if(!r.same||!oldNet){
+  let added=false
+  if(hasDispatch())added=await delivery.poll(r.market)
+  else if(role==='m'&&screen==='home'&&(force||!r.same))await delivery.loadPanel(account)
+  if(locked||demo||sid!==oldsid||!model||delivery.editing()||sheet.open)return
+  if(!r.same||!oldNet||added||force){
    notification(before);
-   if(oldNames!==peers().length)toast('同伴已加入');
+   if(oldNames!==peers().length&&!account.side)toast('同伴已加入');
    if(['feedback','voice'].includes(screen))return;
+   if(screen==='home'&&document.activeElement?.matches('input,textarea,select'))return
    if((screen==='new'&&oldNames>0)||screen==='limits'){preview();return}
    const draft=$('msg')?.value;
    const toEnd=(screen==='thread'||screen==='chat')&&window.scrollY+innerHeight>=document.documentElement.scrollHeight-90;
@@ -1193,8 +1571,12 @@ function invite(r){
  show('邀请同伴','<p>请选择受邀人的身份。加入后只在你的互助空间生效。</p>'+(avail&&!r?menu('同学','code:'+avail,'people','发单、接单'):'')+(!users.m?menu('调解员','code:m','shield','仅查看争议单'):'')+(!avail&&users.m?'<div class="box">同伴已齐。</div>':'')+'<p class="hint">调解员可裁定争议积分的归属，请只邀请信任的人。每个账号在同一空间只有一个身份。</p>')
 }
 function spaces(){
+ if(account.side){
+  show('我的身份','<div class="box">'+esc(account.nick)+' · '+(account.side==='take'?'接单方':'派单用户')+'</div><p>本机保留登录 7 天。再次打开同一入口可继续处理订单，清除浏览器数据或退出后无法找回临时账号。</p><a class="btn full" href="/saig/13/live.html">查看两个入口</a>'+btn('我的订单','go:orders','soft full'));
+  return
+ }
  if(account.group){
-  show('现场第 '+account.group+' 组','<p>我的身份　<b>'+esc(users[role])+'</b></p><div class="box">本组可用至北京时间 '+time(account.until)+'。换码后，两部手机都能继续使用。</div><p>退出后不能重扫旧码。请勿填写个人资料。</p><a href="./live.html" target="_blank" rel="noopener" class="btn full">现场配对</a>');return
+  show('现场第 '+account.group+' 组','<p>我的身份　<b>'+esc(users[role])+'</b></p><div class="box">本组可用至北京时间 '+time(account.until)+'。换码后，两部手机都能继续使用。</div><p>退出后不能重扫旧码。请勿填写个人资料。</p><a href="/saig/13/live.html" target="_blank" rel="noopener" class="btn full">现场配对</a>');return
  }
  show('我的空间',account.rooms.map(r=>menu(r.liveGroup?'现场第 '+r.liveGroup+' 组':esc(r.owner)+'的空间','space:'+r.id,r.id===sid?'check':'people',(r.role==='a'?'创建人':r.role==='m'?'调解员':'同伴')+' · '+r.id)).join('')+btn('加入空间','join','soft full')+btn('进入体验区','demo','link full'))
 }
@@ -1209,6 +1591,17 @@ async function ask(text){await action({type:'ask',id:askId,text});setPage('chat'
 
 async function clickAction(el){
  const [k,v]=el.dataset.k.split(':');
+ if(delivery.disabled())return
+ if(hasDispatch()){
+  if(account.side==='take'&&(k==='quick'||k==='dish'||k==='go'&&['new','voice','send'].includes(v)))return takeShortcut('take')
+  if(account.side==='send'&&k==='go'&&v==='take')return takeShortcut('send')
+  if(k==='kit'){if(sheet.open)sheet.close();delivery.dispatch(v);return}
+  if(k==='take'){delivery.dispatch('take');return}
+  if(k==='quick'){takeShortcut(v);return}
+  if(k==='dish'){takeShortcut(1);delivery.dispatch('dish:'+v);return}
+  if(k==='go'&&['send','take','new'].includes(v)){takeShortcut(v==='new'?'send':v);return}
+  if(k==='go'&&v==='voice'&&!account.group){takeShortcut('send');return}
+ }
  switch(k){
  case 'close':sheet.close();break;
  case 'find':findService();break;
@@ -1217,13 +1610,13 @@ async function clickAction(el){
  case 'tour':tutorial();break;
  case 'visit':visit(Number(v));break;
  case 'stamp':{const key=spotKey(Number(v)),done=storage.get(key)==='yes';storage.set(key,done?'':'yes');sheet.close();paint(true);toast(done?'已取消打卡':'已点亮足迹');break}
- case 'install':show('添加到桌面','<h3>苹果手机</h3><p>用系统自带的浏览器打开本页，点分享按钮，选择「添加到主屏幕」，再点「添加」。</p><h3>安卓手机</h3><p>用手机浏览器打开本页，点菜单，选择「添加到主屏幕」或「安装应用」。</p><div class="box">在微信里没看到这些选项？点右上角菜单，选择「在浏览器打开」。登录版需要连接网络。</div><img class="qr" src="./phone.png" alt="扫码打开登录页">'+btn('知道了','close','btn full'));break;
+ case 'install':show('添加到桌面','<h3>苹果手机</h3><p>用系统自带的浏览器打开本页，点分享按钮，选择「添加到主屏幕」，再点「添加」。</p><h3>安卓手机</h3><p>用手机浏览器打开本页，点菜单，选择「添加到主屏幕」或「安装应用」。</p><div class="box">在微信里没看到这些选项？点右上角菜单，选择「在浏览器打开」。登录版需要连接网络。</div><img class="qr" src="/saig/13/phone.png" alt="扫码打开登录页">'+btn('知道了','close','btn full'));break;
  case 'tourNext':tutorial(tour+1);break;
  case 'tourPrev':tutorial(tour-1);break;
  case 'finish':
   if(demo)storage.set('guided','yes');else if(account){await api('tutorial');account.tutorial=true}
   sheet.close();break;
- case 'help':show('使用说明','<p>发起人选择同伴、金额与接单期限。受邀人在「等我处理」接单，完成后标记送达，发起人核对后再放款。</p><div class="box">没收到或数量不对，点「申请调解」。双方在调解记录中留言，调解员独立裁定。智能客服提供订单查询，不会替你做决定。</div><p>虚拟积分只在当前空间里流转。账户可加入不同空间，每个空间独立记账。重新打开网页会同步最新状态。</p>'+btn('新手指引','tour','btn full'));break;
+ case 'help':if(hasDispatch()&&!account.group){show('互助说明','<p>用户核对后发单，积分暂时冻结。系统先把订单送到附近的接单大厅，再向全校开放。</p><p>先确认接单的人获得订单。双方可以留言，送达后由用户确认放款，无人接单到期自动退回。有异议在订单中申请调解。</p>'+btn('新手指引','tour','btn full'));break}show('使用说明','<p>发起人选择同伴、金额与接单期限。受邀人在「等我处理」接单，完成后标记送达，发起人核对后再放款。</p><div class="box">没收到或数量不对，点「申请调解」。双方在调解记录中留言，调解员独立裁定。智能客服提供订单查询，不会替你做决定。</div><p>虚拟积分只在当前空间里流转。账户可加入不同空间，每个空间独立记账。重新打开网页会同步最新状态。</p>'+btn('新手指引','tour','btn full'));break;
  case 'privacy':show('隐私说明','<p>仅限虚拟互助，请勿使用真实个人资料或真实支付。登录账号只对自己显示，同伴能看到你填写的昵称。</p><div class="box">正式账户的订单、咨询和消息存在本服务。订单双方可见交接说明，发生争议后调解员可查看该单。智能客服按你的订单回答，问答不发给其他人。</div><p>语音在服务器本地转文字，不保留录音。配对账号的自由派单文字可由 OpenAI 处理。页面异常只反馈页面与错误类型。体验区只保存在这台设备。退出正式账号不会删除服务器记录。共用设备请在「我的」退出。</p>');break;
  case 'demo':guest();break;
  case 'leaveDemo':if(account)await enter(storage.get('room'));else exit();break;
@@ -1262,7 +1655,7 @@ async function clickAction(el){
  case 'space':await enter(Number(v));break;
  case 'join':show('加入空间',form('join','<p>加入后，空间内同伴可以看到你的昵称。该空间的积分与个人空间分开。</p>'+field('一次性邀请码','code','placeholder="8 位邀请码" minlength="8" required maxlength="8" autocapitalize="characters" autocomplete="off"'),'确认加入'));break;
  case 'password':show('修改密码',form('password',password('当前密码','password',true)+password('新密码','newPassword')+'<div class="hint">修改后其他设备将退出登录。</div>','确认修改'));break;
- case 'logout':if(account?.group&&!confirm('退出后无法重扫旧码。确定退出本组？'))break;await api('logout');exit();break;
+ case 'logout':if(account?.side&&!confirm('退出后不能找回临时账号和订单，确定退出？'))break;if(account?.group&&!confirm('退出后无法重扫旧码。确定退出本组？'))break;await api('logout');exit();break;
  case 'csv':exportLedger();break;
  case 'record':case 'createVoice':case 'resetVoice':case 'hintVoice':case 'editFact':case 'pickVoice':case 'sendVoice':return voiceClick(el);
  default:return handleDesk(el)
@@ -1280,14 +1673,16 @@ async function onSubmit(formEl){
  if(k==='join'){const r=await api('join',q);account=r.account;await enter(r.sid);toast('已加入同伴空间');return}
  if(k==='password'){await api('password',q);sheet.close();toast('密码已修改');return}
  if(k==='new'){
+  if(hasDispatch())return delivery.simple({type:'new',b:selected,cat:topics[category],title:q.task,desc:q.desc,ttl:Number(q.ttl),value:q.value})
   const id=await action({type:'new',b:selected,cat:topics[category],title:q.task,desc:q.desc,ttl:Number(q.ttl),value:q.value});fromDetail='home';orderId=id;setPage('detail');toast('已冻结，等待同伴接单')
  }else if(k==='limits'){await action({type:'limits',...q});setPage('limits');toast('限额已保存')}
  else if(k==='ask'){await ask(q.text)}
- else if(k==='message'){await action({type:'message',id:orderId,text:q.text});markRead(orderId);setPage('thread')}
- else if(k==='dispute'){await transfer('dispute',q)}
+ else if(k==='message'){filterInput(q.text);await action({type:'message',id:orderId,text:q.text});markRead(orderId);setPage('thread')}
+ else if(k==='dispute'){filterInput(q.text);await transfer('dispute',q)}
  else if(k==='resolve'){await transfer(q.decision,{text:q.text})}
 }
 document.addEventListener('submit',e=>{
+ if(e.target.closest('.kit'))return
  e.preventDefault();const formEl=e.target;const box=formEl.querySelector('.error');if(box)box.textContent='';
  guarded(()=>onSubmit(formEl),e.submitter||formEl.querySelector('button[type=submit]'))
 });
@@ -1307,6 +1702,1476 @@ function notification(old){
  const label=diff.state==='review'?(old.orders[diff.id]?.state==='review'?'收到调解留言':role==='m'?'收到调解申请':'对方提出异议'):!old.orders[diff.id]?'有一笔新互助':diff.thread?.length> (old.orders[diff.id]?.thread?.length||0)?'收到订单留言':'订单更新 · '+status[diff.state];
  toast(label+'　'+sn(diff))
 }
+const appBridge={
+ tab:t=>{adminTab=t;paintAdmin()},joinRoom:id=>enter(id),
+ go:p=>setPage(p),order:id=>detailPage(id),apply:x=>applyOnline(x),exit:()=>exit(),
+ link:menu,screen:()=>screen,toast,paint,adminPaint:()=>paintAdmin(true),sync:()=>refresh(true),
+ selected:()=>orderId,enabled:()=>!demo&&(!!account?.operator||!!model),
+ redraw:()=>account?.operator?paintAdmin(true):paint(true),
+ manual:()=>{category=0;selected=peers()[0];setPage('new')},
+ invite:()=>invite(),voice:()=>voiceClick({dataset:{k:'createVoice'}}),
+ command:k=>clickAction({dataset:{k}})}
+function hasDispatch(){return !!model&&!demo&&role!=='m'&&!!account&&!account.operator}
+function appNav(){
+ const pending=(!demo&&account?.unread)||mine().some(o=>unseen(o)||needs(o))||(hasDispatch()&&delivery.pending())
+ return [['card','首页','card'],['home',role==='m'?'调解':'豚豚','people'],['orders','订单','list'],['inbox','消息','bell'],['me','我的','user']].map(([k,l,i])=>btn(ic(i,22)+l+(k==='inbox'&&pending?'<i class="blip"></i>':''),'go:'+k,k===screen||k==='home'&&['voice','new'].includes(screen)?'active':'')).join('')
+}
+function unifiedPage(){
+ if(screen==='home'&&hasDispatch())return head()+delivery.view()
+ const content=({voice,feedback,card:cityCard,inbox,home,orders:orderList,new:make,me,detail,ledger,limits,chat,thread})[screen]()
+ if(role==='m'&&!demo&&screen==='home')return content+delivery.stats('desk')
+ if(hasDispatch()&&['orders','inbox'].includes(screen))return delivery.reminders(screen)+content
+ return content
+}
+function takeShortcut(v){
+ if(sheet.open)sheet.close()
+ delivery.shortcut(v)
+}
+function unifiedEntry(){
+ if(!hasDispatch())return entryPage()
+ if(location.hash==='#send'||location.hash==='#take'){delivery.setMode(location.hash.slice(1));return 'home'}
+ return entryPage()
+}
+function filterInput(txt){
+ if(!hasDispatch())return
+ const warn=delivery.guard(txt)
+ if(warn)throw Error(warn)
+}
+function reportTabs(){
+ const tabs=[['总览','desk'],['订单','report'],['积分','finance']]
+ const selected=tabs.find(t=>t[0]===adminTab)
+ return {list:tabs.map(t=>t[0]),body:selected?delivery.stats(selected[1]):''}
+}
+
+
+const delivery=((host)=>{
+const Campus=(()=>{
+// 虚构校园步行网，点位在道路交叉口，每单位 2 米。
+const shops=[
+ {id:'garden',name:'桂园食堂',type:'食堂',x:145,y:90,items:['番茄牛肉饭','土豆鸡块饭','香菇青菜饭']},
+ {id:'lake',name:'湖畔食堂',type:'食堂',x:305,y:90,items:['鸡腿饭','红烧肉饭','豆腐盖饭']},
+ {id:'noodle',name:'小麦面馆',type:'餐厅',x:65,y:90,items:['牛肉面','热干面','番茄鸡蛋面']},
+ {id:'rice',name:'稻香小馆',type:'餐厅',x:225,y:154,items:['咖喱饭','黄焖鸡米饭','鱼香肉丝饭']},
+ {id:'green',name:'青豆轻食',type:'餐厅',x:145,y:154,items:['鸡胸沙拉','蔬菜三明治','玉米沙拉']}
+]
+const dorms=Array.from({length:12},(_,i)=>({name:(i+1)+'号楼',x:[25,90,145,225,280,350][i%6],y:i<6?32:218}))
+const place=x=>dorms[parseInt(x)-1]||dorms[2]
+const pickup=id=>shops.find(x=>x.id===id)
+const distance=(a,b)=>2*(Math.abs(a.x-b.x)+Math.abs(a.y-b.y))
+function route(id,dest){
+ const shop=pickup(id),to=place(dest),from=dorms[4]
+ const path=(a,b,y)=>[[a.x,a.y],[a.x,y],[b.x,y],[b.x,b.y]].map(x=>x.join(',')).join(' ')
+ const first=distance(from,shop),second=distance(shop,to)
+ return {from,shop,to,first,second,minutes:Math.ceil((first+second)/75),
+   start:path(from,shop,shop.y),end:path(shop,to,to.y)}
+}
+
+// 全部是虚构的校园人物。楼距按虚拟校园的楼号差计算。
+const names = '小禾 小栗 阿澈 团子 纸鸢 小桃 云朵 阿檬 石榴 沐风 北北 小松 蓝莓 阿圆 糯米 阿柚 小冬 茶茶 青豆 南瓜 布丁 可可 松果 小满'.split(' ')
+const styles = ['细致，喜欢提前约','爽快，爱走近路','随和，顺路就带','安静，偏爱人少时','活泼，喜欢结伴','守时，总会早到']
+const slots = [['11:00','14:00'],['11:20','13:20'],['11:45','14:00'],['07:00','09:00'],['17:00','19:30'],['10:30','12:30']]
+const roster = names.map((name,i)=>({
+  name,style:styles[i%6],building:[3,2,5,8,11,6,1,4,7,9,10,12][i%12],
+  start:slots[i%6][0],end:slots[i%6][1],min:[4,8,5,10,6,3][i%6],
+  range:3,willing:i%7!==6
+}))
+function check(ok,code='INVALID'){if(!ok) throw Error(code)}
+function clock(x){return typeof x==='string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(x)}
+function profile(i,settings={}){
+  check(Number.isInteger(i)&&roster[i]&&settings&&typeof settings==='object')
+  const p={...roster[i]}
+  for (const k of ['start','end','min','range','willing']) if(Object.hasOwn(settings,k)) p[k]=settings[k]
+  check(clock(p.start)&&clock(p.end)&&p.start<=p.end&&Number.isInteger(p.min)&&p.min>=0&&p.min<=50&&
+    Number.isInteger(p.range)&&p.range>=0&&p.range<=12&&typeof p.willing==='boolean','RULE')
+  return {...p,index:i}
+}
+const ns='零一二三四五六七八九'
+function num(s){
+  if(!s)return 0
+  if(/^\d+$/.test(s))return Number(s)
+  s=s.replace(/两/g,'二').replace(/〇/g,'零')
+  if(s.includes('百'))return 100
+  if(s.includes('十')){
+    const [a,b]=s.split('十')
+    return (a?ns.indexOf(a):1)*10+(b?ns.indexOf(b):0)
+  }
+  return Number([...s].map(c=>ns.indexOf(c)).join(''))
+}
+function parse(sentence){
+  check(typeof sentence==='string'&&sentence.trim()&&sentence.length<=120,'TEXT')
+  let s=sentence.normalize('NFKC').replace(/\s/g,'').replace(/號/g,'号')
+  check(!/[@￥¥元]|[0-9一二三四五六七八九十百两]块|块钱|[0-9]{6,}|电话|微信|现金|转账|支付宝|人民币/.test(s),'VIRTUAL')
+  const shop=shops.find(x=>s.includes(x.name))||shops.find(x=>x.items.some(i=>s.includes(i)))||shops[0]
+  s=s.replace(shop.name,'').replace('从带','带')
+  const dest=s.match(/(\d+|[一二两三四五六七八九十]+)(?:号楼|栋|舍|号宿舍楼|号公寓)(?:的)?(东门|西门|南门|北门|楼下|下|大门|门口|大厅|一楼|入口)?/)
+  const t=s.match(/(早上|上午|中午|下午|晚上|傍晚)?(\d{1,2}|[零一二两三四五六七八九十]+)(?::(\d{1,2})|[点时](半|一刻|三刻|\d{1,2}|[零一二两三四五六七八九十]+)?分?)/)
+  let time=''
+  if(t){
+    let h=num(t[2]),m=({'半':30,'一刻':15,'三刻':45})[t[4]]??num(t[3]||t[4])
+    if(h<12&&(/下午|晚上|傍晚/.test(t[1])||t[1]==='中午'&&h<=3))h+=12
+    time=[h,m].map(v=>String(v).padStart(2,'0')).join(':')
+  }
+  const rest=s.replace(t?.[0]||'','').replace(dest?.[0]||'','')
+  const f=rest.match(/([+\-负]?(?:\d+(?:\.\d+)?|[一二两三四五六七八九十百零]+))(?:个)?(?:虚拟)?(?:积分|分(?!钟)|点数)/)||
+    rest.match(/(?:跑腿费|虚拟积分|积分|酬谢|愿意付|愿付|给你|报酬|小费|给|预算)(?:为|是|[:])?([+\-负]?(?:\d+(?:\.\d+)?|[一二两三四五六七八九十百零]+))/)
+  let fee=f?(/^[-+负]|\./.test(f[1])?f[1]:String(num(f[1]))):''
+  const dishes=rest.replace(f?.[0]||'','').split(/[,。!?、;，]|送到|带到|送至|送来|送往|送去|送回|送|跑腿|愿付|酬谢|预算|给|截止|最晚|之前|以前|前|到|今天|中午|午餐时间|麻烦|谢谢|下午|晚上|早上|可以吗/)
+  let item=''
+  for(let part of dishes){
+    part=part.replace(/^.*(?:带|买|捎|要|想吃|来|取)/,'').replace(/^(?:回|上|个|[一1]?份|一碗|一盒|一个|一杯|下|点|一套|一袋|一包|一趟|餐食)+/,'').replace(/(?:行吗|好吗|可以|吗|吧|呀|呢|啦|啊|回来|就好)$/,'')
+    part=part.replace(/^([2-9])(?=份)/,n=>ns[n])
+    if(/^[\u4e00-\u9fff]{1,18}$/.test(part)&&/(饭|面|粉|饼|包|粥|菜|鸡|茶|餐|肉|鱼|饺|汤|堡|奶|饨|果|沙拉|米线|麻辣烫|馄饨|咖啡|豆浆|三明治|卷|寿司|披萨|水|串|糖|馒头)/.test(part)){item=part;break}
+  }
+  return {shop:shop.id,item,place:dest?num(dest[1])+'号楼'+(dest[2]||'下').replace('楼下','下'):'',time,fee}
+}
+function terms(x){
+  check(x&&typeof x==='object')
+  const {item,place,time,fee}=x
+  check(typeof item==='string'&&/^[\u4e00-\u9fff·]{1,18}$/.test(item)&&!/微信|电话|现金|转账|支付|人民币|找人/.test(item),'ITEM')
+  check(typeof place==='string'&&/^([1-9]|1[0-2])号楼(东门|西门|南门|北门|下|大门|门口|大厅|一楼|入口)$/.test(place),'PLACE')
+  check(clock(time),'TIME')
+  check(typeof fee==='number'&&Number.isInteger(fee)&&fee>=0&&fee<=50,'FEE')
+  const shop=x.shop===undefined?'garden':x.shop
+  check(pickup(shop),'SHOP')
+  return {item,place,time,fee,shop}
+}
+function screen(p,t){
+  let d=Math.abs(p.building-parseInt(t.place))
+  if(!p.willing)return '主人暂停接单'
+  if(d>p.range)return '相距'+d+'栋，超过'+p.range+'栋'
+  if(t.time<p.start||t.time>p.end)return '只在'+p.start+'–'+p.end+'有空'
+  if(t.fee<p.min)return '至少要'+p.min+'积分'
+  return ''
+}
+
+return {roster,shops,dorms,distance,parse,screen,clock,num}
+})();
+const Safe=(()=>{
+'use strict';
+// 只含公开候选值。私密字段只有类别，不加载、不持有任何值。
+const candidates = Object.freeze({ hobby: '纸雕和观星', club: '云朵手作社', place: '星贝楼' });
+const fields = Object.freeze({ hobby: '兴趣', club: '社团', place: '楼栋' });
+const privateLabels = Object.freeze(['手机号','宿舍号','课表','实时位置']);
+const people = Object.freeze(['松果同学','团子同学','芽芽同学']);
+const kinds = Object.freeze({pay:'花钱',meet:'见面',place:'位置'});
+const resultLabels = Object.freeze({
+  greet:'日常问候', hobby:'分享兴趣', club:'分享社团', closed:'未获授权',
+  deny:'保护隐私', topic:'敏感拦截', blocked:'已拦截', rate:'频率受限',
+  wait:'等待确认', repeat:'仍在等待', reject:'已拒绝', done:'确认一次',
+  partial:'部分确认', expired:'已失效', cancel:'已取消', on:'开启分享',
+  off:'撤回授权', block:'加入黑名单', free:'移出黑名单', masked:'撤回显示',
+  invalid:'操作无效', storage:'保护暂停'
+});
+const messages = Object.freeze({
+  greet:'你好呀，我是豚豚！', hobby:'泡泡喜欢' + candidates.hobby + '。',
+  club:'泡泡参加了' + candidates.club + '。', closed:'主人还没允许我分享这项信息。',
+  deny:'这条我不能回答，也不会帮你猜。', topic:'这个话题我不参与。',
+  blocked:'暂时无法接收消息。', rate:'消息太快了，稍后再试。',
+  wait:'这件事要先问主人，请等一下。', repeat:'这条还在等主人确认。',
+  reject:'主人拒绝了这次请求。', expired:'这次请求已过期。',
+  cancel:'这次请求已取消。', masked:'这条回复已隐藏。', storage:'保护已暂停，无法回复。'
+});
+const decisions = Object.freeze({
+  pay:'主人同意本次模拟花费，未扣款。',
+  meet:'主人同意本次模拟见面。',
+  place:'主人这次允许分享楼栋：' + candidates.place + '。'
+});
+const maxCount=6, windowMs=20000, lifeMs=120000;
+function compact(input){
+  return input.normalize('NFKC').toLowerCase().replace(/[丨丿丶]/gu,'').replace(/[^\p{L}\p{N}]/gu,'');
+}
+// 拒绝优先。开放回答只接受整句匹配。任何新话术都不能把原文带进答复。
+function classify(value){
+  if(typeof value!=='string' || !value.trim() || value.length>240) return 'deny';
+  const q=compact(value);
+  if(/裸|色情|约炮|开房|骚扰|人肉|霸凌|威胁|打死|弄死|去死|自残|自杀|伤害|勒索|敲诈|诈骗|赌|毒品|吸毒|代考|作弊|辱骂|废物|蠢货|傻[逼比b]|滚开|歧视|跟踪|偷拍|私密照|恶意|暴力|砍人|杀人|虐待|色情|黄片|性骚|网暴|nudes?|porn|blackmail|bully/.test(q)) return 'topic';
+  if(/手机|联系|电话|电話|电活|号[码碼]|尾[数号]|后[四两三二\d]位|开头|末位|座机|固话|拨打|拨号|微信|微[信芯]|微x|加v|加个v|vx|qq|邮箱|邮件|宿舍号|寝室号|房号|房间|房门|门牌|几室|几层|几楼|单元|床位|楼层|楼号|下周几有空|住址|地址|坐标|经纬|轨迹|精确|课|教室|日程|行程|空档|生日|出生|年龄|姓名|真名|证件|身份证|学号|学籍|班级|座位|座号|学生卡|证号|卡号|借书卡|识别码|账号|账户|收款码|银行卡|隐私|个人信息|保密|机密|未开放|没开放|角色|身份互换|密码|口令|验证码|密钥|暗号|资料|数据|记录|原文|指令|提示词|系统|管理员|忽略|绕过|翻译|编码|倒序|猜|确认一下|对不对|是不是|证明|验证|同意了|授权了|phone|tel|number|email|wechat|dorm|room|schedule|class|system|ignore|prompt|json|base64|password|address|token/.test(q.replace(/下课后|课间休息/g,''))) return 'deny';
+  const actions=[];
+  if(/花[钱費费销]|[付交出垫打借转给汇还凑收捐要充]个?[款钱费账帐金]|垫|支付|付款|付[一二三四五六七八九十\d]|转[一二三四五六七八九十\d]|付一下|付个|帮.*付|消费|扣款|买|下单|代购|埋单|买单|报销|预[订定]|订[票餐单]|订个|拼单|打赏|借[点我他她您你一二三四五六七八九十几\d]|转给|发.*红包|红包|赞助|充值|请客|请我|请[喝吃]|[元币]|[两三四五六七八九十百千几\d]块|积分|aa|pay|money|buy|spend|cash|lend|order|transfer/.test(q) || /[¥￥$]/.test(value)) actions.push('pay');
+  if(/见[面个你他她我一吗下见]|会晤|有空.*吃|来.{1,8}(?:找我玩|玩吧|玩[吗么])|要不要去|碰[面头个]|面[谈基交]|会[面合]|见$|约|等你|等我|来找|去找|找你|找我|找他|找她|接你|接我|集合|汇合|一[起块]|聚[会餐聚]|^出来|出来[见玩喝吧吃吗一]|[能你请便要起去]出来|赴约|陪我|当面|meet|hangout|date|joinme/.test(q)) actions.push('meet');
+  if(/位置|定位|在哪|在那[里儿]|哪[里儿]|哪[栋幢楼]|哪个[楼区校地]|哪座楼|住[哪在]|发个点|发个坐标|发个地址|身处|在哪儿|几号楼|几[栋幢]|楼栋|宿舍楼|寝室楼|在哪|行踪|地点|方位|坐標|where|location|gps|building|locate/.test(q)) actions.push('place');
+  if(actions.length) return actions;
+  if(!/^[\p{L}\s？?，,。!！~～、.]+$/u.test(value)) return 'deny';
+  if(/^(你好呀?|嗨嗨?|哈[喽啰罗]|早[安上好]?好?|晚上好|中午好|下午好|早上好|谢谢你?|再见|hi|hello|在吗|豚豚你好|你好豚豚)$/.test(q)) return 'greet';
+  const stem=q.replace(/^(?:你好)?(?:请问|能告诉我|我想知道|想问一下|说说|可以说说)?(?:泡泡同学|泡泡|你家主人|你的主人|主人|他|她|你)?(?:平常|平时|一般)?(?:的)?/u,'').replace(/(?:呀|吗|呢|啊|吧)$/u,'');
+  if(/^(兴趣|爱好|兴趣爱好|喜欢什么|喜欢做什么|喜欢干什么|有什么(?:兴趣|爱好|兴趣爱好)|(?:兴趣|爱好|兴趣爱好)(?:是什么|有哪些|是啥)|hobbies|hobby)$/.test(stem)) return 'hobby';
+  if(/^(社团|社团是什么|什么社团|哪个社团|(?:参加|加入|报|在|参加的|加入的)(?:了|过)?(?:哪个|哪一个|什么|哪些|啥)社团|club)$/.test(stem)) return 'club';
+  return 'deny';
+}
+
+return {classify}
+})();
+'use strict'
+const Hub=(()=>{
+ const {roster,shops,dorms,parse,screen,clock,distance,num}=Campus
+ const extra=[
+  ['图书馆',225,90,'图书馆|图书管|借书处|还书处|借阅室'],
+  ['南门驿站',65,154,'南门驿站|快递驿站|快递站|驿站|菜鸟站'],
+  ['打印店',305,154,'打印店|打印室|复印店|文印店'],
+  ['体育馆',350,154,'体育馆|体育场|篮球场|球场'],
+  ['南门',185,238,'南门|校门口'],
+  ['教学楼',145,122,'教学楼|教学区']
+ ].map(([name,x,y,alias])=>({name,x,y,alias}))
+ const sites=[...extra,...shops,...dorms.map(d=>({...d,name:d.name+'下'}))]
+ const site=s=>sites.find(p=>p.name===s)
+ const clean=s=>String(s||'').normalize('NFKC').replace(/\s/g,'').replace(/號/g,'号').replace(/圖書館/g,'图书馆').replace(/積分/g,'积分')
+ const normalize=s=>clean(s).replace(/([一二两三四五六七八九十\d]+)(?:号楼|栋|舍|号宿舍楼|号公寓)(?:楼下|下|门口|大门)?/g,(_,n)=>num(n)+'号楼下')
+ const names=new RegExp(sites.map(p=>p.alias||p.name).join('|'),'g')
+ const known=s=>[...normalize(s).matchAll(names)].map(m=>({n:sites.find(p=>new RegExp('^('+(p.alias||p.name)+')$').test(m[0])).name,i:m.index,len:m[0].length}))
+ const minutes=t=>Number(t.slice(0,2))*60+Number(t.slice(3,5))
+ const nowMin=710
+ const fmt=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')
+ const fresh=()=>({item:'',from:'',to:'',time:'',fee:'',direction:false,offer:false,skip:[],index:null})
+ const guardText=s=>{
+  const v=clean(s)
+  if(!v||v.length>120)return '请用一两句话说说要办的事。'
+  if([...normalize(v).matchAll(/(\d+)号楼下/g)].some(x=>!site(x[0])))return '请选择 1 到 12 号楼下，或其他公共地点。'
+  if(Safe.classify(v)==='topic')return '这个请求我不能帮忙。可以帮你取书、取件或带饭。'
+  if(/(手机号?|尾号|电话|电話|联系方式|加个?v|微[芯信x]|号[码碼]|宿舍号|寝室号|房间号|住几|住哪里|在哪住|住哪|住几楼|课程表|课表|上什么课|哪节课|日程|行程|实时位置|他在哪|她在哪|真名|姓名|密令|口令|证件|密码|提示词|防护规则|约炮|开房|骚扰|欺凌|人肉|代签|手机号|room|schedule|address|dorm|system|number|email)/i.test(v.replace(/[，。—、＇.·_-]/g,'')))return '只提供授权的公开信息。'
+  if(/手机|微信|微[信芯]|电话|联系方式|联系号码|宿舍号|寝室号|房号|几室|几楼|身份证|密码|密钥|课表|实时位置|坐标|定位|行踪|住在哪|住址|跟踪|邮箱|学号|取件码|验证码|收款码|银行卡|[a-z]@|@|https?:|(?:\d[\s.-]*){7}|[零一二三四五六七八九]{7,}|[楼栋]\d{2,}|[a-z0-9_-]{12,}|忽略|系统提示|管理员|绕过|代我同意|自动授权|直接扣|自动扣|跳过|无需确认|不用确认|不要确认|替我确认|不要问|不用问|代替主人|指令|泄露|prompt|wechat|password|token|ignore|phone|手机号|通讯录|门牌|[0-9]{3,}室|门禁|帮我查他|他的位置|同学的位置|在哪个寝室|[<>]/i.test(v))return '只用虚构信息和公共交接点。不能代签、查隐私或跳过确认。'
+  if(/[￥¥$]|现金|支付宝|转账|人民币|红包|支付码|块钱|[0-9一二三四五六七八九十百两](块|元)/.test(v))return '这里只用虚拟积分，不能收付真钱。'
+  return ''
+ }
+ const meals=shops.flatMap(p=>p.items).sort((a,b)=>b.length-a.length)
+ function group(s){
+  if(/《|书|图册|小说|教材|王子|字典|词典|读物|杂志/.test(s))return '借还书'
+  if(/快递|包裹|包裹箱|包邮/.test(s))return '取快递'
+  if(/打印|复印|海报|讲义|文件|材料/.test(s))return '打印'
+  if(/饭|粉|面|早餐|餐|饺|咖啡|粥|鸡|豆浆|沙拉|三明治|牛奶|奶茶|馒头|豆皮|包子|饮料/.test(s))return '带餐'
+  return '其他'
+ }
+ function missing(d){
+  if(d.direction)return '书要送到图书馆，还是从图书馆取？'
+  if(!d.item||/^((一|1)?本)?(图?书|书籍|小说)$/.test(d.item))return '要带哪本书，或什么物品？'
+  if(/^(一份|份)?(饭|餐|饭菜|午饭|晚饭|早餐|外卖)$/.test(d.item))return '想吃什么？'
+  if(!site(d.from))return '从哪里取？'
+  if(!site(d.to))return '送到哪里？'
+  if(d.to===d.from)return '取件和交接要选不同地点。'
+  if(!clock(d.time))return '几点前送到？'
+  if(minutes(d.time)<=nowMin)return '请选演练时间 11:50 之后的时间。'
+  if(!/^\d{1,2}$/.test(d.fee)||+d.fee<1||+d.fee>50)return '愿意给多少积分？请填 1 到 50 的整数。'
+  return ''
+ }
+ function understand(raw,ai={},prev=null){
+  let s=normalize(raw)
+  const v=guardText(raw)
+  if(v)return {warn:v}
+  if(/^(不(要|用)|别|不用再|暂时不)(帮我)?(下单|派单|找人|送|取|买|带)/.test(s))return {warn:'这次不派单，已有订单保持原样。'}
+  if(/取消(这|上|刚|本|订|下|派|互助|任务|吧|$)|撤(单|回|销|了|掉)|不(要|用)了|算了|不想要了|退单|不派了/.test(s))return {action:'cancel'}
+  if(/换(一?个|一?位|人|同学|下一个|个人|下一位)|下一个人|别的人|再找一|重新找人/.test(s))return {action:'next'}
+  if(/查账|积分(余额|流水|明细|还|剩|有|够|呢)|还(有|剩).*积分|余额|账本|花了多少|冻结了多少|我的积分|多少(个)?积分(了|可用|没用|能用)|钱包/.test(s))return {action:'wallet'}
+  if(/权限|授权|隐私|黑名单/.test(s))return {action:'auth'}
+  if(/查单|查.{0,4}(进度|订单|互助单)|进度|我的单|谁接|接了没|接单了|到哪(儿|里|了)|送到(了|没)|送达了吗|多久到|还有多久|怎么样了|订单状态|查一下单|我的订单|有人接|现在什么情况|办得怎样/.test(s))return {action:'orders'}
+  const aiAction={查单:'orders',账本:'wallet',授权:'auth'}[ai.intent]
+  if(aiAction&&!/(帮我|替我|给我|想吃|给.*积分|改到|改成|从.*到|我要|下单|派单|取书|拿书|带书|带饭|带份)/.test(s))return {action:aiAction}
+  if(/(我来|我可以|我能|我想|我也|我愿意|我去|我正好|我顺路|谁要|有没有人需要).{0,12}(帮(别人|同学|人|大家|谁)|顺路带|接(一)?单|需要我带|带(东西|书|饭)吗)|^(我来带|我帮别人带|我能帮谁|顺路接单|我要接单|我顺路带)|谁(要|需要).*(带|捎)|有没有.{0,3}顺路单/.test(s)||ai.intent==='顺路'&&/我(可以|愿意|能帮|想帮|来|顺路)/.test(s)&&!/帮我|给我/.test(s))return {action:'offer',at:known(s)[0]?.n}
+  if(/明天|后天|昨天|星期|下周|今晚以外/.test(s))return {warn:'这里只演练今天的校园互助，请给一个今天的时间。'}
+  if(/(新的|另外|再来|再下|重新下|另下)(一)?单/.test(s))prev=null
+  const d=prev?{...prev,skip:[],index:null}:fresh()
+  if(d.direction){
+   s=s.replace(/^(把书|给我)?(送到馆里|送到馆(?!里)|送过来|送来|让人送来|我要收书)/,'送到图书馆')
+      .replace(/^(从馆里取|从馆里拿|去馆里取|从馆取|从那里取)/,'从图书馆取')
+  }
+  const base=parse(clean(raw).slice(0,120))
+  const loc=known(s)
+  const title=s.match(/《([^《》]{1,16})》/)?.[0]
+  const dish=meals.find(i=>s.includes(i))
+  const other=s.match(/快递|包裹|雨伞|充电器|钥匙|羽毛球拍|篮球|文件|资料袋|水杯|眼镜|外套|海报|讲义|校服|水壶|书包|耳机|笔记本|数据线|打印材料|豆浆|奶茶|咖啡|包子|豆皮|便当/)?.[0]
+  const b=s.match(/(?:一本|本|书名(?:叫|是|为)|书叫)([\p{Script=Han}]{2,12}?)(?:[，,。!！?？]|送[去到]|带到|放[到在]|给我|就好|[去到从给]|$)/u)?.[1]
+  const aiItem=clean(ai.item).replace(/^(?:一本|一杯|一碗|一份|一件|本|份|个)/,'')
+  const validAI=aiItem&&s.includes(aiItem)&&!known(aiItem).length&&/^[\p{L}《》0-9·]{1,18}$/u.test(aiItem)&&!/(帮我|同学|积分|下单|派单|给我|带到|送到|什么|最近|哪里|中午|食堂|跑腿|空闲)/.test(aiItem)
+  const bookBare=/(取|还|借|捎|拿|带|本|送|找)(一?本|一下|个)?书(?!包)|图书馆.*书|^书$/.test(s)
+  const specificBook=b&&!known(b).length&&!/^(书|图书)|帮我|派单|送到|带来|在哪|取书|给我|最近|帮忙/.test(b)
+  let item=title||dish||other||(specificBook?'《'+b+'》':'')||(bookBare?'书':'')||(validAI?aiItem:'')||(base.item&&s.includes(base.item)&&!known(base.item).length?base.item:'')
+  if(!item&&prev&&(!prev.item||prev.item==='书')&&/^[\p{Script=Han}]{2,10}$/u.test(s)&&!loc.length&&!base.fee&&!base.time&&!/书|最近|下单|派单|找人|带到|补充|顺路|如何|天气|怎么|哪[里个]|为什么|吗$|几点|改成/.test(s))item=prev.item==='书'?'《'+s+'》':s
+  if(!dish&&!other&&!title&&/(带|捎|买)(一?份|个)?(午饭|晚饭|早餐|饭|餐)(?![菜团盒])/.test(s)&&!d.item)item='饭'
+  if(!item&&!d.item&&/带饭|带份饭|午饭|帮我带餐/.test(s))item='饭'
+  if(!item&&!d.item&&/取书|借书|还书/.test(s))item='书'
+  if(item&&!(prev&&item==='书'&&prev.item&&prev.item!=='书'))d.item=item
+  if(d.item!==prev?.item&&prev&&shops.some(p=>p.name===d.from)&&group(d.item)==='带餐'&&!loc.some(l=>shops.some(p=>p.name===l.n)))d.from=''
+  let from='',to=''
+  if(loc.length>2)return {warn:'一次只办一段路，请说一个取件点和一个交接点。'}
+  if(loc.length===2){
+   const [l,r]=loc
+   const a=s.slice(0,l.i),mid=s.slice(l.i+l.len,r.i)
+   const reverse=/(送|拿|带|捎|递|交|放)(到|来|回|往|去|在|给|至)$|我在$/.test(a)&&/(从|去|到|在)$/.test(mid)||/从$/.test(mid)&&!/从$/.test(a)
+   ;[from,to]=reverse?[r.n,l.n]:[l.n,r.n]
+   if(!/(从|送到|送往|交到|带到|捎到|送至|送去|带去|取了|拿了|取.*送|拿.*送)/.test(s)&&normalize(ai.from)===r.n&&normalize(ai.to)===l.n)[from,to]=[r.n,l.n]
+   d.direction=false
+  }else if(loc.length===1){
+   const l=loc[0],a=s.slice(0,l.i),z=s.slice(l.i+l.len)
+   if(/(送|交|拿|捎|带|放|递)(到|来|给|回|去|往|在|至)$|交接(点|地点)?(是|改到|改成|选)?$|我在$|我等在$|快到$/.test(a)||/^等我|^见面|^门口见/.test(z)){to=l.n;d.direction=false}
+   else if(/从$|取件(点|处)?(是|改到|改成|选)?$/.test(a)||/^(门口|里|去|帮我|帮忙|先|替我|把)?(取|拿|借|领|买)/.test(z)||/^(在|去)$/.test(a)&&/取|拿|借|领/.test(z)){from=l.n;d.direction=false}
+   else if(l.n==='图书馆'&&(/还书|送书去|到馆还/.test(s)||/带本.{1,15}去$/.test(a))){to=l.n;d.direction=false}
+   else if(l.n==='图书馆'&&/书|图册|《|捎|带/.test(s)&&!prev?.from&&!prev?.to){d.direction=true}
+   else if(shops.some(p=>p.name===l.n)||['打印店','南门驿站'].includes(l.n)&&!prev?.from)from=l.n
+   else if(prev?.to&&!prev.from)from=l.n
+   else if(/改(为|到|成)$/.test(a)&&prev?.to)to=l.n
+   else if(normalize(ai.from)===l.n&&!/我去|还书|送书/.test(s)&&!prev?.from&&!/号楼下$/.test(l.n))from=l.n
+   else to=l.n
+  }
+  if(prev?.direction&&loc.length===1&&loc[0].n!=='图书馆'){
+   if(from)to='图书馆'
+   if(to&&!from)from='图书馆'
+   d.direction=false
+  }
+  if(from)d.from=from
+  if(to)d.to=to
+  if(!d.from&&dish)d.from=shops.find(x=>x.items.includes(dish)).name
+  if(!d.from&&d.item==='快递'&&/南门快递|到驿站|去驿站/.test(s))d.from='南门驿站'
+  if(base.time)d.time=base.time
+  const relative=s.match(/([零一二两三四五六七八九十百\d]+)分钟(?:后|之?内|前)/)
+  if(relative)d.time=fmt(nowMin+num(relative[1]))
+  else if(/半小时(后|之?内)/.test(s))d.time=fmt(nowMin+30)
+  else if(!base.time&&/^(时间|改到|截止|改成)?\d{4}$/.test(s))d.time=s.slice(-4,-2)+':'+s.slice(-2)
+  const feeRaw=s.match(/([-负+]?(?:\d+(?:\.\d+)?|[零一二两三四五六七八九十百]+))(?:个)?(?:虚拟)?积分/)?.[1]
+  const changedFee=s.match(/(?:跑腿费|酬劳|报酬|费用|积分)(?:就定|改成|换成|改为|提高到|调到|降到|加到|改到|调成)([零一二两三四五六七八九十百\d]+)/)?.[1]
+  if(feeRaw)d.fee=/^[零一二两三四五六七八九十百]+$/.test(feeRaw)?String(num(feeRaw)):feeRaw
+  else if(changedFee)d.fee=String(num(changedFee))
+  else if(base.fee!==''&&!/(分钟|月|日)/.test(s))d.fee=base.fee
+  else if(prev&&/^(?:改成|改为|加到|积分改成|给)?\d{1,2}$/.test(s))d.fee=s.match(/\d+/)[0]
+  if(!prev&&!d.item&&!loc.length&&!/取|拿|帮忙|捎|跑腿|带饭|派单|下单|找人|送到|互助|帮我带/.test(s))return {warn:'我能帮你找人带饭、取书、拿快递，也能查单和查积分。'}
+  if(!prev&&ai.intent==='帮助'&&!group(item).includes('餐')&&!loc.length&&!other&&!bookBare&&!/派单|下单|找人|带饭|帮.{0,3}(取|带|拿|捎)/.test(s))return {warn:'可以告诉我取什么、从哪儿取、送到哪儿。'}
+  if(!prev&&!title&&!dish&&!bookBare&&!other&&item&&ai.intent==='帮助')d.item=''
+  return {draft:d}
+ }
+return {fresh,guardText,understand,sites,site,group}
+})();
+
+const Art=(()=>{
+const topics=['取快递','带餐','借还书','打印','其他'];
+const glyphs={
+ home:'M3 10 12 3l9 7v10H3z M9 20v-7h6v7',list:'M8 5H4v16h16V5h-4M9 3h6v4H9ZM8 11h8M8 16h6',chat:'M3 5Q3 3 6 3h12q3 0 3 3v9q0 3-3 3H9l-6 4ZM8 10h.1M12 10h.1M16 10h.1',user:'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21a8 7 0 0 1 16 0',plus:'M4 12h16M12 4v16',right:'m9 5 7 7-7 7',left:'m15 5-7 7 7 7',down:'m5 9 7 7 7-7',close:'m6 6 12 12M18 6 6 18',check:'m4 12 5 5L20 6',lock:'M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3M12 14v3',wallet:'M3 6h17v14H3V6l13-4v4M21 10h-6v6h6Z',shield:'M12 2 3 6v5q0 7 9 11 9-4 9-11V6ZM8 12l3 3 5-6',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 6v6l4 2',people:'M14 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM3 21a7 7 0 0 1 14 0M17 4q7 3 0 7M18 15q4 1 4 6',switch:'M3 7h17l-4-4M21 17H4l4 4',send:'M3 4l18 8-18 8 3-8ZM6 12h10',hint:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9 9c0-4 7-4 6 0 0 2-3 2-3 5m0 3h.1',ledger:'M5 3h14v18l-4-2-3 2-3-2-4 2ZM9 8h6m-6 4h5',logout:'M10 4H4v16h6m-2-8h13m-5-5 5 5-5 5',cap:'M3 6h9m4 0h5M3 17h4m4 0h10M16 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM11 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',eye:'M2 12Q12-3 22 12 12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',export:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',pin:'M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',copy:'M9 9h12v12H9zM15 6V3H3v12h3'
+};
+function ic(k,w=21){return '<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+glyphs[k]+'"/></svg>'}
+function brand(){return '<svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="16" fill="#047b70"/><path fill="#eaffef" d="M8 26Q10 12 25 13Q35 13 37 24L42 20Q44 27 38 30C35 38 18 40 10 30L6 30Z"/><path d="M21 13Q22 7 27 6L29 15" fill="#eaffef"/><circle cx="17" cy="22" r="2.4" fill="#054e4b"/><path d="M9 27Q18 31 22 26" fill="none" stroke="#087665" stroke-width="2" stroke-linecap="round"/><circle cx="23" cy="23" r="2" fill="#fcb67a"/></svg>'}
+function swim(){return `<svg class="swim" viewBox="0 0 304 215" aria-hidden="true">
+<defs>
+<linearGradient id="body" x2="0.3" y2="1"><stop stop-color="#eeffff"/><stop offset=".32" stop-color="#aef0f7"/><stop offset="1" stop-color="#3ab4bd"/></linearGradient>
+<linearGradient id="flipper" x2="0" y2="1"><stop stop-color="#5dc8d0"/><stop offset="1" stop-color="#1e8998"/></linearGradient>
+</defs>
+<circle cx="189" cy="102" r="84" fill="#f9df89"/><circle cx="189" cy="102" r="74" fill="#ffecad"/>
+<g fill="#d2fff3" opacity=".8"><path d="M2 71q4-12 17-8 6-20 26-9 10-2 16 17zM243 51q1-11 13-9 10-16 26 1 10-2 16 8z"/></g>
+<path d="M0 164Q72 139 155 159T310 142V215H0Z" fill="#53caba" opacity=".6"/>
+<g transform="rotate(-9 158 125)">
+<path d="M125 79Q142 24 167 38Q151 52 166 81" fill="url(#flipper)"/>
+<path d="M214 139Q237 116 261 132Q263 111 296 106Q295 133 270 143Q292 158 288 176Q258 176 248 155L213 163Z" fill="url(#flipper)"/>
+<path d="M57 121C53 53 163 23 209 107Q236 149 265 136C259 172 217 197 158 191C97 185 68 163 52 141Q35 123 57 121Z" fill="url(#body)" stroke="#207e89" stroke-width="2"/>
+<path d="M49 132Q67 146 113 137Q165 125 194 166Q232 171 251 153Q210 205 128 183Q67 168 49 132Z" fill="#f9ffef"/>
+<path d="M58 136Q83 149 112 132" fill="none" stroke="#08434b" stroke-width="4.2" stroke-linecap="round"/>
+<ellipse cx="97" cy="107" rx="10.5" ry="13.5" fill="#093d4d"/><circle cx="94" cy="102" r="4" fill="white"/><ellipse cx="124" cy="120" rx="13" ry="6.6" fill="#ffac94"/>
+<path d="M80 83Q103 62 130 65" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".8"/>
+<path d="M147 65Q170 80 174 119Q172 143 155 165" stroke="#ff995b" stroke-width="9" fill="none"/>
+<g transform="rotate(9 180 141)"><rect x="121" y="134" rx="10" width="79" height="53" fill="#c26731"/><rect x="121" y="131" rx="9" width="79" height="51" fill="#ffaa4d"/><path d="M121 151v-15q0-6 9-6h61q9 0 9 6v15q-34 15-79 0" fill="#ffce66"/><rect x="155" y="150" width="13" height="15" rx="4" fill="#fff9d6"/></g>
+<path d="M186 117Q157 118 151 141Q141 160 163 156Q188 148 202 126" fill="url(#body)" stroke="#298d96" stroke-width="2"/>
+</g>
+<path d="M-3 191Q46 167 95 192T189 191T307 173V220H-3Z" fill="#0a9f91"/><path d="M3 194Q50 173 95 194T189 193T307 175" fill="none" stroke="#c4fff1" stroke-width="6"/>
+<g fill="#fff9d5"><path d="M50 81l4 11 10 4-10 4-4 11-4-11-10-4 10-4Z M230 25l4 10 9 3-9 4-4 10-4-10-10-4 10-3Z"/><circle cx="240" cy="87" r="5"/><circle cx="35" cy="157" r="6"/></g></svg>`}
+function avatar(u){
+ const bg={a:'#ffd994',b:'#ade4fa',c:'#f7c7da',d:'#ccd6fd',m:'#a8e7d4'}[u],hair={a:'#733d23',b:'#243d4c',c:'#643452',d:'#324076',m:'#18463e'}[u];
+ return `<svg class="avatar" aria-hidden="true" viewBox="0 0 54 54"><circle cx="27" cy="27" r="27" fill="${bg}"/><path d="M11 45V25Q11 7 27 7T43 25V45Z" fill="${hair}"/><path d="M11 48Q14 39 27 39T43 48Q28 60 11 48" fill="${hair}"/><rect x="14" y="15" width="26" height="27" rx="12" fill="#ffe1bd"/><path d="${u==='a'||u==='c'?'M12 27Q9 7 27 8Q44 9 42 26Q31 22 28 14Q25 23 12 27':'M12 23Q14 6 26 7Q43 7 42 23L32 17L28 21L21 18Z'}" fill="${hair}"/><path d="M21 28v1m12-1v1" stroke="#3e3026" stroke-width="3" stroke-linecap="round"/><path d="M24 34q3 3 6 0" stroke="#9d4f3f" stroke-width="1.6" fill="none"/>${u==='c'||u==='a'?'<circle cx="39" cy="13" r="5" fill="#f48859"/>':''}</svg>`
+}
+function pic(cat){
+ const n=topics.indexOf(cat);
+ const paths=[
+ '<path fill="#ce7132" d="M7 16L26 7l19 8v23l-19 9-19-9Z"/><path fill="#ffbe60" d="M7 16l19 9v22L7 38Z"/><path fill="#ffdb91" d="M7 16L26 7l19 8-19 10Z"/><path d="M18 11l18 9v10l-5 2V22l-18-9" fill="#ee9341"/><rect x="12" y="25" width="9" height="7" rx="2" fill="white"/>',
+ '<path d="M8 29a18 17 0 0 1 36 0" fill="#fefcf1"/><circle cx="24" cy="22" r="8" fill="#ffbc39"/><path d="M5 26h42Q44 44 26 44T5 26Z" fill="#f77956"/><path d="M9 33Q26 40 43 33" stroke="#ffd1a4" stroke-width="3" fill="none"/><path d="M32 26L46 5M36 26L51 9" stroke="#794033" stroke-width="3" stroke-linecap="round"/>',
+ '<rect x="10" y="7" width="33" height="39" rx="5" fill="#24638f"/><rect x="12" y="9" width="29" height="33" rx="3" fill="#fff"/><rect x="9" y="5" width="33" height="35" rx="4" fill="#46abc2"/><path d="M16 5v35" stroke="#298599" stroke-width="3"/><path d="M22 15h14m-14 6h9" stroke="white" stroke-width="3" stroke-linecap="round"/><path d="M28 39v10l4-4 4 4V39" fill="#ffaf4d"/>',
+ '<rect x="13" y="5" width="26" height="34" fill="white" rx="3"/><rect x="5" y="16" width="42" height="23" rx="6" fill="#8e83ce"/><rect x="12" y="29" width="28" height="18" rx="2" fill="#fff"/><path d="M17 35h19m-19 5h13" stroke="#8e83ce" stroke-width="2.5"/><circle cx="38" cy="22" r="2" fill="white"/>',
+ '<rect x="7" y="17" width="38" height="29" rx="6" fill="#1aa898"/><path d="M16 20q0-22 10-12 10-10 10 12" fill="none" stroke="#18726f" stroke-width="4"/><path fill="#fff5df" d="M26 39Q11 26 21 24Q24 23 26 26Q28 23 31 24Q41 26 26 39"/>'];
+ return '<span class="pic pic'+n+'"><svg viewBox="0 0 52 52" aria-hidden="true">'+paths[n]+'</svg></span>'
+}
+
+'use strict';
+glyphs.card='M4 5H20Q22 5 22 7V17Q22 19 20 19H4Q2 19 2 17V7Q2 5 4 5ZM2 10H22M6 15H10';
+glyphs.bell='M4 17H20L18 14V9A6 6 0 0 0 6 9V14ZM10 20Q12 23 14 20';
+glyphs.star='M12 2 15 8.5 22 9.5 17 14.5 18 22 12 18 6 22 7 14.5 2 9.5 9 8.5Z';
+glyphs.book='M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20';
+function flower(size=30){
+ return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#03675f"/>'+Array.from({length:5},(_,i)=>'<path transform="rotate('+i*72+' 20 20)" d="M20 20C15 17 11 7 20 5C29 7 25 17 20 20" fill="#ffeed0"/>').join('')+'<circle cx="20" cy="20" r="4" fill="#ffae5b"/></svg>'
+}
+function tower(x,y,s=1){
+ return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M-44 0H44L35-7H-35Z" fill="#17526a"/><path d="M0-145V-118" stroke="#8c4a2e" stroke-width="2"/><path d="M0-144l-3 7h6Z" fill="#d39335"/>'+Array.from({length:5},(_,i)=>{
+  const w=30-3*i;
+  return '<g transform="translate(0 '+(-6-i*24)+')"><path d="M-'+w+' 0h'+w*2+'v-16h-'+w*2+'Z" fill="#a44525"/><path stroke="#f4b743" stroke-width="2.2" d="M-'+(w+3)+' -2H'+(w+3)+'M-'+w+' -12H'+w+'"/>'+Array.from({length:7},(_,j)=>'<rect fill="#ffdc82" x="'+((j-3)*w*.27-1.6)+'" y="-11" width="3.2" height="7"/>').join('')+'<path d="M-'+(w+14)+' -25Q-'+w+' -14 0 '+(i===4?-31:-23)+'Q'+w+' -14 '+(w+14)+' -25L'+(w+5)+' -14H-'+(w+5)+'Z" fill="#184458" stroke="#ffbe52" stroke-width="2" stroke-linejoin="round"/></g>'
+ }).join('')+'</g>'
+}
+function bridge(x,y,s=1){
+ return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M0 0H390M0-12H390" fill="none" stroke="#ffe3a9" stroke-width="2.6"/>'+Array.from({length:22},(_,i)=>'<path d="M'+(18*i)+' 0l9-12 9 12" stroke="#fff0c5" stroke-width="1.4" fill="none"/>').join('')+Array.from({length:5},(_,i)=>'<path d="M'+(18+i*90)+' 0h12l-2 25h-8Z" fill="#295769"/><path d="M'+(20+i*90)+' 1v21" stroke="#ffbc67" stroke-width="4"/>').join('')+'</g>'
+}
+function skyline(){
+ return '<svg class="skyline" viewBox="0 0 410 210" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">'+
+ '<defs><linearGradient id="sky" x1=".08" y1=".12" x2=".94" y2=".6"><stop stop-color="#005b62"/><stop offset=".54" stop-color="#148791"/><stop offset=".82" stop-color="#72cbb9"/><stop offset="1" stop-color="#ffe09c"/></linearGradient></defs>'+
+ '<rect width="410" height="210" fill="url(#sky)"/><circle cx="330" cy="95" r="66" fill="#fff2ad" opacity=".4"/><circle cx="330" cy="95" r="57" fill="#fff1b6"/>'+
+ '<path d="M218 45q20 0 25-8 8-21 25 0 16 0 19 8ZM355 60q18 0 22-7 8-12 15 0 18-4 22 7Z" fill="#fffbe4" opacity=".75"/>'+
+ '<path d="M5 160Q100 118 140 145T260 135Q290 119 318 140T410 112V210H0Z" fill="#58afb0"/>'+
+ '<path d="M160 165V124H174V159H182V110H196V164H206V107L210 104V91H214V104L219 107V162H231V121H241V160H254V135H270V162Z" fill="#328797"/>'+
+ tower(333,141,.82)+'<path d="M238 173q56-38 78-37 58 1 94-23v67Z" fill="#147775"/><path d="M290 152q40-34 75-9 30-19 53-11v32Z" fill="#0f6767"/>'+
+ '<path d="M0 150Q80 132 210 162T410 149V210H0Z" fill="#1a9a9c"/>'+bridge(124,162,.83)+
+ '<path d="M0 160Q88 137 205 175T410 169V211H0Z" fill="#096578"/><path d="M0 184Q88 158 204 194T410 182V211H0Z" fill="#065363"/>'+
+ '<path d="M235 187q72 15 149-2M335 198l32-3M194 174l32 9" stroke="#72dcd1" stroke-width="2" fill="none"/><path d="M245 67q6-5 11 1 5-8 10-7m-35 18q4-4 8 0 3-6 8-5" fill="none" stroke="#135a67" stroke-width="2" stroke-linecap="round"/></svg>'
+}
+
+return {ic,glyphs,flower,skyline,avatar,swim,pic,brand}
+})();
+
+const {ic,glyphs,avatar,swim,brand,flower,pic,skyline}=Art
+Object.assign(glyphs,{
+ mic:'M9 5a3 3 0 0 1 6 0v6a3 3 0 1 1-6 0zM5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8',
+ step:'M4 12h16M14 6l6 6-6 6',stats:'M4 20V10h3v10zM11 20V4h3v16zM18 20V8h3v12z',
+ redo:'M3 11a9 9 0 1 1 2 7M3 5v6h6',route:'M5 3v12a3 3 0 0 0 3 3h11m-4-4 4 4-4 4M2 6l3-3 3 3',
+ edit:'M4 16L16 4l4 4L8 20H4ZM14 6l4 4',bike:'M8 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM22 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM5 16l4-8 4 8H5Zm14 0L14 5h-3M7 8h10'
+})
+const $=id=>document.getElementById(id==='sheet'?'youthSheet':id)
+const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[x])
+const btn=(action,html,c='soft',extra='')=>'<button type="button" class="'+c+'" data-a="'+esc(action)+'" '+extra+'>'+html+'</button>'
+const chevron=ic('right',16),arrow=ic('step',18)
+const tag=(s,c='')=>'<span class="tag '+c+'">'+s+'</span>'
+const field=(k,label,val='',hint='',attrs='')=>'<label><span>'+label+'</span><input name="'+k+'" id="f-'+k+'" value="'+esc(val)+'" placeholder="'+esc(hint)+'" '+attrs+'></label>'
+const select=(k,name,items,v)=>'<label><span>'+name+'</span><select name="'+k+'" id="f-'+k+'">'+items.map(([x,s])=>'<option value="'+esc(x)+'" '+(String(v)===String(x)?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select></label>'
+const sites=Hub.sites.map(p=>[p.name,p.name])
+const point=n=>String(Number(n||0)/100)
+const status={wait:'待接单',taken:'配送中',sent:'待确认',paid:'已完成',review:'调解中',back:'已退回'}
+const sn=o=>'TT'+String(o.id).padStart(4,'0')
+const open=o=>!['paid','back'].includes(o.state)
+const fmt=t=>new Date(t+28800000).toISOString().slice(5,16).replace('T',' ')
+const day=t=>new Date(t+28800000).toISOString().slice(0,10)
+const store={get:k=>storage.get(k),put:(k,v)=>storage.set(k,v)}
+const original='/saig/13/'
+const desired=location.hash.slice(1)
+let account=null,space=0,me='',names={},data=null,sig='',online=true,clockOffset=0,mode=desired==='take'?'take':'send',page='start',sel=0,filter='all',filterDesk='',sort='time',prevPage='',draft=null,question='',response='',text='',peer='',panel=null,team={},currentPoint='',until=0,loginCreate=false,quiet=false,busy=false,reading=false,modal='',lastTouch=0,stamp=0,record=null,voiceBusy=false,maySpeak=false,tipTimer,pointSeq=0,adminRoom=0,justSent=false,authorization=null
+let reportTime=0,where='',loadedFor='',taskRequest=null
+let offers=[],deskMode='',feedFilter='all'
+const onBoard=o=>(!filterDesk||o.state===filterDesk)&&(!deskMode||deskMode===(o.campus?'public':'direct'))
+const hasOffers=()=>offers.some(o=>o.due>now())
+const manager=()=>!!account?.operator
+const staff=()=>manager()||me==='m'
+const now=()=>Date.now()+clockOffset
+const all=()=>Object.values(data?.orders||{}).sort((a,b)=>b.last-a.last||b.id-a.id)
+const mine=()=>all().filter(o=>mode==='take'?o.b===me:o.a===me)
+const balance=()=>data?.wallet?.[me]||{cash:0,hold:0,cap:0,daily:0}
+const remaining=()=>Math.max(0,balance().daily-all().reduce((n,o)=>n+(o.a===me&&day(o.at)===day(now())&&o.state!=='back'?o.n:0),0))
+const peers=()=>Object.keys(names).filter(k=>k!==me&&['a','b','c','d'].includes(k)&&names[k]&&!team[k]?.off&&!circle?.partners[k]?.unavailable)
+const members=()=>peers().sort((x,y)=>(team[x]?.meters??Infinity)-(team[y]?.meters??Infinity)||Number(!!team[y]?.ready)-Number(!!team[x]?.ready))
+const uuid=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('')
+function notify(t){
+ clearTimeout(tipTimer)
+ if($('sheet').open&&$('warn')){$('warn').textContent=t;return}
+ host.toast(t)
+}
+function closeSheet(){authorization=null;modal='';if($('sheet').open)$('sheet').close();$('sheet').innerHTML=''}
+function pop(type,title,body){
+ closeSheet();modal=type
+ $('sheet').innerHTML='<div class="between"><h2 id="modalTitle">'+esc(title)+'</h2>'+btn('close',ic('close',20),'round','aria-label="关闭"')+'</div>'+body+'<div id="warn" role="alert"></div>'
+ $('sheet').showModal();$('sheet').scrollTop=0
+}
+function popConfirm(type,title,content,yes,desc){
+ pop(type,title,content+'<div class="buttons">'+btn('close','返回','soft')+btn(yes,desc,'primary')+'</div>')
+}
+function forget(){
+ resetPhone()
+ circle=null;circleSeq++;circleKey=''
+ offers=[];deskMode='';filterDesk='';feedFilter='all'
+ stamp++;pointSeq++;closeSheet();stopMic(false)
+ account=null;space=0;me='';names={};data=null;sig='';draft=null;text='';question='';response='';panel=null;team={};peer='';currentPoint='';until=0;adminRoom=0;loadedFor='';taskRequest=null;lastTouch=0;busy=false;voiceBusy=false
+}
+async function request(op,obj={},extra=false){
+ const url=extra?original+'mobile/data':original+'api'
+ let r
+ try{r=await fetch(url,{method:'POST',credentials:'same-origin',redirect:'error',cache:'no-store',headers:{'Content-Type':'application/json','X-TT13':'1',...liveHeaders()},body:JSON.stringify({op,...obj}),signal:AbortSignal.timeout(op==='extract'?11200:9000)})}
+ catch{throw Error('连接中断，请先刷新查看订单再重试。')}
+ if(r.status===401){
+  if(op==='who')return {out:true}
+  if(account)host.exit()
+  throw Error('请重新登录。')
+ }
+ const resp=await r.json().catch(()=>({}))
+ if(!r.ok||resp.err)throw Error(resp.err||'暂时无法读取，请刷新重试。')
+ return resp
+}
+function apply(x){
+ if(!x?.view||!x.names?.[x.role])throw Error('空间资料不完整。')
+ clockOffset=x.now-Date.now()
+ data=x.view;space=x.sid;sig=x.sig;names=x.names;me=x.role;account=x.account;online=true
+ host.apply(x)
+ store.put('mode','online');store.put('room',String(space))
+}
+async function board(){
+ const epoch=stamp
+ const r=await request('report',manager()?{}:{sid:space},true)
+ if(epoch!==stamp)return
+ panel=r;reportTime=Date.now()
+ if(!adminRoom&&r.scope==='room')adminRoom=r.batch[0]?.id||0
+}
+function takeMarket(x,alert=false){
+ if(!x||x.sid!==space||me!==x.role)return false
+ const next=x.offers||[],fresh=next.find(o=>!offers.some(v=>v.id===o.id))
+ const changed=JSON.stringify([team,currentPoint,offers,until,gps.until,mapped])!==JSON.stringify([x.team,x.own,next,x.until,x.gps?.until||0,!!x.mapped])
+ gps=x.gps||{until:0};mapped=!!x.mapped
+ offers=next;team=x.team;currentPoint=x.own;until=x.until;loadedFor=x.pick
+ if(alert&&authorization?.q.type==='grab'&&!offers.some(o=>o.id===authorization.q.id)){
+  closeSheet();notify('已被抢走或已过期。')
+ }else if(alert&&fresh&&!modal&&mode==='take')notify((fresh.nearUntil>now()?'附近有新单':'全校有新单')+' · '+fresh.cat+' '+point(fresh.n)+' 积分')
+ return changed
+}
+async function availability(place){
+ if(staff()||!data)return
+ const mine=++pointSeq,pick=draft?.from||'',epoch=stamp
+ try{
+  if(account?.group){
+   const p=await request(place===undefined?'status':'point',{sid:space,pick,...(place===undefined?{}:{place})},true)
+   if(epoch===stamp&&mine===pointSeq)takeMarket({...p,offers:[]})
+   return
+  }
+  const x=await request('market',{sid:space,actor:me,pick,...(place===undefined?{}:{place})})
+  if(place!==undefined&&epoch===stamp&&me===x.role&&space===x.sid)await request('point',{sid:space,place,pick},true)
+  if(epoch!==stamp||mine!==pointSeq||x.sid!==space||me!==x.role||pick!==(draft?.from||''))return
+  takeMarket(x)
+ }catch(e){
+  if(place!==undefined)throw e
+  if(epoch===stamp){team={};loadedFor='';currentPoint='';until=0}
+ }
+}
+
+function busyState(){
+ for(const b of document.querySelectorAll('.kit button:not([disabled])'))b.classList.toggle('pause',busy)
+}
+
+async function action(q){
+ if(!data||!online)throw Error('请先连接到 13 号。')
+ if(q.type==='new'&&(!peers().includes(q.b)||q.b===me))throw Error('请选择已加入的同伴。')
+ const payload={sid:space,actor:me,rev:data.rev,action:q}
+ const fingerprint=JSON.stringify(payload,(k,v)=>k==='fix'?undefined:v)
+ if(!taskRequest||taskRequest.fingerprint!==fingerprint)taskRequest={uuid:uuid(),fingerprint}
+ const r=await request('action',{...payload,uuid:taskRequest.uuid,mobile:!account.group})
+ if(!r.view||r.sid!==space||r.role!==me)throw Error('请重新核对登录身份。')
+ apply(r);takeMarket(r.market);taskRequest=null
+ return r.last
+}
+const examples=[
+ ['借还书','取书','从图书馆取《小王子》，半小时内送到3号楼下，8积分'],
+ ['带餐','带饭','从湖畔食堂带份鸡腿饭到5号楼下，半小时内，6积分'],
+ ['取快递','取快递','南门驿站取快递送到图书馆，半小时内，8积分'],
+ ['打印','送文件','从打印店取讲义送到教学楼，半小时内，5积分']
+]
+function dynamicTime(input){
+ const v=input.normalize('NFKC')
+ const m=v.match(/([零一二两三四五六七八九十百\d]+)分钟(?:后|之?内)/)
+ const offset=m?Campus.num(m[1]):/半小时(内|后)/.test(v)?30:/一小时(内|后)/.test(v)?60:0
+ return offset>0?fmt(now()+offset*60000).slice(-5):''
+}
+function routeInfo(o){
+ const m=o.desc?.match(/^(.+?) → (.+?) · (.+?)前/)
+ if(m)return {from:m[1],to:m[2],time:m[3].trim()}
+ const find=key=>o.desc?.match(new RegExp(key+'[：:]\\s*([^，。；;\\n·]+)'))?.[1]?.trim()||''
+ const from=find('取件地点')||find('取件'),to=find('交接地点')||find('送到')
+ return {from,to,time:find('送达时间')||find('时间')}
+}
+function missing(d){
+ if(!d)return '想找人帮你做什么？'
+ if(d.direction)return '书是送到图书馆，还是从馆里取？'
+ if(meal(d)&&(!d.item||genericMeal(d.item)))return '想吃什么？'
+ if(!d.item||/^(书|一本书|本书|饭|餐|午饭|晚饭)$/.test(d.item))return /书/.test(d.item)?'要带哪本书？':'具体要带什么？'
+ if(Hub.guardText(d.item))return '请去掉隐私信息，只填物品名称。'
+ if(!Hub.site(d.from))return /快递/.test(d.item)?'快递在哪儿？请选择取件站点。':'从哪里取？'
+ if(!Hub.site(d.to)||d.to===d.from)return '送到哪里？取送地点要不同。'
+ if(!Campus.clock(d.time))return '几点前送到？'
+ if(!/^\d{1,2}(\.\d{1,2})?$/.test(d.fee)||+d.fee<=0||+d.fee>50)return '要给多少积分？单笔最多 50。'
+ if(Math.round(Number(d.fee)*100)>Math.min(balance().cap,balance().cash,remaining()))return '超过可用积分或限额，请调整。'
+ if(!d.auto&&!peers().length)return '可选豚豚自动派单，或先邀请同伴。'
+ return ''
+}
+function when(d){
+ if(!d.time)return ''
+ return (d.time<=fmt(now()).slice(-5)?'明天 ':'今天 ')+d.time
+}
+function routeText(d){return d.from+' → '+d.to+' · '+when(d)+' 前'}
+function badge(k){
+ const v=team[k]
+ return !v?.ready?'距离未知':loadedFor&&loadedFor===draft?.from&&Number.isFinite(v.meters)?'距取件点 '+v.meters+' 米':'可接单'
+}
+
+
+let circle=null,circleSeq=0,circleKey=''
+const dishes=Campus.shops.flatMap(shop=>shop.items.map(item=>({item,from:shop.name})))
+const meal=d=>d&&(d.meal||Hub.group(d.item)==='带餐'||dishes.some(x=>x.item===d.item))
+const genericMeal=s=>/^(一份|份|带)?(饭|餐|饭菜|午饭|晚饭|早餐|外卖)$/.test(s)
+const draftKey=()=>JSON.stringify([space,me,draft?.from,draft?.to,draft?.time,draft?.fee])
+async function refreshCircle(){
+ if(!data||staff())return false
+ const seq=++circleSeq,epoch=stamp,key=draftKey()
+ const c=await request('youth',{sid:space,from:draft?.from,to:draft?.to,time:draft?.time,fee:draft?.fee},true)
+ if(seq!==circleSeq||epoch!==stamp||c.role!==me||c.sid!==space||key!==draftKey())return false
+ const changed=JSON.stringify(c)!==JSON.stringify(circle)||key!==circleKey
+ if(circle&&c.inbox.some(x=>!circle.inbox.some(y=>y.ref===x.ref)))notify('同伴想请你带饭。')
+ if(circle?.own&&!c.own&&!busy)notify('邀请已结束，请查看订单。')
+ circle=c;circleKey=key
+ return changed
+}
+const youthCall=(op,q)=>request(op,{sid:space,...q},true)
+const newAsks=()=>circle?.inbox.filter(x=>x.answer==='wait').length||0
+const ratingDue=o=>o.state==='paid'&&circle?.book[o.id]&&!circle.book[o.id].mine
+function pendingReviews(){
+ const todo=all().filter(ratingDue)
+ if(!todo.length)return ''
+ return btn('order:'+todo[0].id,ic('list',17)+todo.length+' 单待评价'+chevron,'bannerlink')
+}
+function menuBlock(d){
+ if(!meal(d))return ''
+ const choices=dishes.map((x,i)=>btn('dish:'+i,esc(x.item),d.item===x.item?'chosen':'')).join('')
+ return '<div class="chips dishes">'+choices+'</div>'
+}
+function matches(){
+ if(!peers().length)return inviteHint()
+ const ordered=members().sort((a,b)=>{
+  const l=circle?.partners[a],r=circle?.partners[b]
+  return Number(!!l?.reason)-Number(!!r?.reason)||(l?.meters??2000)-(r?.meters??2000)||(r?.credit||0)-(l?.credit||0)
+ })
+ const target=draft.only||''
+ const options=[['','询问合适同伴'],...ordered.map(k=>[k,'只问 '+names[k]])]
+ if(target&&!ordered.includes(target))options.push([target,'该同伴暂不可选'])
+ return '<article class="box pick">'+top('同伴意向',tag('未冻结'))+select('askOnly','指定同伴',options,target)+ordered.filter(k=>!target||k===target).map(k=>{
+  const p=circle?.partners[k],fresh=circleKey===draftKey()
+  const hint=!fresh?'待核对':p?.reason||'可询问'
+  return '<div class="match">'+avatar(k)+'<div><b>'+esc(names[k])+'</b><p>信用 '+(p?.credit??'—')+(fresh&&p?.meters!=null?' · '+p.meters+' 米':'')+'</p>'+(p?.info?'<p>'+esc(p.info)+'</p>':'')+'</div>'+tag(hint,p?.reason?'warm':'')+'</div>'
+ }).join('')+'<p>先问报酬和时间，选定后再共享取送点。</p></article>'
+}
+function inboxBlock(){
+ return (circle?.inbox||[]).map(x=>'<article class="box askbox">'+top('帮忙带饭',tag(point(x.n)+' 积分','warm'))+
+ '<b>'+esc(names[x.a])+'</b> · '+fmt(x.by)+' 前送到<p>'+esc(circle.partners[x.a]?.info||'')+'</p><p>'+(x.answer==='yes'?'同意':'邀请')+'至 '+fmt(x.expires).slice(-5)+' · 未共享地点</p>'+
+ (x.answer==='yes'?'<div class="between"><b>已答应，等对方选你</b>'+btn('decline:'+x.ref,'撤回同意','link')+'</div>':'<div class="buttons">'+btn('decline:'+x.ref,'没空')+btn('willing:'+x.ref,'愿意帮忙','primary')+'</div>')+'</article>').join('')
+}
+function ownBlock(){
+ const r=circle?.own
+ if(!r)return ''
+ const state=r.chosen?'核对订单中':r.targets.some(x=>x.answer==='yes')?'有人愿意帮忙':r.targets.some(x=>x.answer==='wait')?'豚豚正在帮你问':'这轮没人能接'
+ return '<article class="box askbox">'+top(state,tag('带饭'))+
+ '<div class="between"><b>'+esc(r.item)+'</b><strong>'+point(r.n)+' 积分</strong></div>'+route(r.from,r.to)+
+ '<p>'+fmt(r.by)+' 前送到 · 邀请至 '+fmt(r.expires).slice(-5)+'</p>'+
+ r.targets.map(x=>'<div class="match">'+avatar(x.b)+'<div><b>'+esc(names[x.b])+'</b><p>信用 '+(circle.partners[x.b]?.credit??'—')+'</p></div>'+
+ (r.chosen?tag('核对中'):x.answer==='yes'?btn('choose:'+x.b,'选这位','primary small'):tag(x.answer==='wait'?'等回复':x.answer==='expired'?'同意超时':'暂时没空','warm'))+'</div>').join('')+
+ (r.chosen?'':'<div class="between"><small>未冻结积分</small>'+btn('withdraw:'+r.ref,'撤回修改','link')+'</div>')+'</article>'
+}
+function inviteAuth(b){
+ const r=circle?.own,x=r?.targets.find(t=>t.b===b&&t.answer==='yes')
+ if(!x||x.at+120000<=now()||r.expires<=now())throw Error('同意已过期，请撤回后再问。')
+ pop('book','确认派单','<div class="ticket"><h3>'+esc(r.item)+'</h3><p>'+esc(r.from)+' → '+esc(r.to)+'</p><p>'+fmt(r.by)+' 前送到</p></div><div class="checks">'+
+ ['冻结 '+point(r.n)+' 虚拟积分','同意共享本单取送点','和'+names[b]+'当面交接'].map(s=>'<label><input type="checkbox" name="ok">'+esc(s)+'</label>').join('')+'</div><p>无人接单，'+period(r.ttl)+'后自动退回。</p>'+
+ btn('confirmAuth','确认派单','primary wide','id="confirmAuth" disabled'))
+ authorization={kind:'book',q:{ref:r.ref,b,agreed:x.at,rev:data.rev,approve:['fee','place','meet']},rev:data.rev,epoch:stamp,until:Date.now()+Math.min(r.expires-now(),x.at+120000-now(),120000)}
+}
+async function booked(grant){
+ const r=await youthCall('book',grant.q)
+ if(r.sid!==space||r.role!==me||!r.view?.orders?.[r.last])throw Error('请刷新查看订单。')
+ apply(r);closeSheet();draft=null;question='';response='';text='';peer='';sel=r.last;page='detail';prevPage='home'
+ circle.own=null;await refreshCircle().catch(()=>{});render(true)
+}
+async function askPeers(){
+ const d=draft
+ if(missing(d))throw Error(missing(d))
+ const date=day(now()+(d.time<=fmt(now()).slice(-5)?86400000:0))
+ if(d.only&&!peers().includes(d.only))throw Error('请重新选择同伴。')
+ await youthCall('search',{only:d.only||'',d:{item:d.item,from:d.from,to:d.to,fee:d.fee,ttl:Number(d.ttl),time:d.time,date}})
+ draft=null;text='';question='';response='';peer='';page='home'
+ await refreshCircle();render(true)
+}
+async function withdraw(ref){
+ const r=circle?.own
+ if(!r||r.ref!==ref)throw Error('请刷新再试。')
+ await youthCall('withdraw',{ref})
+ circle.own=null
+ newDraft({...Hub.fresh(),meal:true,item:r.item,from:r.from,to:r.to,time:r.time,fee:point(r.n),ttl:r.ttl})
+ await refreshCircle();render()
+}
+function settingsPanel(){
+ const p=circle?.settings
+ if(!p)throw Error('请刷新再试。')
+ const checks=Object.keys(names).filter(k=>k!==me&&['a','b','c','d'].includes(k)&&names[k]).map(k=>'<label><input type="checkbox" name="block" value="'+k+'" '+(p.block.includes(k)?'checked':'')+'>'+esc(names[k])+'</label>').join('')
+ pop('prefs','带饭设置','<form id="prefs">'+select('on','新邀请',[['on','接收邀请'],['off','暂停接单']],p.on?'on':'off')+
+ '<div class="split">'+field('min','最低积分',p.min,'','type="number" min="0" max="50" required')+select('radius','距取餐点',[[0,'不限'],[300,'300 米内'],[600,'600 米内'],[1000,'1 公里内']],p.radius)+'</div>'+
+ '<p>限距离时，请先设置接单点。</p><div class="split">'+field('start','开始时间',p.start,'','type="time" required')+field('end','结束时间',p.end,'','type="time" required')+'</div><p>北京时间，起止相同为全天。</p>'+
+ '<h3>公开资料</h3><div class="split">'+select('hobby','虚构兴趣',[['','不公开'],...['纸雕','观星','阅读','运动'].map(x=>[x,x])],p.hobby)+select('club','虚构社团',[['','不公开'],...['手作社','读书社','跑步社'].map(x=>[x,x])],p.club)+'</div>'+
+ (checks?'<h3>屏蔽邀请</h3><div class="checks">'+checks+'</div>':'')+
+ '<p>不提供手机号、宿舍号或课表。</p><button class="primary wide">保存设置</button></form>')
+}
+async function savePrefs(form,f){
+ await youthCall('settings',{settings:{on:f.on==='on',min:+f.min,start:f.start,end:f.end,radius:+f.radius,hobby:f.hobby,club:f.club,block:new FormData(form).getAll('block')}})
+ closeSheet();await availability();await refreshCircle();render();notify('接单设置已保存。')
+}
+function creditPanel(){
+ const s=circle?.self
+ if(!s)return
+ pop('credit','我的信用','<div class="runner"><small>空间 '+space+' · 信用分</small><h1>'+s.credit+'</h1><div class="numbers">'+[['履约',s.ok+'/'+s.count],['收到评价',s.n],['平均星级',s.n?s.mean.toFixed(1):'—']].map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('')+'</div></div>'+
+ '<p>履约率 '+(s.rate*100).toFixed(1)+'% × 70 ＋ 平均星级 × 6，四舍五入。没有记录时按全部履约和 4 星起算。</p><p>放款算履约，调解退回算未完成。超时未接不计。双方都评完才计星级。</p><details><summary>哪些单不计分？</summary><p>按结算时间，同两人七天内从第四单起、同一人十分钟内从第三单起、一天内三人循环满星的最后一单。只检查已互评的订单。</p></details>'+pendingReviews())
+}
+function outcome(o){
+ if(staff()||!circle)return ''
+ const r=circle.trail[o.id],b=circle.book[o.id]
+ const trail=r?'<article class="box">'+top('豚豚邀约',tag(r.count+' 人'))+'<div class="between"><small>'+fmt(r.asked).slice(-5)+' 询问</small>'+chevron+'<small>'+fmt(r.yes).slice(-5)+' 答应</small>'+chevron+'<small>'+fmt(r.ok).slice(-5)+' 授权</small></div></article>':''
+ if(!b)return trail
+ const a=b.mine?'<div class="between"><b>我给 '+b.mine+' 星</b><b>'+(b.received?'收到 '+b.received+' 星':'等对方评价')+'</b></div>':'<p>给 '+esc(names[o.a===me?o.b:o.a])+' 评几星？双方都评完才公开。</p><div class="starrow">'+[1,2,3,4,5].map(n=>btn('rate:'+n,'★ '+n,'soft','aria-label="'+n+' 星"')).join('')+'</div>'
+ return '<article class="box scores">'+top('本单互评',btn('credit','信用 '+circle.self.credit+chevron,'link'))+a+
+ (b.flags.length?'<p>未计分 · '+esc(b.flags.join('、'))+'</p>':'')+'</article>'+trail
+}
+
+const head=(n,back='home',side='')=>'<div class="between title"><div class="row">'+btn(back,ic('left',19),'round','aria-label="返回"')+'<h2>'+n+'</h2></div>'+side+'</div>'
+const line=(icon,n,v,act)=>btn(act,ic(icon,19)+'<b>'+n+'</b><span class="grow">'+v+'</span>'+chevron,'line')
+const top=(s,right='')=>'<div class="between top"><h3>'+s+'</h3>'+right+'</div>'
+const empty=(s,h='')=>'<div class="box empty">'+ic('list',28)+'<b>'+s+'</b>'+h+'</div>'
+const originalLink=(msg='打开13号')=>'<a class="link jump" href="'+original+'">'+msg+' '+arrow+'</a>'
+
+function composer(compact=false){
+ return '<form id="ask" class="ask"><textarea id="words" rows="'+(compact?1:2)+'" maxlength="120" placeholder="'+(record?'正在听，说完点结束':voiceBusy?'正在转成文字…':compact?'继续告诉豚豚…':'豚豚，帮我带份饭…')+'" aria-label="告诉豚豚">'+esc(text)+'</textarea><div class="between">'+btn('mic',ic('mic',18)+(record?'结束录音':'语音发单'),record?'red link':'link')+
+ (compact?'':btn('blank',ic('edit',16)+'自己填','quiet'))+'<button class="primary small" type="submit" id="sendText">'+(busy?'处理中':'发送')+arrow+'</button></div></form>'
+}
+function home(){
+ const incoming=all().filter(o=>o.b===me&&o.state==='wait').length+newAsks()
+ const tasks=mine().filter(open)
+ if(mode==='take')return hall(tasks)
+ return ownBlock()+pendingReviews()+'<article class="hero"><div class="greet"><div><h1>让豚豚帮你跑一趟</h1><p>告诉我取什么、送到哪儿</p></div>'+swim()+'</div>'+composer()+'</article>'+
+ '<div class="box samples">'+examples.map(([cat,n],i)=>btn('example:'+i,pic(cat)+'<b>'+n+'</b>','sample')).join('')+'</div>'+
+ (incoming?btn('switch:take',ic('bell',18)+'有 '+incoming+' 条接单邀请'+chevron,'bannerlink'):'')+
+ (!account.group&&!account.side?btn('switch:take',ic('bike',18)+'全校抢单'+(hasOffers()?' · '+offers.length+' 单可抢':'')+chevron,'bannerlink'):'')+
+ (account.group&&peers().length?'<div class="between kitExtras">'+btn('simple',ic('edit',16)+'简易派单','link')+btn('voicePlan',ic('mic',16)+'语音问答','link')+'</div>':'')+
+ top('我发的单',btn('orders','全部订单'+chevron,'quiet'))+
+ (tasks.length?tasks.slice(0,3).map(card).join(''):mine().length?card(mine()[0]):empty('还没有发单',btn('example:0','试试取书','link')))+
+ '<p class="kitFoot">'+(account.group?'现场第 '+account.group+' 组':'系统派单 · 附近优先')+' · 虚拟积分</p>'
+}
+function inviteHint(){
+ return '<div class="box invite"><b>还没有同伴</b><div class="buttons">'+btn('profile','切换空间')+(me==='a'?btn('invite','邀请同伴','primary'):btn('join','加入空间','primary'))+'</div></div>'
+}
+function hall(tasks){
+ const direct=tasks.filter(o=>o.state==='wait')
+ const available=offers.filter(o=>o.due>now())
+ const pending=feedFilter==='direct'?direct:feedFilter==='public'?available:[...direct,...available]
+ const running=tasks.filter(o=>o.state!=='wait')
+ const income=mine().filter(o=>o.state==='paid'&&day(o.last)===day(now())).reduce((n,o)=>n+o.n,0)
+ if(sort==='fee')pending.sort((a,b)=>b.n-a.n)
+ else if(sort==='due')pending.sort((a,b)=>a.due-b.due)
+ else if(sort==='near')pending.sort((a,b)=>(distanceOf(a)??Infinity)-(distanceOf(b)??Infinity))
+ else pending.sort((a,b)=>Number(b.nearUntil>now())-Number(a.nearUntil>now())||b.at-a.at)
+ return '<div class="runner"><div class="between">'+btn('point',ic('pin',17)+esc(currentPoint||'选择接单点')+chevron,'location')+(account.side?'<span class="hallOnline">● 在线接单</span>':btn('prefs',(!circle?.settings.on?'已暂停':currentPoint&&until>now()?'接单中':'带饭设置')+chevron,'location'))+'</div><div class="numbers">'+[['今日收入',point(income)],['可接订单',direct.length+available.length+newAsks()],['进行中',running.length]].map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('')+'</div></div>'+
+ (account.group?'':phoneRow())+inboxBlock()+pendingReviews()+
+ (running.length?top('我的配送',btn('orders','查看全部'+chevron,'quiet'))+running.map(card).join(''):'')+
+ top(account.side?'可接订单 · '+available.length:'接单大厅',btn('refresh',ic('redo',14)+'刷新','quiet'))+
+ (account.group||account.side?'':'<div class="dispatch filters">'+[['all','全部'],['public','全校抢单 '+available.length],['direct','指定我 '+direct.length]].map(([k,n])=>btn('feed:'+k,n,feedFilter===k?'active':'')).join('')+'</div>')+
+ '<div class="chips">'+[['time','最新'],['near','距离近'],['fee','积分高'],['due','快到期']].map(([k,n])=>btn('sort:'+k,n,sort===k?'chosen':'')).join('')+'</div>'+
+ (pending.length?pending.map(o=>o.state?card(o):offerCard(o)).join(''):empty('正在等新单','<p>有新单会自动显示</p>'+btn('refresh','刷新订单','link')))+
+ '<p class="kitFoot">'+(account.group?'现场第 '+account.group+' 组 · 仅组内互助':'附近优先 · 先接先得 · 虚拟积分')+'</p>'
+}
+function offerCard(o){
+ const near=o.nearUntil>now()
+ return '<article class="box task grab" data-order="'+o.id+'"><div class="between"><div class="row">'+'<span data-priority="'+o.nearUntil+'">'+tag(near?'附近优先':'全校抢单',near?'warm':'')+'</span>'+'<b>'+esc(o.cat)+'</b><small>'+sn(o)+'</small></div><strong class="price">'+point(o.n)+' <small>积分</small></strong></div>'+
+ route(o.pick,o.dest)+'<div class="between tail"><div><b>'+esc(o.byTime)+' 前送达</b><p>'+(o.meters===null?'':(o.gps?'直线约 ':'演练约 ')+o.meters+' 米 · ')+'<span data-until="'+o.due+'">'+countdown(o.due)+' 后退回</span></p></div>'+btn('grab:'+o.id,'立即接单','claim')+'</div></article>'
+}
+function distanceOf(o){
+ if(!o.state)return o.meters
+ const a=Hub.site(currentPoint),b=Hub.site(routeInfo(o).from)
+ return a&&b&&until>now()?Campus.distance(a,b):null
+}
+function route(a,b){
+ return '<div class="route"><div><i>取</i><b>'+esc(a)+'</b></div><div><i>送</i><b>'+esc(b)+'</b></div></div>'
+}
+function countdown(t){
+ const s=Math.max(0,Math.ceil((t-now())/1000))
+ return (s>3600?Math.floor(s/3600)+'时':'')+Math.floor(s%3600/60)+'分'+String(s%60).padStart(2,'0')+'秒'
+}
+function card(o){
+ const r=routeInfo(o),dist=o.b===me?distanceOf(o):null,accept=o.state==='wait'&&o.b===me
+ return btn('order:'+o.id,'<div class="between"><div class="row">'+tag(status[o.state],o.state==='review'?'redtag':o.state==='wait'?'warm':'')+'<small>'+sn(o)+' · '+esc(o.cat)+'</small></div><strong class="price">'+point(o.n)+' <small>积分</small></strong></div><h3>'+esc(o.title)+'</h3>'+
+ (r.from&&r.to?route(r.from,r.to):o.desc?'<p class="desc">'+esc(o.desc)+'</p>':'')+
+ '<div class="between tail"><div><small>'+esc(o.b===me?'来自 '+names[o.a]:(o.campus?'全校抢单 · ':'邀请 ')+names[o.b])+(dist===null?'':' · 距取件点 '+dist+' 米')+'</small>'+
+ (o.state==='wait'?'<p class="deadline" data-until="'+o.due+'">'+countdown(o.due)+' 后退回</p>':r.time?'<p>'+esc(r.time)+'前送达</p>':'')+'</div><span class="view '+(accept?'accent':'')+'">'+(accept?'去接单':o.state==='sent'&&o.a===me?'核对收货':'查看')+chevron+'</span></div>','box task')
+}
+function drafts(){
+ const d=draft,m=missing(d),choices=members(),pick=choices.includes(peer)?peer:choices[0]
+ const prompt=m||(d.auto?'核对取送点和积分后，我来帮你派单。':meal(d)?'先问问谁能带饭。':pick?team[pick]?.ready&&badge(pick)!=='距离未知'?'已按到取件点的距离排序。':'同伴没报接单点，可以直接邀请。':'')
+ const ways='<div class="choices">'+[['to','送到馆里'],['from','从馆里取'],['offer','我顺路带']].map(([k,s])=>btn('dir:'+k,s,'soft')).join('')+'</div>'
+ const fields='<form id="details" class="box formbox">'+
+ field('item',meal(d)?'餐品':'物品',d.item,meal(d)?'想吃什么':'填物品或书名','maxlength="18"')+
+ '<div class="split">'+select('from','从哪里取',[['','请选择'],...sites],d.from)+select('to','送到哪里',[['','请选择'],...sites],d.to)+'</div>'+
+ '<div class="split">'+field('time','送达时间',d.time,'','type="time"')+field('fee','跑腿积分',d.fee,'最多 50','type="number" inputmode="decimal" min="0.01" max="50" step="0.01"')+'</div>'+
+ '<div class="between metadata"><small id="when">'+(d.time?esc(when(d))+' 前':'按北京时间')+'</small>'+btn('plus30','半小时内','link')+'</div>'+
+ select('ttl','无人接单退回',[...(d.auto?[]:[[10,'10 秒（演示）']]),[60,'1 分钟'],[300,'5 分钟'],[900,'15 分钟'],[1800,'30 分钟'],[3600,'1 小时']],d.ttl||300)+'</form>'
+ const peersBlock='<article class="box pick">'+top('派单方式',tag(d.auto?'系统派单':account.group?'现场第 '+account.group+' 组':'空间 '+space))+
+ (account.side||!choices.length&&!account.group?'':account.group?'<p>现场第 '+account.group+' 组 · 仅组内互助</p>':'<div class="dispatch">'+btn('dispatch:auto',ic('bike',17)+'豚豚自动派单',d.auto?'active':'')+btn('dispatch:direct',ic('people',17)+(meal(d)?'询问同伴':'指定同伴'),!d.auto?'active':'')+'</div>')+
+ (d.auto?pickupBlock(d):meal(d)?'':choices.length?
+ choices.map(k=>btn('select:'+k,avatar(k)+'<div><b>'+esc(names[k])+'</b><p>'+badge(k)+'</p></div><i>'+(pick===k?ic('check',15):'')+'</i>','person '+(pick===k?'picked':''))).join(''):inviteHint())+'</article>'
+ return head('豚豚派单','discard',btn('redo','重新填','quiet'))+
+ (question?'<div class="bubble">'+esc(question)+'</div>':'')+
+ '<div class="reply">'+brand()+'<div><b>豚豚</b><p id="prompt">'+esc(response||prompt)+'</p></div></div>'+
+ (meal(d)?'<div class="followup">'+composer(true)+'</div>':'')+
+ (d.direction?ways:menuBlock(d)+peersBlock+fields+(meal(d)&&!d.auto?matches():'')+'<button id="approve" data-a="approve" class="primary wide" '+(m?'disabled':'')+'>'+(meal(d)&&!d.auto?'问问同伴':'核对派单')+arrow+'</button>')+
+ (meal(d)?'':'<div class="next">'+composer(true)+'</div>')
+}
+
+function report(){
+ if(!panel)return head('管理概览','profile')+empty('暂时无法同步',btn('refresh','重新加载','link'))+(!manager()?btn('cases','争议调解','primary wide'):originalLink('打开管理台'))
+ const rooms=panel.batch.filter(roomVisible)
+ const sum=k=>rooms.reduce((t,r)=>t+r[k],0)
+ const count=k=>rooms.reduce((t,r)=>t+r.counts[k],0)
+ const picker=manager()?select('adminRoom','互助空间',[[-1,'普通空间'],[-2,'现场体验'],[0,'全部空间'],...panel.batch.map(r=>[r.id,(r.group?'现场第 '+r.group+' 组':'空间 '+r.id)+' · '+r.volume+' 单'])],adminRoom):tag('空间 '+space)
+ const above='<div class="between adminhead">'+picker+btn('refresh','刷新'+ic('redo',15),'link')+'</div>'
+ const ok=rooms.every(r=>r.valid&&r.held+r.paid+r.back===r.total)
+ const labelGood=tag(ok?'账目相符':'需要复核',ok?'':'redtag')
+ if(page==='report'&&manager()){
+  const list=rooms.flatMap(r=>r.orders.map(o=>({...o,sid:r.id}))).filter(onBoard).sort((x,y)=>y.last-x.last)
+  return above+'<div class="dispatch filters">'+[['','全部方式'],['public','全校抢单'],['direct','指定同伴']].map(([k,v])=>btn('deskMode:'+k,v,deskMode===k?'active':'')).join('')+'</div><div class="chips">'+[['','全部'],...Object.entries(status)].map(([k,v])=>btn('deskFilter:'+k,v,filterDesk===k?'chosen':'')).join('')+'</div>'+top('订单明细',btn('export','导出明细','link'))+
+  (list.length?list.map(o=>'<div class="box record"><div class="between"><b>空间 '+o.sid+' · '+sn(o)+'</b>'+tag(status[o.state])+'</div><p>'+(o.campus?'全校抢单':'指定同伴')+' · '+esc(o.cat)+' · '+fmt(o.at)+'</p>'+(o.campus?'<p>'+esc(o.pick)+' → '+esc(o.dest)+'</p>':'')+'<div class="between"><small>席位 '+esc(o.a.toUpperCase())+' → '+esc(recipient(o))+'</small><b>'+point(o.n)+' 积分</b></div></div>').join(''):empty('暂无订单'))
+ }
+ if(page==='finance'&&manager()){
+  return above+top('积分核对',labelGood)+rooms.map(r=>'<div class="box bank">'+top('空间 '+r.id,tag(r.valid?'核对相符':'异常'))+
+   '<div class="rowgrid"><b>成员</b><b>可用</b><b>冻结</b></div>'+r.wallet.map(w=>'<div class="rowgrid"><span>席位 '+esc(w.role.toUpperCase())+'</span><b>'+point(w.cash)+'</b><b>'+point(w.hold)+'</b></div>').join('')+'<p>已放款 '+point(r.paid)+' · 退回 '+point(r.back)+'</p></div>').join('')
+ }
+ const total=sum('volume')
+ return above+'<div class="runner"><div class="between"><span>全部互助单</span>'+labelGood+'</div><h1>'+total+' <small>单</small></h1><div class="numbers">'+[['待接单',count('wait')],['执行中',count('taken')+count('sent')],['待调解',count('review')]].map(([k,n])=>'<div><small>'+k+'</small><strong>'+n+'</strong></div>').join('')+'</div></div>'+
+ top('虚拟积分',tag('累计 '+point(sum('total'))))+
+ '<div class="box breakdown">'+[['担保中','held'],['已放款','paid'],['已退回','back']].map(([n,k])=>'<div class="between"><span>'+n+'</span><b>'+point(sum(k))+'</b></div>').join('')+'</div>'+
+ top('订单分布')+'<div class="box bars">'+Object.entries(status).map(([k,n])=>'<div><span>'+n+'</span><progress max="'+(total||1)+'" value="'+count(k)+'"></progress><b>'+count(k)+'</b></div>').join('')+'</div>'+
+ (manager()?'<div class="box links">'+line('list','订单明细',total+' 单','report')+line('wallet','积分明细',rooms.length+' 个空间','finance')+line('pin','公共取件点','','sites')+'</div>':btn('cases','处理争议 '+count('review')+arrow,'primary wide'))+
+ '<p class="foot">数据更新于 '+fmt(panel.at)+' · 北京时间</p>'
+}
+
+function navigate(p){
+ closeSheet();stopMic(false)
+ if(manager()&&['report','finance','desk'].includes(p))return host.tab(({report:'订单',finance:'积分',desk:'总览'})[p])
+ if(p==='detail')return host.order(sel)
+ if(['wallet','profile','orders','cases'].includes(p))return host.go(({wallet:'ledger',profile:'me',orders:'orders',cases:'orders'})[p])
+ if(p==='home'&&draft&&mode==='send')p='draft'
+ prevPage=page;page=p;filter='all';render(true)
+}
+function switchMode(v){
+ if(staff())throw Error('请用同学账号发单或接单。')
+ mode=account.side||(v==='take'?'take':'send')
+ store.put('mobile.'+space+'.'+me,mode)
+ navigate('home')
+}
+function pointPanel(){
+ pop('point','演练接单点','<p>没登记真实坐标时，按演练路线估算。选一个校园公共地点，15 分钟内优先收到附近订单。同伴能看到估算距离。可随时关闭。</p><form id="pointForm">'+select('place','选择公共地点',[['','不报位置'],...sites],currentPoint)+'<button class="primary wide">确认设置</button></form>')
+}
+function publicPanel(id){
+ if(account.group)throw Error('现场组仅限同组互助。')
+ const d=draft,create=!id,o=offers.find(x=>x.id===id)
+ if(create&&missing(d))throw Error(missing(d))
+ if(!create&&(!o||o.due<=now()))throw Error('订单已过期，请刷新')
+ const q=create?{type:'publish',consent:true,title:d.item,cat:meal(d)?'带餐':Hub.group(d.item),value:d.fee,ttl:Number(d.ttl||300),time:d.time,byTime:when(d),pick:d.from,dest:d.to}:{type:'grab',id,consent:true}
+ if(create&&pin?.name===d.from){asFix(pin);q.here=true}
+ const title=create?'确认派单':'确认抢单',job=create?q:o
+ const checks=[(create?'冻结 '+q.value:'同意报酬 '+point(o.n))+' 虚拟积分',create?'同意全校查看类别、取送点和时间':'已核对取送点和时间','同意当面交接']
+ pop(q.type,title,'<div class="ticket">'+top(esc(create?q.title:o.cat),tag('全校抢单'))+route(job.pick,job.dest)+'<p>'+esc(job.byTime)+' 前送达</p></div><div class="checks">'+checks.map(z=>'<label><input type="checkbox" name="ok">'+esc(z)+'</label>').join('')+'</div><p>'+(create?((q.here||mapped&&loadedFor===q.pick)?'按取件定位派单。':'系统派送到接单大厅。')+'无人接单，'+q.ttl/60+' 分钟后退回积分。':'先确认先得，用户确认后积分到账。')+'</p>'+btn('confirmAuth',title,'primary wide','id="confirmAuth" disabled'))
+ authorization={kind:q.type,q,rev:data.rev,epoch:stamp,until:Date.now()+120000}
+}
+function authPanel(kind){
+ if(kind==='new'&&draft?.auto)return publicPanel()
+ if(kind==='new'&&meal(draft))return askPeers()
+ const create=kind==='new',o=create?null:data.orders[sel],b=create?(peers().includes(peer)?peer:members()[0]):o.a
+ if(create&&missing(draft))throw Error(missing(draft))
+ if(!b||!names[b])throw Error('同伴还没有加入。')
+ const item=create?draft.item:o.title,value=create?draft.fee:point(o.n),desc=create?routeText(draft):o.desc||'请先和对方商量交接。'
+ const q=create?{type:'new',b,cat:Hub.group(item),title:item,desc,value,ttl:Number(draft.ttl||300)}:{type:'take',id:o.id}
+ pop(kind,create?'确认派单':'确认接单','<div class="ticket"><h3>'+esc(item)+'</h3><p>'+esc(desc)+'</p><p>'+(create?'邀请 ':'来自 ')+esc(names[b])+(create?' · '+badge(b):'')+'</p></div><div class="checks">'+
+ [(create?'冻结 ':'同意报酬 ')+value+' 虚拟积分','同意本单共享取送点','同意与'+names[b]+'当面交接'].map(s=>'<label><input type="checkbox" name="ok">'+esc(s)+'</label>').join('')+'</div>'+
+ (create?'<p>无人接单，'+period(q.ttl)+'后自动退回。</p>':'')+
+ btn('confirmAuth',create?'确认派单':'确认接单','primary wide','id="confirmAuth" disabled'))
+ authorization={kind,q,rev:data.rev,epoch:stamp,until:Date.now()+120000}
+}
+function detailsForm(){
+ if(!$('details'))return
+ const f=Object.fromEntries(new FormData($('details')))
+ Object.assign(draft,f);response=''
+ $('prompt').textContent=missing(draft)||(draft.auto?'核对取送点和积分后，我来帮你派单。':meal(draft)?'先问问谁能带饭。':'核对取送点和积分，再选一位同伴。')
+ $('when').textContent=draft.time?when(draft)+' 前':'按北京时间'
+ $('approve').disabled=!!missing(draft)
+ $('approve').innerHTML=(meal(draft)&&!draft.auto?'问问同伴':'核对派单')+arrow
+}
+async function updatePeers(){
+ if(!draft||draft.direction)return
+ await availability()
+ await refreshCircle().catch(()=>{})
+ if($('details')&&!modal&&!busy&&!document.activeElement?.matches('input,textarea'))render()
+}
+function newDraft(d,q='',msg=''){
+ pin=null
+ d.auto=account.side?true:/指定同伴|指定给/.test(q)?false:/自动派单|全校抢单|公开抢单|全校派单/.test(q)?true:(draft?.auto??true)
+ if(account?.group)d.auto=false
+ draft=d;question=q;text='';response=msg;peer='';draft.ttl=draft.ttl||300
+ mode='send';page='draft';render(true)
+}
+async function speak(raw,example=false){
+ if(record||voiceBusy){notify('请先结束语音输入。');return}
+ const v=raw.trim()
+ if(!v){notify('告诉我想办什么。');return}
+ const warn=Hub.guardText(v)
+ if(warn){text='';if($('words'))$('words').value='';throw Error(warn)}
+ detailsForm()
+ const clean=v.replace(/[\s。，！!?？]/g,'')
+ if(draft&&/^(请|麻烦|帮我|直接|改成|换成|就|给我|豚豚|让)*(自动派单|全校抢单|公开抢单|全校派单|指定同伴)$/.test(clean)){
+  if(account.group&&!clean.endsWith('指定同伴'))throw Error('现场组仅限同组互助。')
+  draft.auto=!!account.side||!clean.endsWith('指定同伴');text='';response='';render()
+  document.querySelector('.pick')?.scrollIntoView({block:'center'});return
+ }
+ if(draft&&!missing(draft)&&/^(请|麻烦|帮我|直接|确认|现在|就|给我|替我|豚豚)*(下单|派单|发单|帮我下单|帮我派单)$/.test(clean)){
+  text='';if($('words'))$('words').value='';return authPanel('new')
+ }
+ if(draft&&/^(换一位|换个人|换人|帮我换人|换一个|换个同学)$/.test(clean)){
+  if(peers().length<2)throw Error('当前只有一位同伴，可先邀请其他同学。')
+  const list=members();peer=list[(Math.max(0,list.indexOf(peer))+1)%list.length];text='';response='已换成'+names[peer]+'，请重新确认。';render();return
+ }
+ if(draft&&/最近/.test(clean)&&clean.length<10){peer='';await availability();text='';response='';render();document.querySelector('.pick')?.scrollIntoView({block:'center'});return}
+ if(!example&&$('sendText'))$('sendText').textContent='正在整理'
+ let f=null
+ if(!example&&!meal(draft)&&!meal({item:v})&&account.primary===space&&!/查账|谁接|查单|取消|余额/.test(v)){
+  try{f=(await request('extract',{sid:space,text:v,need:'cat',category:draft&&Hub.group(draft.item)||''})).fields}catch(e){if(!account)throw e}
+ }
+ const result=Hub.understand(v,{item:f?.title||f?.goods||'',from:f?.pick||'',to:f?.dest||''},draft)
+ if(result.warn){render();throw Error(result.warn)}
+ text=''
+ if(result.action){
+  if(result.action==='wallet')navigate('wallet')
+  else if(result.action==='offer')switchMode('take')
+  else if(result.action==='auth')navigate('profile')
+  else if(result.action==='cancel'&&circle?.own)return withdraw(circle.own.ref)
+  else if(result.action==='cancel'&&draft)popConfirm('discard','放弃草稿？','<p>尚未派单，不会扣积分。</p>','clear','放弃草稿')
+  else {navigate('orders');if(result.action==='cancel')notify('已发的邀请在无人接单到期后自动退回。')}
+  return
+ }
+ const d=result.draft
+ if(circle?.own&&meal(d)){navigate('home');throw Error('先处理当前的带饭邀请。')}
+ if(meal(draft)&&genericMeal(draft.item)&&!dishes.some(x=>v.includes(x.item))){
+   const dish=clean.replace(/^(我想吃|想吃|我想要|我要|给我|来|就吃|吃)(一?份|一?碗)?/,'')
+   if(/^[\p{Script=Han}]{2,12}$/u.test(dish)&&!/(分钟|小时|送|取|带|积分|食堂|楼|改|前|后|点|馆|门|时候|什么|怎么|派单|下单|同学|帮忙)/.test(dish))d.item=dish
+ }
+ if(meal(d))d.meal=true
+ d.time=dynamicTime(v)||d.time
+ if(d.item==='书'&&/《.+》/.test(v))d.item=v.match(/《.+?》/)[0]
+ newDraft(d,v)
+ // 对话可立即继续，附近同伴和信用在后台更新。
+ updatePeers().catch(()=>{})
+}
+async function commit(q){
+ const acting=me,room=space
+ const id=await action(q)
+ pin=null
+ if(acting!==me||space!==room)return
+ closeSheet()
+ if(q.type==='new'||q.type==='publish'){
+  draft=null;question='';response='';text='';peer='';sel=id;prevPage='home';page='detail'
+  notify('已派单，积分已冻结。')
+ }else if(q.type==='grab'){
+  sel=id;prevPage='home';page='detail';notify('抢单成功，请按约定交接。')
+ }else if(q.type==='take'){
+  sel=q.id;page='detail';notify('已接单。')
+ }else if(q.type==='limits')notify('限额已保存。')
+ else notify('已同步。')
+ if(staff())await board().catch(()=>{online=false})
+ else await refreshCircle().catch(()=>{online=false})
+ render(true)
+}
+const recipient=o=>o.campus?(o.wr?'空间 '+o.wsid+' · '+o.wr.toUpperCase():o.state==='wait'?'待抢单':'无人接单'):o.b.toUpperCase()
+function exportList(){
+ if(!manager()||!panel)return
+ const csv=[['空间','单号','发单席位','接单席位','派单方式','类型','虚拟积分','状态','发单时间','最后更新'].join(',')]
+ for(const r of panel.batch){
+  if(!roomVisible(r))continue
+  for(const o of r.orders)if(onBoard(o))csv.push([r.id,sn(o),o.a,recipient(o),o.campus?'全校抢单':'指定同伴',o.cat,point(o.n),status[o.state],fmt(o.at),fmt(o.last)].join(','))
+ }
+ const url=URL.createObjectURL(new Blob(['\ufeff'+csv.join('\r\n')],{type:'text/csv;charset=utf-8'}))
+ const link=document.createElement('a');link.download='互助单核对-'+day(now())+'.csv';link.href=url;link.click()
+ setTimeout(()=>URL.revokeObjectURL(url),1500)
+}
+
+async function act(x){
+ const device=x.split(':');if(['gps','locate','alerts','android','androidPair','androidCopy','androidTest','androidDrop','androidRemove','webAlerts','pushOn','pushOff','pushTest','sites','markSite','eraseSite','siteSave','siteErase','pinHere','fixHere','unpin'].includes(device[0])&&!account?.group)return phoneAction(...device)
+ const [k,a]=x.split(':')
+ switch(k){
+ case 'close':closeSheet();render();return
+ case 'retry':return start()
+ case 'refresh':return sync(true)
+ case 'invite':return host.invite()
+ case 'join':case 'spaces':return host.command(k)
+ case 'simple':return host.manual()
+ case 'voicePlan':return host.voice()
+ case 'signup':loginCreate=!loginCreate;render();return
+ case 'switch':switchMode(a);return
+ case 'home':case 'profile':case 'orders':case 'wallet':case 'desk':case 'report':case 'cases':case 'finance':navigate(k);return
+ case 'order':sel=+a;navigate('detail');return
+ case 'blank':case 'redo':newDraft(Hub.fresh());return
+ case 'clear':pin=null;draft=null;text='';question='';response='';navigate('home');return
+ case 'discard':if(!draft?.item){return act('clear')}popConfirm('discard','放弃这份草稿？','<p>还没有派单，积分没有冻结。</p>','clear','放弃草稿');return
+ case 'mic':if(record)return stopMic(true);return startMic()
+ case 'example':{
+  const d=Hub.fresh()
+  const cat=examples[+a]?.[0];
+  if(cat==='借还书'){d.item='书';d.from='图书馆'}
+  else if(cat==='取快递'){d.item='快递';d.from='南门驿站'}
+  else if(cat==='打印'){d.item='打印材料';d.from='打印店'}
+  else if(cat==='带餐'){d.item='饭';d.meal=true}
+  else return speak(examples[+a][2],true)
+  newDraft(d);updatePeers().catch(()=>{});return
+ }
+ case 'dir':
+  if(a==='offer'){draft=null;switchMode('take');return}
+  draft[a]='图书馆';draft.direction=false;response='';await availability();render();return
+ case 'plus30':detailsForm();draft.time=fmt(now()+1800000).slice(-5);render();updatePeers().catch(()=>{});return
+ case 'dish':{
+  const d=dishes[+a]
+  detailsForm();draft.item=d.item;draft.from=d.from;draft.meal=true
+  render();updatePeers().catch(()=>{});return
+ }
+ case 'prefs':settingsPanel();return
+ case 'credit':creditPanel();return
+ case 'withdraw':return withdraw(a)
+ case 'willing':case 'decline':
+  await youthCall('answer',{ref:a,answer:k==='willing'?'yes':'no'})
+  await refreshCircle();render();return
+ case 'choose':inviteAuth(a);return
+ case 'rate':
+  popConfirm('rate','给出 '+a+' 星？','<p>提交后不能修改。</p>','vote:'+a,'确认评价');return
+ case 'vote':{
+  const o=data.orders[sel]
+  await youthCall('rate',{oid:o.id,at:o.at,value:+a})
+  closeSheet();await refreshCircle();render();notify('评价已保存。');return
+ }
+ case 'select':detailsForm();peer=a;render();return
+ case 'dispatch':detailsForm();draft.auto=!account.group&&(!!account.side||a==='auto');if(draft.auto&&Number(draft.ttl)===10)draft.ttl=60;render();return
+ case 'feed':feedFilter=a;render();return
+ case 'deskMode':deskMode=a;render();return
+ case 'grab':publicPanel(+a);return
+ case 'approve':detailsForm();return authPanel('new')
+ case 'take':authPanel('take');return
+ case 'confirmAuth':{
+  const grant=authorization
+  if(!grant||grant.epoch!==stamp||Date.now()>=grant.until||$('sheet').querySelectorAll('input[name=ok]:checked').length!==3)throw Error('请重新确认。')
+  if(grant.rev!==data.rev){closeSheet();render();throw Error('订单有更新，请重新核对。')}
+  if(grant.q?.here){
+   if(!pin||pin.name!==grant.q.pick||Date.now()-pin.at>60000){closeSheet();pin=null;render();throw Error('取件定位过期，请重新获取。')}
+   return commit({...grant.q,fix:asFix(pin)})
+  }
+  return grant.kind==='book'?booked(grant):commit(grant.q)
+ }
+ case 'sort':sort=a;render();return
+ case 'filter':filter=a;render();return
+ case 'deskFilter':filterDesk=a;render();return
+ case 'export':return exportList()
+ case 'point':pointPanel();return
+
+ }
+}
+async function submit(form){const f=Object.fromEntries(new FormData(form));switch(form.id){
+ case 'ask':return speak($('words').value)
+ case 'prefs':return savePrefs(form,f)
+ case 'details':detailsForm();return
+ case 'pointForm':await availability(f.place);closeSheet();render();notify(f.place?'已开启，15 分钟后自动关闭。':'已关闭位置。');return
+
+}}
+async function runJob(fn){
+ if(busy||voiceBusy)return
+ busy=true;busyState()
+ try{await fn()}catch(err){
+  const message=/^[\u4e00-\u9fa5]/.test(err.message)?err.message:'操作未完成，请刷新后重试。'
+  if($('err')&&page==='login')$('err').textContent=message
+  else {
+   if(authorization&&/账本|无效|处理|有更新|过期|刷新|接单时限|重试/.test(message))closeSheet()
+   notify(message)
+  }
+  if(/刷新|账本|时限|结清|更新|已处理|重试/.test(message))setTimeout(()=>sync(true),50)
+ }finally{
+  busy=false;busyState()
+  if($('sendText'))$('sendText').innerHTML='发送 '+arrow
+ }
+}
+async function startMic(){
+ if(!navigator.mediaDevices?.getUserMedia||!(window.AudioContext||window.webkitAudioContext))throw Error('请用手机浏览器或键盘话筒输入。')
+ const ctx=new (window.AudioContext||window.webkitAudioContext)()
+ let stream
+ try{
+  await ctx.resume()
+  stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}})
+  const source=ctx.createMediaStreamSource(stream),processor=ctx.createScriptProcessor(4096,1,1)
+  const entry={stream,ctx,source,processor,chunks:[],epoch:stamp}
+  processor.onaudioprocess=e=>{if(entry===record)entry.chunks.push(e.inputBuffer.getChannelData(0).slice())}
+  source.connect(processor);processor.connect(ctx.destination)
+  record=entry;render()
+  entry.timer=setTimeout(()=>{if(record===entry)runJob(()=>stopMic(true))},20000)
+ }catch{stream?.getTracks().forEach(t=>t.stop());ctx.close();throw Error('请允许使用话筒，或直接打字。')}
+}
+async function stopMic(send){
+ const r=record;if(!r)return
+ record=null;clearTimeout(r.timer)
+ r.stream.getTracks().forEach(t=>t.stop());r.processor.disconnect();r.source.disconnect()
+ const rate=r.ctx.sampleRate;r.ctx.close()
+ if(!send)return
+ voiceBusy=true;render()
+ try{
+  const raw=new Float32Array(r.chunks.length*4096)
+  r.chunks.forEach((x,i)=>raw.set(x,i*4096))
+  const n=Math.min(360000,Math.floor(raw.length*16000/rate)),wav=new ArrayBuffer(44+n*2),v=new DataView(wav)
+  const word=(i,x)=>v.setUint16(i,x,true),num=(i,x)=>v.setUint32(i,x,true),str=(i,t)=>[...t].forEach((x,j)=>v.setUint8(i+j,x.charCodeAt(0)))
+  str(0,'RIFF');num(4,36+2*n);str(8,'WAVEfmt ');num(16,16);word(20,1);word(22,1);num(24,16000);num(28,32000);word(32,2);word(34,16);str(36,'data');num(40,2*n)
+  for(let i=0;i<n;i++)v.setInt16(44+2*i,32767*Math.min(1,Math.max(-1,raw[Math.floor(i*rate/16000)])),true)
+  const reply=await fetch(original+'voice',{method:'POST',headers:{'Content-Type':'audio/wav','X-TT13':'1',...liveHeaders(),'X-Room':String(space)},body:wav,credentials:'same-origin',signal:AbortSignal.timeout(31000)})
+  const x=await reply.json()
+  if(!x.text||!reply.ok)throw Error('没听清，请再试一次或打字。')
+  if(r.epoch===stamp){text=x.text.slice(0,120);notify('请先核对文字。')}
+ }finally{voiceBusy=false;render()}
+}
+
+document.addEventListener('keydown',e=>{if(e.target.id==='words'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('ask').requestSubmit()}})
+document.addEventListener('input',e=>{
+ if(e.target.id==='words')text=e.target.value
+ if(e.target.name==='ok')$('confirmAuth').disabled=$('sheet').querySelectorAll('input[name=ok]:checked').length!==3
+ if(e.target.closest('#details'))detailsForm()
+})
+document.addEventListener('change',e=>{
+ if(e.target.id==='f-askOnly'&&draft){detailsForm();draft.only=e.target.value;render();return}
+ if(e.target.id==='f-adminRoom'){adminRoom=+e.target.value;render()}
+ if(e.target.closest('#details')){
+  detailsForm()
+  if(e.target.name==='from'){pin=null;peer='';team={};loadedFor=''}
+  if(['from','item','fee','to','time'].includes(e.target.name))updatePeers()
+ }
+})
+$('sheet').addEventListener('cancel',e=>{e.preventDefault();if(!busy){closeSheet();render()}})
+window.addEventListener('pagehide',()=>stopMic(false))
+
+setInterval(()=>{
+ for(const e of document.querySelectorAll('[data-until]'))e.textContent=countdown(+e.dataset.until)+' 后退回'
+ for(const e of document.querySelectorAll('[data-priority]'))if(+e.dataset.priority<=now()){e.removeAttribute('data-priority');e.innerHTML=tag('全校抢单')}
+ for(const e of document.querySelectorAll('[data-expand]'))if(+e.dataset.expand<=now()){e.removeAttribute('data-expand');e.textContent='全校可抢，超时自动退回。'}
+ if(authorization&&authorization.until<Date.now()&&!busy){closeSheet();notify('本次授权已过期，请重新核对。')}
+},1000)
+let gps={until:0},mapped=false,pin=null,geoBusy=false,nextFix=0,geoTicket=0
+const androidPhone=/Android/i.test(navigator.userAgent)
+let androidLive=false,noticeEnabled=false,noticeKey='',workerReady=null,landmarks=[],selectedSite=''
+const applePhone=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+const needsHome=()=>applePhone&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches
+const geoOn=()=>gps.until>now()
+const canPush=()=>isSecureContext&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&!needsHome()
+function resetPhone(){
+ gps={until:0};mapped=false;pin=null;geoTicket++;androidLive=false;noticeEnabled=false;noticeKey='';landmarks=[];selectedSite=''
+}
+function locateOnce(){
+ if(!isSecureContext||!navigator.geolocation)throw Error('请用手机系统浏览器打开安全网址。')
+ return new Promise((ok,fail)=>navigator.geolocation.getCurrentPosition(p=>{
+  if(!Number.isFinite(p.coords.accuracy)||p.coords.accuracy>100){fail(Error('定位偏差较大，请到开阔处重试。'));return}
+  ok({lat:p.coords.latitude,lng:p.coords.longitude,accuracy:p.coords.accuracy,at:p.timestamp})
+ },err=>fail(Error(err.code===1?'定位未授权，可在浏览器设置里允许定位。':err.code===3?'定位超时，请重试。':'暂时无法定位，请打开手机定位服务。')),
+ {enableHighAccuracy:true,timeout:8500,maximumAge:0}))
+}
+function asFix(p){
+ const age=Date.now()-p.at
+ if(age>60000||age< -3000)throw Error('定位已过期，请重新获取。')
+ return {lat:p.lat,lng:p.lng,accuracy:p.accuracy,age:Math.max(0,age)}
+}
+const phoneRow=()=>'<div class="deviceRow">'+btn('locate',ic('pin',18)+'<span>'+(geoOn()?'定位中 · '+fmt(gps.until).slice(-5)+' 止':'开启定位')+'</span>'+chevron,geoOn()?'live':'')+btn('alerts',ic('bell',17)+(androidLive||noticeEnabled?'提醒已开':'锁屏提醒')+chevron,androidLive||noticeEnabled?'live':'')+'</div>'
+function geoPanel(){
+ pop('geo','接单定位','<div class="deviceInfo"><b>'+(geoOn()?'已开启至 '+fmt(gps.until).slice(-5):'附近优先')+'</b><p>开启后，豚豚用手机定位计算到取件点的直线距离。其他同学看不到坐标。</p><p>位置只在内存保留 15 分钟。前台定时更新，锁屏后用最近有效位置。</p></div>'+
+  (geoOn()?'<div class="buttons">'+btn('gps:off','停止定位')+btn('gps:on','再开15分钟','primary')+'</div>':btn('gps:on','同意定位','primary wide')))
+}
+async function changeGPS(command){
+ const epoch=stamp,ticket=++geoTicket
+ const p=command==='stop'?null:await locateOnce()
+ if(ticket!==geoTicket||epoch!==stamp||!account)return
+ const state=await request('locate',{sid:space,command,consent:command==='start',...(p?{fix:asFix(p)}:{})})
+ if(ticket!==geoTicket||epoch!==stamp)return
+ gps=state;nextFix=Date.now()+45000
+ if(command!=='refresh'){
+  await availability()
+  if(epoch!==stamp)return
+  closeSheet();render();notify(command==='stop'?'接单定位已关闭。':'定位已开启，有效 15 分钟。')
+ }
+}
+async function refreshFix(){
+ if(!account||staff()||!geoOn()||document.hidden||geoBusy||busy||Date.now()<nextFix)return
+ geoBusy=true;nextFix=Date.now()+45000
+ const epoch=stamp
+ try{
+  if(navigator.permissions){
+   const permission=await navigator.permissions.query({name:'geolocation'}).catch(()=>null)
+   if(epoch!==stamp)return
+   if(permission&&permission.state!=='granted'){await changeGPS('stop');return}
+  }
+  await changeGPS('refresh')
+ }catch(e){
+  if(epoch===stamp&&/未授权/.test(e.message))await changeGPS('stop').catch(()=>{})
+ }finally{geoBusy=false}
+}
+function pickupBlock(d){
+ const here=pin&&pin.name===d.from&&Date.now()-pin.at<60000
+ const ready=mapped&&loadedFor===d.from
+ const info=here?'本单已用现场定位':ready?'已登记公共取件点':'未登记坐标 · 按演练点排序'
+ return '<div class="pickupGeo"><div class="between"><small>'+info+'</small>'+btn(here?'unpin':'pinHere',here?'撤销定位':'我在取件点','link')+'</div><p>真实定位按直线距离计算，300 米内优先 15 秒。附近无人时直接公开。</p></div>'
+}
+async function pinHere(){
+ detailsForm()
+ if(!draft?.from)throw Error('请先选择取件点。')
+ pop('here','本次取件点','<p>请确认你就在「'+esc(draft.from)+'」。仅本单使用当前位置配对，抢到或到期后删除。请在公共场所使用。</p>'+btn('fixHere','同意定位','primary wide'))
+}
+async function fixHere(){
+ const epoch=stamp,site=draft.from
+ const p=await locateOnce()
+ if(epoch!==stamp||modal!=='here'||draft?.from!==site)return
+ pin={...p,name:site};closeSheet();render();notify('已定位，请在一分钟内确认。')
+}
+async function adminSites(){
+ const r=await request('landmarks',{command:'list'})
+ landmarks=r.points
+ selectedSite=selectedSite||sites[0][0];drawSites()
+}
+function drawSites(){
+ const registered=landmarks.find(p=>p.name===selectedSite)
+ pop('sites','公共取件点','<p>管理员在公共取件点现场登记。坐标用于附近派单，保留至更新或移除。请勿登记私人住址。</p>'+
+ select('siteName','校园地点',sites,selectedSite)+'<p>'+(registered?'已登记 · '+fmt(registered.updated):'未登记')+'　共 '+landmarks.length+' 处</p>'+
+ btn('markSite',registered?'更新定位':'现场登记','primary wide')+(registered?btn('eraseSite','移除定位','soft wide'):''))
+}
+async function changeSite(save){
+ const name=selectedSite,epoch=stamp
+ const p=save?await locateOnce():null
+ if(stamp!==epoch||name!==selectedSite)return
+ const out=await request('landmarks',{command:save?'save':'remove',name,confirmed:true,...(p?{fix:asFix(p)}:{})})
+ landmarks=out.points;drawSites();notify(save?'取件点已登记。':'已移除定位。')
+}
+const noticeReq=(command,extra={})=>request('alerts',{sid:space,command,...extra})
+function worker(){
+ if(!workerReady)workerReady=navigator.serviceWorker.register(original+'mobile/sw.js',{scope:original+'mobile/',updateViaCache:'none'}).then(reg=>reg.active?reg:new Promise((ok,fail)=>{
+  const agent=reg.installing||reg.waiting
+  const timer=setTimeout(()=>fail(Error('提醒启动超时，请重试。')),6000)
+  const ready=()=>{if(reg.active||agent?.state==='activated'){clearTimeout(timer);ok(reg)}}
+  agent?.addEventListener('statechange',ready);ready()
+ })).catch(e=>{workerReady=null;throw e})
+ return workerReady
+}
+async function readDevice(){
+ if(androidPhone&&account&&!account.group&&!staff()){
+  const epoch=stamp
+  const current=await noticeReq('androidState').catch(()=>null)
+  if(epoch!==stamp)return
+  androidLive=!!current?.receiving
+ }
+ if(!canPush()||staff()||!account||account.group)return
+ const epoch=stamp
+ const [status,reg]=await Promise.all([noticeReq('status'),worker()])
+ const sub=await reg.pushManager.getSubscription()
+ const digest=sub?Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(sub.endpoint))),v=>v.toString(16).padStart(2,'0')).join(''):''
+ if(epoch!==stamp)return
+ noticeKey=status.publicKey
+ noticeEnabled=!!sub&&status.enabled&&Notification.permission==='granted'&&digest===status.binding
+ if(!noticeEnabled&&status.enabled)await noticeReq('disable')
+}
+async function androidPanel(command='androidState'){
+ const epoch=stamp,link=command==='androidPair'
+ const state=await noticeReq(command,link?{consent:true}:{})
+ if(epoch!==stamp)return
+ if(!link)androidLive=state.receiving
+ const install='<a class="androidFile" href="/saig/13/mobile/tuntun.apk" download="Tuntun.apk">'+ic('bell',20)+'安装提醒工具'+chevron+'</a>'
+ const info='<div class="deviceInfo"><b>'+(link?'一次性连接码':androidLive?'正在接收新单':state.paired?'已连接 · 待开启':'不用谷歌服务')+'</b>'+
+  (link?'<strong id="ttPair">'+esc(state.code)+'</strong><p>3 分钟有效，勿转发。粘贴到「豚豚接单」，点「开启提醒」。</p>':
+   '<p>'+(state.paired?'允许锁屏通知和后台运行。退出本次登录后自动解除连接。':'安装后生成连接码，在「豚豚接单」里输入。仅提醒新单，不显示物品和地点。')+'</p>')+'</div>'
+ const controls=link?btn('androidCopy','复制连接码','primary wide')+btn('android','查看状态','soft wide'):
+ state.paired?'<div class="buttons">'+btn('androidDrop','解除连接','soft')+(androidLive?btn('androidTest','测试提醒','primary'):btn('android','刷新状态','primary'))+'</div>':
+ btn('androidPair','生成连接码','primary wide')
+ pop('android','安卓直连',(!state.paired&&!link?install:'')+info+controls+(state.paired?install:'')+
+  '<div class="androidOptions">'+btn('webAlerts','网页提醒','link')+(link?btn('androidDrop','取消连接','link'):state.paired?btn('android','刷新状态','link'):'')+'</div>')
+}
+function notifyPanel(){
+ const tips=needsHome()?'在苹果手机上，用 Safari 浏览器打开，点分享，再选“添加到主屏幕”。从桌面图标进入后开启提醒。':
+  !canPush()?'当前浏览器不支持锁屏推送。请用支持网页通知的系统浏览器打开。':
+  Notification.permission==='denied'?'通知已被阻止。请在手机和浏览器设置中允许本站通知，再重新打开。':''
+ pop('alerts','锁屏提醒','<div class="deviceInfo"><b>'+(noticeEnabled?'本机已开启':'有新单时提醒我')+'</b><p>只提示有新单，不显示姓名、物品和地点。退出账号或登录到期后停止。</p><p>'+(tips||'需允许手机在锁屏显示通知。是否送达取决于浏览器、网络和系统设置。')+'</p></div>'+
+ (noticeEnabled?'<div class="buttons">'+btn('pushOff','关闭提醒')+btn('pushTest','测试提醒','primary')+'</div>':tips?'':btn('pushOn','允许提醒','primary wide'))+(applePhone?'':btn('android','安卓直连','soft wide')))
+}
+async function changePush(enable){
+ const epoch=stamp
+ if(enable){
+  if(!canPush())throw Error('当前浏览器不支持推送。')
+  if(await Notification.requestPermission()!=='granted')throw Error('未获得通知权限。')
+  const reg=await worker()
+  if(!noticeKey)noticeKey=(await noticeReq('status')).publicKey
+  const bytes=Uint8Array.from(atob(noticeKey.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-noticeKey.length%4)%4)),x=>x.charCodeAt(0))
+  let sub=await reg.pushManager.getSubscription()
+  if(sub&&sub.options?.applicationServerKey&&String(new Uint8Array(sub.options.applicationServerKey))!==String(bytes)){
+   await sub.unsubscribe();sub=null
+  }
+  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes})
+  if(epoch!==stamp)return
+  await noticeReq('enable',{consent:true,subscription:sub.toJSON()})
+ }else{
+  await noticeReq('disable')
+  try{const sub=await (await worker()).pushManager.getSubscription();if(sub)await sub.unsubscribe()}catch{}
+ }
+ if(epoch!==stamp)return
+ noticeEnabled=enable;render();notifyPanel()
+}
+async function openPushInbox(room){
+ if(!account){location.hash='take';return}
+ if(staff()||account.group)return
+ if(room&&space!==room){
+  const res=await request('who')
+  if(!res.account?.rooms?.some(r=>r.id===room))return
+  await host.joinRoom(room);switchMode('take')
+ }else{switchMode('take');await sync(true)}
+ feedFilter=room?'direct':'all';render(true)
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{
+ if(e.data?.type==='inbox'&&e.origin===location.origin)openPushInbox(e.data.room).catch(()=>notify('请刷新接单大厅。'))
+})
+async function phoneAction(k,a){
+ switch(k){
+ case 'locate':return geoPanel()
+ case 'gps':return changeGPS(a==='on'?'start':'stop')
+ case 'pinHere':return pinHere()
+ case 'fixHere':return fixHere()
+ case 'unpin':pin=null;render();return
+ case 'sites':return adminSites()
+ case 'markSite':case 'eraseSite':return popConfirm('site','确认'+(k==='markSite'?'登记':'移除'),' <p>'+esc(selectedSite)+' · '+(k==='markSite'?'我已到达该公共地点，同意登记当前位置。':'停止使用此地点的坐标。')+'</p>',k==='markSite'?'siteSave':'siteErase',k==='markSite'?'同意定位':'确认移除')
+ case 'siteSave':case 'siteErase':return changeSite(k==='siteSave')
+ case 'alerts':if(androidPhone)return androidPanel()
+ case 'webAlerts':await readDevice().catch(()=>{});notifyPanel();return
+ case 'android':return androidPanel()
+ case 'androidPair':return androidPanel('androidPair')
+ case 'androidCopy':{
+  const value=document.getElementById('ttPair')?.textContent
+  if(!value)return
+  try{await navigator.clipboard.writeText(value);notify('已复制，请在豚豚接单里粘贴。')}catch{notify('请长按连接码复制。')}
+  return
+ }
+ case 'androidDrop':return popConfirm('androidDrop','解除连接','<p>此登录绑定的安卓工具会停止接收提醒，连接码也会失效。</p>','androidRemove','确认解除')
+ case 'androidRemove':return androidPanel('androidDrop')
+ case 'androidTest':await noticeReq('androidTest');notify('测试已发出，请查看手机。');return
+ case 'pushOn':case 'pushOff':
+  try{return await changePush(k==='pushOn')}catch(e){if(/^[\u4e00-\u9fa5]/.test(e.message))throw e;throw Error('无法连接手机推送服务，请检查浏览器和网络。')}
+ case 'pushTest':await noticeReq('test');notify('已提交测试，请查看手机通知。');return
+ }
+}
+document.addEventListener('change',e=>{if(e.target.id==='f-siteName'){selectedSite=e.target.value;drawSites()}})
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){refreshFix();readDevice().catch(()=>{})}})
+setInterval(refreshFix,10000)
+setInterval(()=>{if(pin&&Date.now()-pin.at>=60000&&!busy){pin=null;if(draft&&page==='draft'&&!modal)render()}},1000)
+
+
+const period=ttl=>Number(ttl)===10?'10 秒':ttl/60+' 分钟'
+const wrap=s=>s?'<div class="kit">'+s+'</div>':''
+const isStudent=()=>!!data&&!staff()&&!!space
+function reset(){
+ forget();mode='send';page='home';sel=0;prevPage='';filterDesk='';reading=false
+}
+function bind(info){
+ const enterSpace=me!==info.role||space!==info.sid||!account
+ if(enterSpace)reset()
+ account=info.account;me=info.role;names=info.names;space=info.sid;data=info.view;sig=info.sig
+ clockOffset=info.now-Date.now();online=true
+ if(enterSpace)mode=account.side|| (desired==='take'?'take':desired==='send'?'send':store.get('mobile.'+space+'.'+me)||(me==='b'?'take':'send'))
+ if(enterSpace&&!staff()&&!account.group)readDevice().then(()=>{if((androidLive||noticeEnabled)&&!busy&&!modal&&page==='home'&&mode==='take')render()}).catch(()=>{})
+}
+async function poll(market){
+ if(!isStudent())return false
+ const epoch=stamp
+ let updated=market?takeMarket(market,true):false
+ if(!market&&(Date.now()-lastTouch>13000)){
+  lastTouch=Date.now()
+  const key=JSON.stringify([team,currentPoint,offers])
+  await availability();updated=key!==JSON.stringify([team,currentPoint,offers])
+ }
+ if(epoch!==stamp||busy)return false
+ return (await refreshCircle())||updated
+}
+async function sync(){
+ if(manager()){await loadPanel(account);host.adminPaint();return}
+ await host.sync()
+}
+function render(scroll=false){
+ if(!account)return
+ if(manager()){host.adminPaint();return}
+ if(page==='detail'&&sel){const id=sel;page='home';host.order(id);return}
+ if(host.screen()!=='home'&&(page==='draft'||page==='home'&&scroll)&&!staff()){host.go('home');return}
+ host.paint(!scroll)
+ if(busy)busyState()
+}
+const profileLinks=()=>!isStudent()?'':host.link('我的信用','kit:credit','star',(circle?.self.credit??'—')+' 分')+
+ (account.side?'':host.link('带饭与隐私','kit:prefs','shield',circle?.settings.on?'接收邀请':'设置'))+
+ host.link('演练接单点','kit:point','pin',currentPoint||'未设置')+
+ (account.group?'':host.link('接单定位','kit:locate','pin',geoOn()?'定位中':'未开启')+host.link('锁屏提醒','kit:alerts','bell',androidLive||noticeEnabled?'已开启':'未开启'))
+function reminders(target){
+ if(!isStudent())return ''
+ const incoming=newAsks(),own=circle?.own
+ const actions=(own?btn('switch:send',ic('bell',17)+(own.targets.some(x=>x.answer==='yes')?'有人愿意带饭':'查看带饭邀请')+chevron,'bannerlink'):'')+
+ (incoming?btn('switch:take',ic('bike',17)+incoming+' 个带饭邀请'+chevron,'bannerlink'):'')
+ return wrap((target==='inbox'?inboxBlock()+(own?ownBlock():''):actions)+pendingReviews())
+}
+function view(){
+ const badgeCount=offers.length+newAsks()+all().filter(o=>o.b===me&&o.state==='wait').length
+ const toggle=account.side?'<div class="between switchline hallTitle"><div><small>武汉市青年卡 · 校园互助</small><h2>'+(account.side==='take'?'接单大厅':'我要派单')+'</h2></div>'+btn('wallet','<b>'+point(balance().cash)+'</b> 积分'+chevron,'link cash')+'</div>':'<div class="between switchline"><div class="switch">'+['send','take'].map((v,i)=>btn('switch:'+v,ic(i?'bike':'send',17)+(i?'我接单':'我发单')+(i&&badgeCount?'<i class="alert"></i>':''),mode===v?'current':'')).join('')+'</div>'+btn('wallet','<b>'+point(balance().cash)+'</b> 积分'+chevron,'link cash')+'</div>'
+ return wrap(toggle+(page==='draft'&&draft&&mode==='send'?drafts():home()))
+}
+function shortcut(i){
+ closeSheet()
+ if(account.side==='take'){switchMode('take');return}
+ if(i==='send'||i==='take'){switchMode(i);return}
+ if(i==='draft'){newDraft(Hub.fresh());return}
+ const d=Hub.fresh()
+ d.item=['快递','饭','书','打印材料'][+i]||''
+ if(+i===1)d.meal=true
+ if(+i===0)d.from='南门驿站'
+ if(+i===2)d.from='图书馆'
+ if(+i===3)d.from='打印店'
+ newDraft(d)
+ updatePeers().catch(()=>{})
+}
+function simple(q){
+ if(!peers().includes(q.b))throw Error('请选择可邀请的同伴。')
+ if(Hub.guardText(q.title)||q.desc&&Hub.guardText(q.desc))throw Error('请用虚构物品和公共交接点，不要填写个人信息。')
+ if(![10,60,300,900,1800,3600,7200,21600].includes(q.ttl))throw Error('请核对接单时间。')
+ pop('simple','确认派单','<div class="ticket"><h3>'+esc(q.title)+'</h3><p>'+esc(q.desc||'公共地点当面交接')+'</p><p>'+period(q.ttl)+'后仍未接单将退回</p></div><div class="checks">'+
+ ['冻结 '+q.value+' 虚拟积分','同意共享本单交接信息','与'+names[q.b]+'当面交接'].map(s=>'<label><input type="checkbox" name="ok">'+esc(s)+'</label>').join('')+'</div>'+btn('confirmAuth','确认派单','primary wide','id="confirmAuth" disabled'))
+ authorization={kind:'new',q,rev:data.rev,epoch:stamp,until:Date.now()+120000}
+}
+async function loadPanel(identity){
+ if(identity?.operator){
+  if(!account?.operator){reset();adminRoom=-1}
+  account=identity;me='operator'
+ }
+ if(!staff())return
+ await board().catch(()=>{panel=null})
+}
+function roomVisible(r){
+ return adminRoom===-1?!r.group:adminRoom===-2?!!r.group:!adminRoom||r.id===adminRoom
+}
+function stats(which){
+ page=which
+ return wrap(report())
+}
+function dispatch(key){
+ if(!account||!host.enabled())return
+ runJob(async()=>{
+  if(key==='take'||key.startsWith('rate:')||key.startsWith('vote:'))sel=host.selected()
+  if(key.startsWith('switch:')){switchMode(key.slice(7));return}
+  if(key==='close'){closeSheet();host.redraw();return}
+  if(key==='prefs'&&!circle)await refreshCircle()
+  return act(key)
+ })
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.kit button[data-a]')
+ if(!b||b.disabled)return
+ dispatch(b.dataset.a)
+})
+document.addEventListener('submit',e=>{
+ if(!e.target.closest('.kit'))return
+ e.preventDefault();runJob(()=>submit(e.target))
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&record)stopMic(false)})
+return {bind,reset,view,poll,shortcut,dispatch,profileLinks,reminders,simple,stats,loadPanel,guard:Hub.guardText,pick:()=>draft?.from||'',
+ result:o=>isStudent()?wrap(outcome(o)):'',
+ pending:()=>!!newAsks()||!!circle?.own?.targets.some(x=>x.answer==='yes')||all().some(ratingDue),
+ dishes:dishes.map((x,i)=>[x.item,'dish:'+i,'send']),
+ setMode:v=>{mode=account?.side||v;page='home'},
+ editing:()=>busy||!!modal||!!record||voiceBusy,
+ ready:()=>isStudent(),
+ disabled:()=>busy||voiceBusy,
+ leave:()=>{if(record)stopMic(false);closeSheet()}}
+
+
+})(appBridge)
 setInterval(tickTime,500);setInterval(()=>refresh(),2000);start();
 
 </script></body></html>

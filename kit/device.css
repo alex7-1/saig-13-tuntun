@@ -1,0 +1,11 @@
+.androidFile{display:flex;align-items:center;gap:10px;text-decoration:none;border:1px solid #b7e3d5;border-radius:15px;padding:15px;color:#006656;background:#f6fffb;font-weight:700;margin:16px 0}
+.androidFile svg:last-child{margin-left:auto}
+.androidOptions{display:flex;justify-content:space-between;margin-top:12px}
+#ttPair{display:block;color:#036e5a;letter-spacing:3px;text-align:center;font:bold 24px/2.2 monospace;user-select:all;-webkit-user-select:all}
+.deviceRow{display:flex;gap:8px;padding:0;margin:12px 0 16px}
+.deviceRow button{flex:1;min-width:0;display:flex;gap:6px;align-items:center;justify-content:center;color:#24534b;border:1px solid #dce8e4;background:#fff;font-size:14px;font-weight:650;min-height:49px;border-radius:16px}
+.deviceRow .live{background:#d9f5e9;color:#006656;border-color:#c2ead9;font-size:13px}
+.deviceInfo{padding:16px;border-radius:16px;background:#eef8f4;margin:14px 0 18px}
+.deviceInfo p{line-height:1.65;font-size:14px;margin:8px 0 0;color:#47665f}
+.pickupGeo p,.pickupGeo small{font-size:12px;line-height:1.55;color:#48665e}.pickupGeo .link{padding:6px 0;font-size:13px}
+@media(max-width:370px){.deviceRow button{font-size:13px;gap:3px}.deviceRow .live{font-size:12px}.deviceRow button svg:last-child{display:none}}

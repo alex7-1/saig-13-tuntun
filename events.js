@@ -29,6 +29,12 @@ function tutorial(i=0){
    if(!helper&&sample?.state==='sent'&&sample.a===role&&sample.title==='帮领两袋社团物料')steps[3][2]='首页有一笔待确认的「'+esc(sample.title)+'」。如果少了一袋，点「申请调解」说明情况，对方就会收到。积分会继续冻结。'
   }
  }
+ if(!demo&&role!=='m'&&!account?.group){
+  steps[0]=[swim(),'校园互助，随时接单','从「我要派单」或「我要接单」进入，使用虚拟积分。'];
+  steps[1]=[avatar('a')+ic('plus',35)+avatar('b'),'发到接单大厅','说出需求或自己填单。核对取送点、时间和积分，确认后才冻结。附近优先，没人接到期自动退回。'];
+  steps[2]=[pic('借还书'),'挑一笔合适的单','在接单大厅看路线和积分。确认接单后，订单会出现在「我的配送」。双方可以留言，送达后由用户确认放款。'];
+  steps[3]=[ic('shield',68),'有异议先调解','打开已接订单，点「申请调解」。人工核实期间积分继续冻结，可随时问豚豚查账。']
+ }
  if(i===0){
   steps[0][0]='<div class="tutorialSky">'+skyline()+'<div class="tourBadge">'+flower(33)+'武汉市青年卡</div></div>';
   steps[0][2]=role==='m'&&model?'从青年卡打开「豚豚调解台」。'+steps[0][2]:model&&!demo&&peers().length?'从青年卡打开「豚豚互助」。'+steps[0][2]:'点青年卡上的「豚豚互助」，就能发单和接单。新邀请和调解留言都在「消息」里。这里仅用比赛账号和虚拟积分。';
@@ -36,6 +42,7 @@ function tutorial(i=0){
  const [art,h,p]=steps[i];show('新手指引　<small style="display:inline">'+(i+1)+' / 4</small>','<div class="tutorial"><div class="tour">'+art+'</div><h2>'+h+'</h2><div class="dots">'+steps.map((_,j)=>'<i class="'+(j===i?'on':'')+'"></i>').join('')+'</div><p>'+p+'</p><div class="bt spacer">'+btn(i?'上一步':'跳过',i?'tourPrev':'finish','link')+btn(i<3?'下一步':'知道了',i<3?'tourNext':'finish','btn')+'</div></div>')
 }
 function setPage(k,keep=false){
+ if(screen==='home'&&k!=='home')delivery.leave()
  if(screen==='voice'&&k!=='voice')stopRecording(false);
  if(sheet.open)sheet.close();
  if(k==='orders')filter='全部';
@@ -48,6 +55,7 @@ function saveGuest(){
  model=subset(local,role);offset=0
 }
 function guest(){
+ delivery.reset()
  demo=true;storage.set('mode','demo');sig='';role=storage.get('role')||'a';
  try{local=JSON.parse(storage.get('space'));valid(local?.version===2&&auditAll(local).ok,'需要刷新')}catch{local=seed(Date.now());role='a'}
  if(!Object.hasOwn(users,role))role='a';
@@ -55,6 +63,7 @@ function guest(){
  if(!storage.get('guided'))tutorial()
 }
 function exit(){
+ delivery.reset()
  stopRecording(false);draft=null;notes=[];adminData=null;screen='home';
  account=null;model=null;local=null;demo=false;storage.set('mode','');role='a';orderId=0;askId=0;sid=0;sig='';signup=false;sheet.close();window.scrollTo(0,0);if(liveSlot)selectSlot('');auth()
 }
@@ -75,12 +84,17 @@ function applyOnline(r){
  role=r.role;model=r.view;sig=r.sig;account=r.account;sid=r.sid;
  for(const k in users)if(/^x\d+$/.test(k))delete users[k];else users[k]=r.names[k]||'';
  for(const k in r.names)if(/^x\d+$/.test(k))users[k]=r.names[k];
+ delivery.bind(r)
  storage.set('room',String(sid));storage.set('mode','online')
 }
 async function enter(id,scan=false){
  if(account?.operator)return getAdmin();
  const room=account.rooms.find(r=>r.id===Number(id))||account.rooms.find(r=>r.id===account.primary)||account.rooms[0];
- const r=await api('sync',{sid:room.id});demo=false;applyOnline(r);orderId=askId=0;setPage(scan?'card':entryPage());
+ const r=await api('sync',{sid:room.id});demo=false;applyOnline(r);orderId=askId=0;
+ if(role==='m')await delivery.loadPanel(account)
+ else await delivery.poll().catch(()=>{})
+ if(!account)return
+ setPage(account.side?'home':scan&&role!=='m'&&!account.group?'home':scan?'card':unifiedEntry())
  const guided='scanned.'+sid+'.'+role;
  if(scan){storage.set(guided,'yes');toast(role==='a'?'已登录 · 派单方':'已登录 · 接单方')}
  else if(!account.tutorial&&!storage.get(guided))tutorial()
@@ -105,11 +119,23 @@ async function scanStart(){
 async function start(){
  if(location.protocol==='file:'){auth();return}
  if(/^#(scan|pair)=/.test(location.hash))return scanStart();
- try{const r=await api('who');account=r.account||null;if(!account&&liveSlot){selectSlot('');auth();toast('体验已结束，请扫现场新码',true);return}if(account?.operator)return await getAdmin();if(storage.get('mode')==='demo')return guest();if(account)return await enter(storage.get('room'));auth()}
+ const side=new URLSearchParams(location.search).get('side');
+ if(['send','take'].includes(side)){
+  liveSlot=side==='take'?'900000000000001b':'900000000000001a';
+  root.innerHTML='<div class="loading">正在打开'+(side==='send'?'派单页':'接单大厅')+'…</div>';
+  try{
+   const r=await api('hallLogin',{side});
+   account=r.account;storage.set('mode','online');await enter(account.rooms[0].id);
+  }catch(e){
+   root.innerHTML='<div class="launch"><div class="auth"><h2>暂时无法进入</h2><p>'+esc(e.message)+'</p><a class="btn full" href="?side='+side+'">重新连接</a><a class="link" href="./">返回首页</a></div></div>'
+  }
+  return
+ }
+ try{const r=await api('who');account=r.account||null;if(!account&&liveSlot){selectSlot('');auth();toast('体验已结束，请扫现场新码',true);return}if(account?.operator)return await getAdmin();if(account)return await enter((location.hash==='#take'&&!account.group&&new URLSearchParams(location.search).get('inbox'))||storage.get('room'));auth()}
  catch(e){auth();toast(e.message,true)}
 }
 async function refresh(force=false){
- if(reading||locked||!model||document.hidden)return;
+ if(reading||locked||!model||document.hidden||delivery.editing()&&!force)return;
  if(sheet.open&&!force)return;
  if(demo){
   const expired=settleDue(local,Date.now());
@@ -118,7 +144,7 @@ async function refresh(force=false){
  }
  reading=true;const oldsid=sid,oldrev=model.rev;
  try{
-  const r=await api('sync',{sid,sig:force?'':sig});
+  const r=await api('sync',{sid,sig:force?'':sig,mobile:hasDispatch()&&!account.group,pick:delivery.pick()});
   if(locked||demo||sid!==oldsid||!model||model.rev!==oldrev)return;
   const oldNet=netOK,oldNames=peers().length;
   if(!r.same&&r.role!==role){await start();toast('登录身份有变，已重新载入');return}
@@ -126,10 +152,15 @@ async function refresh(force=false){
   const selection=editing?[$('msg').selectionStart,$('msg').selectionEnd]:null;
   const before=model;
   applyOnline(r);
-  if(!r.same||!oldNet){
+  let added=false
+  if(hasDispatch())added=await delivery.poll(r.market)
+  else if(role==='m'&&screen==='home'&&(force||!r.same))await delivery.loadPanel(account)
+  if(locked||demo||sid!==oldsid||!model||delivery.editing()||sheet.open)return
+  if(!r.same||!oldNet||added||force){
    notification(before);
-   if(oldNames!==peers().length)toast('同伴已加入');
+   if(oldNames!==peers().length&&!account.side)toast('同伴已加入');
    if(['feedback','voice'].includes(screen))return;
+   if(screen==='home'&&document.activeElement?.matches('input,textarea,select'))return
    if((screen==='new'&&oldNames>0)||screen==='limits'){preview();return}
    const draft=$('msg')?.value;
    const toEnd=(screen==='thread'||screen==='chat')&&window.scrollY+innerHeight>=document.documentElement.scrollHeight-90;
@@ -187,6 +218,10 @@ function invite(r){
  show('邀请同伴','<p>请选择受邀人的身份。加入后只在你的互助空间生效。</p>'+(avail&&!r?menu('同学','code:'+avail,'people','发单、接单'):'')+(!users.m?menu('调解员','code:m','shield','仅查看争议单'):'')+(!avail&&users.m?'<div class="box">同伴已齐。</div>':'')+'<p class="hint">调解员可裁定争议积分的归属，请只邀请信任的人。每个账号在同一空间只有一个身份。</p>')
 }
 function spaces(){
+ if(account.side){
+  show('我的身份','<div class="box">'+esc(account.nick)+' · '+(account.side==='take'?'接单方':'派单用户')+'</div><p>本机保留登录 7 天。再次打开同一入口可继续处理订单，清除浏览器数据或退出后无法找回临时账号。</p><a class="btn full" href="./live.html">查看两个入口</a>'+btn('我的订单','go:orders','soft full'));
+  return
+ }
  if(account.group){
   show('现场第 '+account.group+' 组','<p>我的身份　<b>'+esc(users[role])+'</b></p><div class="box">本组可用至北京时间 '+time(account.until)+'。换码后，两部手机都能继续使用。</div><p>退出后不能重扫旧码。请勿填写个人资料。</p><a href="./live.html" target="_blank" rel="noopener" class="btn full">现场配对</a>');return
  }
@@ -203,6 +238,17 @@ async function ask(text){await action({type:'ask',id:askId,text});setPage('chat'
 
 async function clickAction(el){
  const [k,v]=el.dataset.k.split(':');
+ if(delivery.disabled())return
+ if(hasDispatch()){
+  if(account.side==='take'&&(k==='quick'||k==='dish'||k==='go'&&['new','voice','send'].includes(v)))return takeShortcut('take')
+  if(account.side==='send'&&k==='go'&&v==='take')return takeShortcut('send')
+  if(k==='kit'){if(sheet.open)sheet.close();delivery.dispatch(v);return}
+  if(k==='take'){delivery.dispatch('take');return}
+  if(k==='quick'){takeShortcut(v);return}
+  if(k==='dish'){takeShortcut(1);delivery.dispatch('dish:'+v);return}
+  if(k==='go'&&['send','take','new'].includes(v)){takeShortcut(v==='new'?'send':v);return}
+  if(k==='go'&&v==='voice'&&!account.group){takeShortcut('send');return}
+ }
  switch(k){
  case 'close':sheet.close();break;
  case 'find':findService();break;
@@ -217,7 +263,7 @@ async function clickAction(el){
  case 'finish':
   if(demo)storage.set('guided','yes');else if(account){await api('tutorial');account.tutorial=true}
   sheet.close();break;
- case 'help':show('使用说明','<p>发起人选择同伴、金额与接单期限。受邀人在「等我处理」接单，完成后标记送达，发起人核对后再放款。</p><div class="box">没收到或数量不对，点「申请调解」。双方在调解记录中留言，调解员独立裁定。智能客服提供订单查询，不会替你做决定。</div><p>虚拟积分只在当前空间里流转。账户可加入不同空间，每个空间独立记账。重新打开网页会同步最新状态。</p>'+btn('新手指引','tour','btn full'));break;
+ case 'help':if(hasDispatch()&&!account.group){show('互助说明','<p>用户核对后发单，积分暂时冻结。系统先把订单送到附近的接单大厅，再向全校开放。</p><p>先确认接单的人获得订单。双方可以留言，送达后由用户确认放款，无人接单到期自动退回。有异议在订单中申请调解。</p>'+btn('新手指引','tour','btn full'));break}show('使用说明','<p>发起人选择同伴、金额与接单期限。受邀人在「等我处理」接单，完成后标记送达，发起人核对后再放款。</p><div class="box">没收到或数量不对，点「申请调解」。双方在调解记录中留言，调解员独立裁定。智能客服提供订单查询，不会替你做决定。</div><p>虚拟积分只在当前空间里流转。账户可加入不同空间，每个空间独立记账。重新打开网页会同步最新状态。</p>'+btn('新手指引','tour','btn full'));break;
  case 'privacy':show('隐私说明','<p>仅限虚拟互助，请勿使用真实个人资料或真实支付。登录账号只对自己显示，同伴能看到你填写的昵称。</p><div class="box">正式账户的订单、咨询和消息存在本服务。订单双方可见交接说明，发生争议后调解员可查看该单。智能客服按你的订单回答，问答不发给其他人。</div><p>语音在服务器本地转文字，不保留录音。配对账号的自由派单文字可由 OpenAI 处理。页面异常只反馈页面与错误类型。体验区只保存在这台设备。退出正式账号不会删除服务器记录。共用设备请在「我的」退出。</p>');break;
  case 'demo':guest();break;
  case 'leaveDemo':if(account)await enter(storage.get('room'));else exit();break;
@@ -256,7 +302,7 @@ async function clickAction(el){
  case 'space':await enter(Number(v));break;
  case 'join':show('加入空间',form('join','<p>加入后，空间内同伴可以看到你的昵称。该空间的积分与个人空间分开。</p>'+field('一次性邀请码','code','placeholder="8 位邀请码" minlength="8" required maxlength="8" autocapitalize="characters" autocomplete="off"'),'确认加入'));break;
  case 'password':show('修改密码',form('password',password('当前密码','password',true)+password('新密码','newPassword')+'<div class="hint">修改后其他设备将退出登录。</div>','确认修改'));break;
- case 'logout':if(account?.group&&!confirm('退出后无法重扫旧码。确定退出本组？'))break;await api('logout');exit();break;
+ case 'logout':if(account?.side&&!confirm('退出后不能找回临时账号和订单，确定退出？'))break;if(account?.group&&!confirm('退出后无法重扫旧码。确定退出本组？'))break;await api('logout');exit();break;
  case 'csv':exportLedger();break;
  case 'record':case 'createVoice':case 'resetVoice':case 'hintVoice':case 'editFact':case 'pickVoice':case 'sendVoice':return voiceClick(el);
  default:return handleDesk(el)
@@ -274,14 +320,16 @@ async function onSubmit(formEl){
  if(k==='join'){const r=await api('join',q);account=r.account;await enter(r.sid);toast('已加入同伴空间');return}
  if(k==='password'){await api('password',q);sheet.close();toast('密码已修改');return}
  if(k==='new'){
+  if(hasDispatch())return delivery.simple({type:'new',b:selected,cat:topics[category],title:q.task,desc:q.desc,ttl:Number(q.ttl),value:q.value})
   const id=await action({type:'new',b:selected,cat:topics[category],title:q.task,desc:q.desc,ttl:Number(q.ttl),value:q.value});fromDetail='home';orderId=id;setPage('detail');toast('已冻结，等待同伴接单')
  }else if(k==='limits'){await action({type:'limits',...q});setPage('limits');toast('限额已保存')}
  else if(k==='ask'){await ask(q.text)}
- else if(k==='message'){await action({type:'message',id:orderId,text:q.text});markRead(orderId);setPage('thread')}
- else if(k==='dispute'){await transfer('dispute',q)}
+ else if(k==='message'){filterInput(q.text);await action({type:'message',id:orderId,text:q.text});markRead(orderId);setPage('thread')}
+ else if(k==='dispute'){filterInput(q.text);await transfer('dispute',q)}
  else if(k==='resolve'){await transfer(q.decision,{text:q.text})}
 }
 document.addEventListener('submit',e=>{
+ if(e.target.closest('.kit'))return
  e.preventDefault();const formEl=e.target;const box=formEl.querySelector('.error');if(box)box.textContent='';
  guarded(()=>onSubmit(formEl),e.submitter||formEl.querySelector('button[type=submit]'))
 });

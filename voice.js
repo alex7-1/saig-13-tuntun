@@ -114,6 +114,7 @@ async function confirmVoice(){
  const f=draft.facts;valid(!nextSlot(f)&&!draft.editing,'请先补全任务');valid(peers().includes(draft.b),'请选择同伴');canpay(model,role,points(f.value),now());
  const desc='地点：'+f.pick+'，要求：'+f.goods+'，交接：'+f.dest+'，送达：'+f.when;
  valid(desc.length<=110,'交接说明太长，请点一下草稿精简内容');
+ if(hasDispatch())return delivery.simple({type:'new',cat:f.cat,b:draft.b,ttl:Number(draft.ttl),value:f.value,title:f.cat==='其他'?f.title:f.cat+' · '+f.goods.slice(0,20),desc})
  const id=await action({type:'new',cat:f.cat,b:draft.b,ttl:draft.ttl,value:f.value,title:f.cat==='其他'?f.title:({'取快递':'帮取快递','带餐':'帮带餐','借还书':'帮忙借还书','打印':'帮忙打印'})[f.cat]+' · '+f.goods.slice(0,20),desc});
  orderId=id;fromDetail='home';draft=null;setPage('detail');toast('派单成功，已冻结积分')
 }

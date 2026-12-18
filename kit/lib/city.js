@@ -1,0 +1,80 @@
+'use strict';
+glyphs.card='M4 5H20Q22 5 22 7V17Q22 19 20 19H4Q2 19 2 17V7Q2 5 4 5ZM2 10H22M6 15H10';
+glyphs.bell='M4 17H20L18 14V9A6 6 0 0 0 6 9V14ZM10 20Q12 23 14 20';
+glyphs.star='M12 2 15 8.5 22 9.5 17 14.5 18 22 12 18 6 22 7 14.5 2 9.5 9 8.5Z';
+glyphs.book='M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20';
+function flower(size=30){
+ return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#03675f"/>'+Array.from({length:5},(_,i)=>'<path transform="rotate('+i*72+' 20 20)" d="M20 20C15 17 11 7 20 5C29 7 25 17 20 20" fill="#ffeed0"/>').join('')+'<circle cx="20" cy="20" r="4" fill="#ffae5b"/></svg>'
+}
+function tower(x,y,s=1){
+ return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M-44 0H44L35-7H-35Z" fill="#17526a"/><path d="M0-145V-118" stroke="#8c4a2e" stroke-width="2"/><path d="M0-144l-3 7h6Z" fill="#d39335"/>'+Array.from({length:5},(_,i)=>{
+  const w=30-3*i;
+  return '<g transform="translate(0 '+(-6-i*24)+')"><path d="M-'+w+' 0h'+w*2+'v-16h-'+w*2+'Z" fill="#a44525"/><path stroke="#f4b743" stroke-width="2.2" d="M-'+(w+3)+' -2H'+(w+3)+'M-'+w+' -12H'+w+'"/>'+Array.from({length:7},(_,j)=>'<rect fill="#ffdc82" x="'+((j-3)*w*.27-1.6)+'" y="-11" width="3.2" height="7"/>').join('')+'<path d="M-'+(w+14)+' -25Q-'+w+' -14 0 '+(i===4?-31:-23)+'Q'+w+' -14 '+(w+14)+' -25L'+(w+5)+' -14H-'+(w+5)+'Z" fill="#184458" stroke="#ffbe52" stroke-width="2" stroke-linejoin="round"/></g>'
+ }).join('')+'</g>'
+}
+function bridge(x,y,s=1){
+ return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M0 0H390M0-12H390" fill="none" stroke="#ffe3a9" stroke-width="2.6"/>'+Array.from({length:22},(_,i)=>'<path d="M'+(18*i)+' 0l9-12 9 12" stroke="#fff0c5" stroke-width="1.4" fill="none"/>').join('')+Array.from({length:5},(_,i)=>'<path d="M'+(18+i*90)+' 0h12l-2 25h-8Z" fill="#295769"/><path d="M'+(20+i*90)+' 1v21" stroke="#ffbc67" stroke-width="4"/>').join('')+'</g>'
+}
+function skyline(){
+ return '<svg class="skyline" viewBox="0 0 410 210" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">'+
+ '<defs><linearGradient id="sky" x1=".08" y1=".12" x2=".94" y2=".6"><stop stop-color="#005b62"/><stop offset=".54" stop-color="#148791"/><stop offset=".82" stop-color="#72cbb9"/><stop offset="1" stop-color="#ffe09c"/></linearGradient></defs>'+
+ '<rect width="410" height="210" fill="url(#sky)"/><circle cx="330" cy="95" r="66" fill="#fff2ad" opacity=".4"/><circle cx="330" cy="95" r="57" fill="#fff1b6"/>'+
+ '<path d="M218 45q20 0 25-8 8-21 25 0 16 0 19 8ZM355 60q18 0 22-7 8-12 15 0 18-4 22 7Z" fill="#fffbe4" opacity=".75"/>'+
+ '<path d="M5 160Q100 118 140 145T260 135Q290 119 318 140T410 112V210H0Z" fill="#58afb0"/>'+
+ '<path d="M160 165V124H174V159H182V110H196V164H206V107L210 104V91H214V104L219 107V162H231V121H241V160H254V135H270V162Z" fill="#328797"/>'+
+ tower(333,141,.82)+'<path d="M238 173q56-38 78-37 58 1 94-23v67Z" fill="#147775"/><path d="M290 152q40-34 75-9 30-19 53-11v32Z" fill="#0f6767"/>'+
+ '<path d="M0 150Q80 132 210 162T410 149V210H0Z" fill="#1a9a9c"/>'+bridge(124,162,.83)+
+ '<path d="M0 160Q88 137 205 175T410 169V211H0Z" fill="#096578"/><path d="M0 184Q88 158 204 194T410 182V211H0Z" fill="#065363"/>'+
+ '<path d="M235 187q72 15 149-2M335 198l32-3M194 174l32 9" stroke="#72dcd1" stroke-width="2" fill="none"/><path d="M245 67q6-5 11 1 5-8 10-7m-35 18q4-4 8 0 3-6 8-5" fill="none" stroke="#135a67" stroke-width="2" stroke-linecap="round"/></svg>'
+}
+function placeArt(i){
+ const sky=['#ffcc94','#93dfde','#b2dfef'][i];
+ return '<svg viewBox="0 0 220 120" class="placeart" aria-hidden="true"><rect width="220" height="120" fill="'+sky+'"/><circle cx="'+(i===0?151:74)+'" cy="46" r="28" fill="#fff4c7"/><path d="M0 80Q70 56 110 71T220 48V120H0Z" fill="#5fae9c"/><rect y="84" width="220" height="36" fill="#4299ac"/>'+
+ (i===0?bridge(-19,87,.86)+'<path d="M140 40h10v42h-10Zm0 1V30l5-8 5 8v10ZM178 48h14v34h-14Z" fill="#39687d"/>':i===1?tower(133,97,.64)+'<path d="M0 112q38-29 70-13 63-21 96-6l55-25v53H0Z" fill="#1e756f"/>':'<path d="M117 91l15-37V91ZM136 63l13 28H136Z" fill="#fffbde"/><path d="M112 93h42l-8 6h-26Z" fill="#bd4c30"/><path d="M0 113l100-13L0 74Z" fill="#238977"/><path d="M22 91V52m22 40V59m-11 38V42" stroke="#3f6257" stroke-width="3"/><path d="M15 78l7-37 7 37h-3l8-47 9 47 2-33 9 34Z" fill="#0b6c60"/>')+
+ '<path d="M109 107h53m7 0h10m-98 5h26m-65-12h22" stroke="#b3efe7" fill="none" stroke-linecap="round" stroke-width="2"/></svg>'
+}
+const spots=[
+ ['长江大桥','江岸漫步','在江边看桥梁的钢架线条，找一处能同时看到桥和江面的位置。','在步道上看一艘船从桥下经过。'],
+ ['黄鹤楼','登高望远','沿着楼檐从下往上数一数，看看每层屋檐有哪些变化。','写下一句你想起的诗。'],
+ ['东湖绿道','湖畔骑行','选一段临水的绿道，看看树影和湖面的颜色。','听一听湖边的鸟叫。']
+];
+const spotKey=i=>'spot.'+(demo?'guest':sid)+'.'+role+'.'+i;
+function visit(i){
+ const [name,sub,p,t]=spots[i],key=spotKey(i),done=storage.get(key)==='yes';
+ show(name,placeArt(i)+'<h3 class="placeTitle">'+sub+'</h3><p>'+p+'</p><div class="box">'+t+'</div>'+btn(done?'取消打卡':'点亮足迹','stamp:'+i,done?'soft full':'btn full')+'<p class="hint">仅在本机记下足迹，不读取位置，不发放权益。</p>')
+}
+function cityTitle(){return '<div class="logo cityTitle">'+flower()+'武汉市青年卡</div>'}
+const inCity=()=>['card','inbox','me'].includes(screen);
+function cityNav(){
+ const pending=mine().some(o=>unseen(o)||needs(o));
+ return [['card','青年卡','card'],['home',role==='m'?'调解台':'豚豚互助','people'],['inbox','消息','bell'],['me','我的','user']].map(([k,l,i])=>btn(ic(i,23)+l+(k==='inbox'&&pending?'<i class="blip"></i>':''),'go:'+k,k===screen?'active':'')).join('')
+}
+const needs=o=>role==='m'?o.state==='review':(o.b===role&&['wait','taken'].includes(o.state))||(o.a===role&&o.state==='sent');
+function cityCard(){
+ const all=mine(),pending=all.filter(needs),alarm=all.find(o=>unseen(o)&&open(o)),review=all.find(o=>o.state==='review'),focus=alarm||review||pending[0];
+ const m=role==='m',isChat=focus&&(focus.reason||unseen(focus));
+ const notify=focus?note(isChat?'chat':'bell',alarm?(alarm.reason?'有新的争议或留言':'收到订单留言'):review?'有互助正在调解':pending.length+' 笔互助等你处理',esc(focus.title)+' · '+(isChat?(focus.reason?'调解记录':'联系对方'):status[focus.state]),(isChat?'thread:':'order:')+focus.id):'';
+ const title=m?'豚豚调解台':'豚豚互助';
+ const shortcuts=m?[['订单列表','orders','list'],['查看消息','inbox','bell'],['我的','me','user']]:[['发互助','new','plus'],['互助单','orders','list'],['积分账本','ledger','ledger'],['问豚豚','chat','chat']];
+ const card='<div class="citizen">'+skyline()+'<div class="cardText"><div class="simlabel">'+ic('shield',15)+(demo?'体验区':'比赛沙盒')+'</div><h1>武汉市青年卡</h1><span>江城有你　青春有约</span></div><div class="cardOwner">'+avatar(role)+'<b>'+esc(users[role])+'</b></div></div>';
+ const main='<div class="card coop">'+btn('<span class="coopart">'+swim()+'</span><span class="grow"><strong>'+title+'</strong><small>'+(m?'核实双方说明 · 处理争议':'校园互助 · 虚拟积分担保')+'</small></span><span class="enter">'+(m?'去处理':'进入')+ic('right',15)+'</span>','go:home','entry')+notify+
+ '<div class="smallgrid">'+shortcuts.map(([t,k,i])=>btn(ic(i,21)+t,'go:'+k)).join('')+'</div></div>';
+ const stampCount=spots.filter((x,i)=>storage.get(spotKey(i))==='yes').length;
+ return '<div class="top">'+cityTitle()+btn(ic('hint',18)+'指引','tour','link')+'</div>'+card+main+
+ section('江城漫游','<small>我的足迹　'+stampCount+' / 3</small>')+'<div class="places">'+spots.map(([n,s],i)=>btn(placeArt(i)+'<strong>'+n+'</strong><small>'+(storage.get(spotKey(i))==='yes'?'已打卡 ✓':s)+'</small>','visit:'+i)).join('')+'</div>'+
+ '<div class="sandboxlabel">比赛沙盒 · 仅用虚拟积分 · 不连接官方卡账户</div>'
+}
+function inbox(){
+ const all=mine();
+ return title('卡内消息','card')+(all.length?'<div class="card list">'+all.map(o=>{
+  const last=o.thread?.at(-1),chat=last&&open(o)&&last.t===o.last;
+  const subject=chat?(last.issue?'提交了异议':o.reason?'调解留言':'订单留言'):(o.ruling?'调解已结束':o.state==='wait'&&o.b===role?'收到互助邀请':status[o.state]);
+  return btn('<span class="inIco">'+ic(chat?'chat':'bell')+'</span><div class="grow"><div class="bt"><b>'+subject+'</b><small>'+time(o.last).slice(0,11)+'</small></div><div class="text">'+esc(o.title)+'</div><small>'+(chat?esc(users[last.u])+'　'+esc(last.text):sn(o)+' · '+fee(o.n)+' 分')+'</small></div>'+ic('right',16),(chat?'thread:':'order:')+o.id,'item msgRow')
+ }).join('')+'</div>':empty('还没有消息','在这里查看互助邀请、订单进度和调解留言。',btn('进入互助','go:home','soft mini')))
+}
+function cityLaunch(file){
+ return '<div class="launchbrand">'+cityTitle()+'<div class="cityScene">'+skyline()+'<div class="hello"><span>'+ic('shield',16)+'比赛沙盒</span><h1>豚豚互助</h1><small>校园互助 · 虚拟积分担保</small></div></div>'+(file?'':'<div class="deskCode"><img src="./phone.png" alt="手机扫码打开"><div><b>扫码用手机打开</b><small>登录后，从青年卡进入豚豚互助</small></div></div>')+'</div>'
+}
+function entryPage(){
+ return location.hash==='#help'?'home':'card'
+}

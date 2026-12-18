@@ -4,11 +4,13 @@ const places=new Map(require('./campus-sites.json').map(p=>[p.name,p]))
 const dist=(a,b)=>a&&b?2*(Math.abs(a.x-b.x)+Math.abs(a.y-b.y)):null
 const student=r=>['a','b','c','d'].includes(r)
 const high=1000000
-module.exports=({db,run,get,all,desk,valid,move,canpay,words,topics,points,doAction,persist,users,chatReply,auditAll})=>{
+module.exports=({db,run,get,all,desk,valid,move,canpay,words,topics,points,doAction,persist,users,chatReply,auditAll,allowRate})=>{
  db.exec('CREATE TABLE IF NOT EXISTS campus_group(uid INTEGER PRIMARY KEY REFERENCES user(id) ON DELETE CASCADE,school TEXT NOT NULL);'+
  'CREATE TABLE IF NOT EXISTS campus(id INTEGER PRIMARY KEY AUTOINCREMENT,school TEXT NOT NULL,sid INTEGER NOT NULL REFERENCES space(id),uid INTEGER NOT NULL REFERENCES user(id),ar TEXT NOT NULL,pick TEXT NOT NULL,nearUntil INTEGER NOT NULL,due INTEGER NOT NULL,winner INTEGER REFERENCES user(id),wsid INTEGER REFERENCES space(id),wr TEXT);'+
  'CREATE INDEX IF NOT EXISTS campus_wait ON campus(school,due) WHERE winner IS NULL; CREATE INDEX IF NOT EXISTS campus_inbox ON campus(wsid,winner,wr)')
  const school=uid=>get('SELECT school FROM campus_group WHERE uid=?',uid)?.school||'school'
+ const geo=require('./geo.cjs')({db,get,run,all,valid,desk,places,school})
+ const alerts=require('./alerts.cjs')({db,get,run,all,valid,desk,school,allowRate})
  const nick=uid=>get('SELECT nick FROM user WHERE id=?',uid).nick
  const locations=new Map()
  function active(uid,t){
@@ -40,12 +42,13 @@ module.exports=({db,run,get,all,desk,valid,move,canpay,words,topics,points,doAct
   const offers=[]
   for(const r of all("SELECT c.id,c.pick,c.nearUntil,c.due,json_extract(s.data,'$.orders.\"'||(1000000+c.id)||'\"') item FROM campus c JOIN space s ON s.id=c.sid WHERE c.school=? AND c.winner IS NULL AND c.due>? AND c.uid<>? AND NOT EXISTS(SELECT 1 FROM member m WHERE m.uid=? AND m.sid=c.sid AND m.role='m') AND NOT EXISTS(SELECT 1 FROM blocked b WHERE b.uid=c.uid) ORDER BY c.due",group,t,uid,uid)){
    const start=places.get(r.pick)
-   if(t<r.nearUntil&&!close(own,start))continue
    const o=JSON.parse(r.item)
    if(!o?.campus||o.state!=='wait')continue
-   offers.push({id:o.id,cat:o.cat,pick:r.pick,dest:o.dest,byTime:o.byTime,at:o.at,n:o.n,due:r.due,nearUntil:r.nearUntil,meters:dist(own?.site,start)})
+   const meters=o.gps?geo.metric(o,uid,t):dist(own?.site,start)
+   if(t<r.nearUntil&&(meters===null||meters>300))continue
+   offers.push({id:o.id,cat:o.cat,pick:r.pick,dest:o.dest,byTime:o.byTime,at:o.at,n:o.n,due:r.due,nearUntil:r.nearUntil,gps:!!o.gps,meters:o.gps&&meters!==null?Math.max(50,Math.ceil(meters/50)*50):meters})
   }
-  return {role,sid,own:own?.site.name||'',until:own?.expires||0,pick:target?.name||'',team,offers}
+  return {role,sid,own:own?.site.name||'',until:own?.expires||0,pick:target?.name||'',team,offers,gps:geo.state(uid,session,t),mapped:!!geo.named(group,q.pick)}
  }
  function publish({sid,role,uid,s,t},q){
   valid(student(role)&&q.consent===true,'请确认公开派单授权')
@@ -56,16 +59,20 @@ module.exports=({db,run,get,all,desk,valid,move,canpay,words,topics,points,doAct
   const n=points(q.value),title=words(q.title,34)
   canpay(s,role,n,t)
   const group=school(uid),target=places.get(q.pick)
-  let nearUntil=0
-  for(const [id,p] of locations){
-   if(uid!==id&&p.group===group&&close(p,target)&&active(id,t)){nearUntil=t+15000;break}
+  const {target:real,near}=geo.plan({uid,sid,t},q,group)
+  if(!real)for(const [id,p] of locations){
+   if(uid!==id&&p.group===group&&close(p,target)&&active(id,t)&&!get("SELECT 1 FROM member WHERE uid=? AND sid=? AND role='m'",id,sid))near.add(id)
   }
+  const nearUntil=near.size?t+15000:0
   const byTime=(q.time<=new Date(t+28800000).toISOString().slice(11,16)?'明天 ':'今天 ')+q.time
   valid(q.byTime===byTime,'送达日期有更新，请重新确认')
   const due=t+q.ttl*1000
   const id=high+Number(run('INSERT INTO campus(school,sid,uid,ar,pick,nearUntil,due) VALUES(?,?,?,?,?,?,?)',group,sid,uid,role,q.pick,nearUntil,due).lastInsertRowid)
   const o={id,campus:true,a:role,b:'x'+id,title,n,cat:q.cat,at:t,due,pick:q.pick,dest:q.dest,byTime,nearUntil,desc:q.pick+' → '+q.dest+' · '+byTime+' 前'}
+  o.gps=!!real
   s.orders[id]=o
+  geo.save(id,real,due)
+  alerts.queue({sid,uid,t},o,near)
   return move(s,o,'create',role,t)
  }
  function incoming(o,r){
@@ -91,15 +98,18 @@ module.exports=({db,run,get,all,desk,valid,move,canpay,words,topics,points,doAct
    valid(uid!==r.uid,'不能抢自己的单')
    valid(!get("SELECT 1 FROM member WHERE uid=? AND sid=? AND role='m'",uid,r.sid),'调解员不能抢本空间的单')
    valid(!desk.blocked(r.uid)&&o.state==='wait'&&t<r.due&&!r.winner,'已被抢走或已过期，请刷新')
-   valid(t>=r.nearUntil||close(active(uid,t),places.get(r.pick)),'附近同学优先，请稍后刷新')
+   const meters=o.gps?geo.metric(o,uid,t):dist(active(uid,t)?.site,places.get(r.pick))
+   valid(t>=r.nearUntil||(meters!==null&&meters<=300),'附近同学优先，请稍后刷新')
    valid(run('UPDATE campus SET winner=?,wsid=?,wr=? WHERE id=? AND winner IS NULL AND due>?',uid,sid,role,r.id,t).changes===1,'已被抢走，请刷新')
    o.runner=nick(uid)
    move(source,o,'take',o.b,t)
+   geo.remove(o.id)
    if(s!==source)s.rev++
   }else{
    if(q.type==='advance'){
     valid(sender&&!r.winner,'订单有更新，请刷新')
     doAction(source,role,q,t)
+    if(o.state==='back')geo.remove(o.id)
     valid(run('UPDATE campus SET due=? WHERE id=? AND winner IS NULL',o.due,r.id).changes===1,'订单有更新，请刷新')
     return o.id
    }
@@ -150,6 +160,6 @@ module.exports=({db,run,get,all,desk,valid,move,canpay,words,topics,points,doAct
   }
   view.events.sort((a,b)=>a.t-b.t||a.seq-b.seq)
  }
- return {market,publish,change,project}
+ return {market,publish,change,project,geo,alerts}
 }
 

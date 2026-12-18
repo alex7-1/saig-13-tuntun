@@ -29,13 +29,11 @@ function auth(){
  const file=location.protocol==='file:';
  const online=file?'<a class="btn full" href="https://js-sfhy.com/saig/13/">打开在线版</a><div class="box">在线版可注册账号、邀请同伴和跨设备接单。本机可直接体验示例。</div>':
  form(signup?'register':'login',(signup?field('昵称','nick','placeholder="起个虚拟昵称" maxlength="10" required autocomplete="nickname"'):'')+field('账号','login','required maxlength="20" placeholder="字母开头，4 至 20 位" autocorrect="off" autocapitalize="off" autocomplete="username"')+password('密码','password',!signup)+(signup?'<p class="hint">请用虚拟昵称和新密码，勿填真实资料。</p>':'')+(signup?'':'<p class="hint">请用比赛账号，勿填官方青年卡密码。</p>'),signup?'注册并进入':'登录');
- root.innerHTML=`<div class="launch">${cityLaunch(file)}<div class="auth"><div class="bt"><h2>${signup?'创建比赛账号':file?'打开青年卡':'比赛账号登录'}</h2>${file?'':btn((signup?'去登录':'注册账号')+ic('right',16),'flip','link')}</div>${online}${btn('先体验一下','demo','soft full')}<div class="bt" style="margin-top:7px"><a class="link" href="${file?'https://js-sfhy.com/saig/13/live.html':'./live.html'}" style="font-size:14px;text-decoration:none;color:#0965db;font-weight:650">现场配对</a>${btn(ic('hint',17)+'新手指引','tour','link')}${btn('隐私说明','privacy','link')}</div></div><div class="under">参赛作品 · 仅用虚拟积分 · 未接入官方账户</div></div>`
+ root.innerHTML=`<div class="launch">${cityLaunch(file)}${file||signup?'':`<div class="hallChoice"><a href="?side=send">${ic("send",23)} 我要派单</a><a href="?side=take">${ic("people",23)} 我要接单</a></div>`}<div class="auth"><div class="bt"><h2>${signup?'创建比赛账号':file?'打开青年卡':'账号登录'}</h2>${file?'':btn((signup?'去登录':'注册账号')+ic('right',16),'flip','link')}</div>${online}${file?btn('离线练习','demo','soft full'):''}<div class="bt" style="margin-top:7px"><a class="link" href="${file?'https://js-sfhy.com/saig/13/live.html':'/saig/13/live.html'}" style="font-size:14px;text-decoration:none;color:#0965db;font-weight:650">扫码入口</a>${btn(ic('hint',17)+'新手指引','tour','link')}${btn('隐私说明','privacy','link')}</div></div><div class="under">参赛作品 · 仅用虚拟积分 · 未接入官方账户</div></div>`
 
 }
 function nav(){
- if(inCity())return cityNav();
- const items=role==='m'?[['home','工作台','home'],['orders','调解单','list'],['me','我的','user']]:[['home','互助','home'],['orders','互助单','list'],['new','发互助','plus'],['chat','客服','chat'],['me','我的','user']];
- return items.map(([k,l,i])=>btn((k==='new'?'<span>'+ic(i,25)+'</span>':ic(i,23))+l,'go:'+k,k==='new'?'mid':screen===k?'active':'')).join('')
+ return appNav()
 }
 function person(){
  return btn(avatar(role)+esc(users[role])+ic('down',16),demo?'roles':'spaces','smava link')
@@ -89,7 +87,7 @@ function trace(o){
 function detail(){
  const o=activeOrder();if(!o)return title('互助详情')+empty('订单不存在','请返回订单列表');
  const a=role===o.a,b=role===o.b,m=role==='m';
- const hints={wait:'接单剩余 <b id="countdown" data-due="'+o.due+'"></b> ，无人接单将自动退回。',taken:'已接单。请按约定交接，积分仍在担保中。',sent:a?'请核对物品和数量。没收齐可申请调解。':'已标记送达，等待发单人确认。',review:'积分继续冻结，等待调解员核实。双方可补充说明。',paid:'已转入'+esc(users[o.b])+'的可用积分。',back:(o.ruling?'调解员裁定退回。':'接单超时。')+'已退还'+esc(users[o.a])+'。'};
+ const hints={wait:(o.campus?'已发到接单大厅，等待接单。':'')+'接单剩余 <b id="countdown" data-due="'+o.due+'"></b> ，无人接单将自动退回。',taken:'已接单。请按约定交接，积分仍在担保中。',sent:a?'请核对物品和数量。没收齐可申请调解。':'已标记送达，等待发单人确认。',review:'积分继续冻结，等待调解员核实。双方可补充说明。',paid:'已转入'+esc(users[o.b])+'的可用积分。',back:(o.ruling?'调解员裁定退回。':'接单超时。')+'已退还'+esc(users[o.a])+'。'};
  const acts=[];
  if(b&&o.state==='wait')acts.push(btn('接下互助','take','btn'));
  if(b&&o.state==='taken')acts.push(btn('标记送达','send','btn'));
@@ -101,13 +99,13 @@ function detail(){
  if(!open(o)&&!m&&!o.reason)acts.push(btn('查账本','go:ledger','soft'));
  const stepOwner=({wait:o.b,taken:o.b,sent:o.a,review:'m'})[o.state];
  return title('互助详情',fromDetail,person())+`<div class="detailhead ${o.state}"><div class="bt"><h1>${status[o.state]}</h1><b class="lead num">${fee(o.n)} 分</b></div><p>${hints[o.state]}</p></div>
- ${a&&o.state==='wait'?'<div class="jumpBox"><div><b>超时演示</b><small>仅快进本单</small></div>'+btn(ic('clock',17)+'快进15分钟','jump','outline')+'</div>':''}
+ ${a&&o.state==='wait'?'<div class="jumpBox"><div><b>无人接单退回</b><small>仅快进本单</small></div>'+btn(ic('clock',17)+'快进15分钟','jump','outline')+'</div>':''}
  ${demo&&stepOwner&&role!==stepOwner?'<div style="margin-bottom:12px">'+note('switch','切换为'+esc(users[stepOwner]),stepOwner==='m'?'用调解员身份查看双方说明':'以这位同学的身份继续体验','role:'+stepOwner)+'</div>':''}
  <div class="card"><div class="row">${pic(o.cat)}<div><h2>${esc(o.title)}</h2><small>${sn(o)}　·　${o.cat}</small></div></div>${o.desc?'<p>'+esc(o.desc)+'</p>':''}
  <div class="meta"><p><small>发起人</small><b>${esc(users[o.a])}</b></p><p><small>接单人</small><b>${esc(users[o.b])}</b></p><p><small>下单时间</small>${time(o.at)}</p><p><small>接单期限</small>${time(o.due)}</p></div></div>
  ${o.reason?'<div class="card"><h3>争议进展</h3><p>'+esc(o.reason)+'</p><div class="box">'+(o.ruling?'裁定依据　'+esc(o.ruling):o.thread.some(e=>e.u==='m')?'调解员已回复，请查看调解记录。':'已转人工，尚未收到调解员回复。')+'</div>'+btn('调解记录 · '+o.thread.length+' 条'+ic('right',15),'thread:'+o.id,'link')+'</div>':''}
  ${!m&&!o.reason&&!(o.campus&&o.state==='wait')&&(open(o)||o.thread)?note('chat',open(o)?'联系对方':'查看留言',o.thread?.length?(unseen(o)?'有新留言 · ':'')+esc(o.thread.at(-1).text):'商量交接时间和物品数量','thread:'+o.id):''}
- ${trace(o)}<div class="foot">${acts.join('')}</div>`
+  ${!demo?delivery.result(o):''}${trace(o)}<div class="foot">${acts.join('')}</div>`
 }
 function bubble(u,txt,at,own=false){
  return '<div class="talk '+(own?'mine':'')+'">'+(u==='bot'?'<div class="bot">'+brand()+'</div>':avatar(u))+'<div class="body"><small>'+esc(u==='bot'?'豚豚 · 智能客服':(users[u]||'同学')+(u==='m'&&users[u]!=='调解员'?' · 调解员':''))+(at?'　'+time(at).slice(0,11):'')+'</small><div class="bubble '+(own?'mine':'')+'">'+esc(txt)+'</div></div></div>'
@@ -148,10 +146,10 @@ function ledger(){
 }
 function me(){
  const m=role==='m';
- return title('我的','card',person())+'<div class="card"><div class="row">'+avatar(role)+'<div class="grow"><h2>'+esc(users[role])+'</h2><small>'+(demo?'虚拟同学体验区':account.group?'现场第 '+account.group+' 组':esc(account.rooms.find(x=>x.id===sid)?.owner)+'的空间')+' · '+(m?'调解员':role==='a'?'创建人':'同伴')+'</small></div>'+btn(!demo&&account.group?'组别':'切换',demo?'roles':'spaces','soft mini')+'</div></div>'+
- '<div class="card list">'+(!m?menu('积分账本','go:ledger','ledger',fee(wallet().cash)+' 分')+menu('限额设置','go:limits','cap','单笔 '+fee(wallet().cap)):'')+
- (demo?menu('切换身份','roles','switch')+menu('重置体验','reset','clock'):account.group?menu('现场配对','spaces','people','第 '+account.group+' 组'):((role==='a'?menu('邀请同伴','invite','people'):'')+menu('加入空间','join','plus')+menu('我的空间','spaces','switch')+menu('修改密码','password','lock')))+
- '</div><div class="card list">'+(!demo?menu('问题反馈','feedback','chat',account.unread?'有新回复':''):'')+menu('新手指引','tour','hint')+(!m?menu('智能客服','go:chat','chat'):'')+menu('使用说明','help','list')+menu('隐私说明','privacy','shield')+(!demo?menu('进入体验区','demo','switch'):'')+'</div>'+
+ return title('我的','card',person())+'<div class="card"><div class="row">'+avatar(role)+'<div class="grow"><h2>'+esc(users[role])+'</h2><small>'+(demo?'虚拟同学体验区':account.side?'校园互助':account.group?'现场第 '+account.group+' 组':esc(account.rooms.find(x=>x.id===sid)?.owner)+'的空间')+' · '+(m?'调解员':account?.side?(account.side==='send'?'派单用户':'接单方'):role==='a'?'创建人':'同伴')+'</small></div>'+btn(account?.side?'身份':!demo&&account.group?'组别':'切换',demo?'roles':'spaces','soft mini')+'</div></div>'+
+  '<div class="card list">'+(!m?menu('积分账本','go:ledger','ledger',fee(wallet().cash)+' 分')+(demo?'':delivery.profileLinks())+menu('限额设置','go:limits','cap','单笔 '+fee(wallet().cap)):'')+
+ (demo?menu('切换身份','roles','switch')+menu('重置体验','reset','clock'):account.side?menu('扫码入口','spaces','people','独立账号'):account.group?menu('现场配对','spaces','people','第 '+account.group+' 组'):((role==='a'?menu('邀请同伴','invite','people'):'')+menu('加入空间','join','plus')+menu('我的空间','spaces','switch')+menu('修改密码','password','lock')))+
+ '</div><div class="card list">'+(!demo?menu('问题反馈','feedback','chat',account.unread?'有新回复':''):'')+menu('新手指引','tour','hint')+(!m?menu('智能客服','go:chat','chat'):'')+menu('使用说明','help','list')+menu('隐私说明','privacy','shield')+(!demo&&!account.side?menu('离线练习','demo','switch'):'')+'</div>'+
  (location.protocol!=='file:'?'<div class="card list">'+menu('添加到桌面','install','plus','手机快捷入口')+'</div>':'')+
  (demo?btn(account?'回到我的账号':'登录或注册','leaveDemo','btn full'):btn('退出登录','logout','outline full'))+
  '<div class="sitefoot">豚豚互助 · 仅用虚拟积分<br>'+(location.protocol==='file:'?'':'<a href="./guide.pdf" target="_blank" rel="noopener">一页说明</a><a href="./flow.pdf" target="_blank" rel="noopener">状态图</a>'+Array.from({length:5},(_,i)=>'<a href="./step-'+(i+1)+'.png" rel="noopener" target="_blank">图'+(i+1)+'</a>').join(''))+'</div>'
@@ -161,8 +159,8 @@ function paint(keep=false){
  const prev=scrollY;
  if(role==='m'&&['new','chat','ledger','limits'].includes(screen))screen='home';
  document.body.dataset.page=screen;
- const content=({voice,feedback,card:cityCard,inbox,home,orders:orderList,new:make,me,detail,ledger,limits,chat,thread})[screen]();
- const qr=location.protocol==='file:'?'':'<div class="scan"><img class="qr" alt="手机扫码打开豚豚互助" src="./phone.png"><b>扫码打开青年卡</b><a href="./live.html" target="_blank" rel="noopener" style="color:#0965db;font-weight:650">双人扫码配对 ↗</a></div>';
+ const content=unifiedPage()
+ const qr=location.protocol==='file:'?'':'<div class="scan"><img class="qr" alt="手机扫码打开豚豚互助" src="./phone.png"><b>扫码打开青年卡</b><a href="./live.html" target="_blank" rel="noopener" style="color:#0965db;font-weight:650">派单和接单入口 ↗</a></div>';
  root.innerHTML='<div class="layout"><aside class="rail">'+btn(flower()+'武汉市青年卡','go:card','logo cityTitle')+(!inCity()?'<div class="moduleTag">'+ic('left',14)+'青年卡　/　豚豚互助</div>':'')+nav()+qr+'</aside><main class="wrapbox">'+(!netOK&&!demo?'<div class="box gold">网络暂时不通，正在重新连接</div>':'')+content+(['card','inbox','home','orders','me','new','ledger','limits'].includes(screen)?'<nav class="tabbar">'+nav()+'</nav>':'')+'</main></div>';
  if(screen==='new')preview();tickTime();window.scrollTo(0,keep?prev:0)
 }

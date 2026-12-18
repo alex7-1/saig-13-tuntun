@@ -2,10 +2,10 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f3f6fb"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; manifest-src 'self'; form-action 'none'; base-uri 'none'">
-<meta name="apple-mobile-web-app-title" content="青年卡沙盒"><meta name="mobile-web-app-capable" content="yes">
-<link rel="manifest" href="./app.webmanifest"><link rel="icon" href="./app.png"><link rel="apple-touch-icon" href="./app.png">
-<title>武汉市青年卡 · 豚豚互助 | 比赛沙盒</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; worker-src 'self'; connect-src 'self'; img-src 'self' data:; manifest-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="apple-mobile-web-app-title" content="武汉青年卡"><meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/saig/13/mobile/mobile.webmanifest"><link rel="icon" href="./app.png"><link rel="apple-touch-icon" href="./app.png">
+<title>武汉市青年卡 · 豚豚互助</title>
 <style>/*CSS*/
 .foot.chat .btn{flex:none;min-width:68px}.foot.chat input{flex:1;min-width:0}
 .divider{font-size:12px;color:var(--muted);text-align:center;margin:18px 0}
@@ -17,4 +17,5 @@
 /*CITY*/
 </style></head><body>
 <div id="root"><div class="loading">正在打开豚豚互助…</div></div><dialog id="sheet" aria-labelledby="sheetTitle"></dialog><div id="toast" role="status"></div>
+<div class="kit"><dialog id="youthSheet" aria-labelledby="modalTitle"></dialog></div>
 <script>/*JS*/</script></body></html>

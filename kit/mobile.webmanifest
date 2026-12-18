@@ -1,0 +1,12 @@
+{
+ "id":"/saig/13/mobile/",
+ "name":"武汉市青年卡 · 豚豚互助",
+ "short_name":"豚豚互助",
+ "lang":"zh-CN",
+ "display":"standalone",
+ "start_url":"/saig/13/mobile/",
+ "scope":"/saig/13/mobile/",
+ "background_color":"#f3f7f5",
+ "theme_color":"#007a68",
+ "icons":[{"src":"/saig/13/small.png","type":"image/png","sizes":"192x192"},{"src":"/saig/13/app.png","type":"image/png","sizes":"512x512"}]
+}

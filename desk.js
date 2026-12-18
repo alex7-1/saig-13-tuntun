@@ -26,17 +26,20 @@ async function getAdmin(reload=false){
  try{
   const result=await api('desk');
   if(!account?.operator)return;
-  if(!reload){model=null;demo=false;screen='admin';storage.set('mode','online');adminTab='反馈';adminSearch='';if(sheet.open)sheet.close()}
+  await delivery.loadPanel(account)
+  if(!account?.operator)return
+  if(!reload){model=null;demo=false;screen='admin';document.body.dataset.page='admin';storage.set('mode','online');adminTab='总览';adminSearch='';if(sheet.open)sheet.close()}
   const old=adminData;adminData=result;adminStamp=Date.now();
-  if(!reload||(!sheet.open&&!$('finduser')?.matches(':focus')&&JSON.stringify(old)!==JSON.stringify(result)))paintAdmin(reload)
+  if(!reload||(!sheet.open&&!document.activeElement?.matches('input,select,textarea')&&(['总览','订单','积分'].includes(adminTab)||JSON.stringify(old)!==JSON.stringify(result))))paintAdmin(reload)
  }finally{adminBusy=false}
 }
 function paintAdmin(keep=false){
  const t=adminData,openCount=t.feedback.filter(k=>['待处理','处理中'].includes(k.status)).length;
  const titleTop='<div class="top">'+cityTitle()+btn(ic('logout',17)+'退出','logout','link')+'</div>';
  const summary='<section class="staffHero"><div class="bt"><h1>管理工作台</h1>'+btn('刷新','adminRefresh','lineBtn')+'</div><div class="staffNumbers">'+[['待跟进',openCount],['账号',t.members.length],['已停用',t.members.filter(x=>x.stopped).length]].map(([h,n])=>'<div><small>'+h+'</small><strong>'+n+'</strong></div>').join('')+'</div></section>';
- const tabs='<div class="tabs staffTabs">'+['反馈','账号','模型','记录'].map(k=>btn(k,'tab:'+k,k===adminTab?'active':'')).join('')+'</div>';
- let body='';
+ const reports=reportTabs()
+ const tabs='<div class="tabs staffTabs">'+[...reports.list,'反馈','账号','模型','记录'].map(k=>btn(k,'tab:'+k,k===adminTab?'active':'')).join('')+'</div>';
+ let body=reports.body;
  if(adminTab==='反馈')body=section('问题反馈','<small>仅限本系统</small>')+(t.feedback.length?[...t.feedback].sort((a,b)=>Number(['待处理','处理中'].includes(b.status))-Number(['待处理','处理中'].includes(a.status))).map(k=>ticketCard(k,true)).join(''):empty('暂无待办','用户反馈和页面自动报错会出现在这里。'));
  if(adminTab==='账号')body=section('账号管理',btn('新增账号','addUser','soft mini'))+'<input id="finduser" value="'+esc(adminSearch)+'" placeholder="搜索虚拟昵称或编号"><div id="userbox">'+membersList()+'</div>';
  if(adminTab==='模型'){

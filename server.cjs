@@ -45,6 +45,8 @@ function account(id){
  const group=live.guest(id);
  if(group)return {nick:u.nick,rooms,tutorial:true,group,until:get('SELECT untilAt FROM livepair WHERE id=?',group).untilAt,unread:desk.unread(id)};
  const primary=get('SELECT sid FROM primaryroom WHERE uid=?',id)?.sid;
+ const side=hallSide(id);
+ if(side)return {nick:u.nick,side,tutorial:true,rooms,unread:desk.unread(id)};
  return {nick:u.nick,login:u.login,tutorial:!!u.tutorial,rooms,primary,unread:desk.unread(id)}
 }
 function persist(id,s){
@@ -52,7 +54,37 @@ function persist(id,s){
  let due=0;for(const o of Object.values(s.orders))if(o.state==='wait'&&(!due||o.due<due))due=o.due;
  const data=JSON.stringify(s);valid(data.length<1500000,'空间记录已满');run('UPDATE space SET data=?,due=? WHERE id=?',data,due,id)
 }
-const campus=require('./campus.cjs')({db,get,run,all,desk,persist,...core});
+const campus=require('./campus.cjs')({db,get,run,all,desk,persist,allowRate,...core});
+// Independent server accounts per entrance. No identity or session data goes in a public QR code.
+db.exec("CREATE TABLE IF NOT EXISTS hall_access(uid INTEGER PRIMARY KEY REFERENCES user(id) ON DELETE CASCADE, side TEXT NOT NULL CHECK(side IN ('send','take')))");
+const hallSide=id=>get('SELECT side FROM hall_access WHERE uid=?',id)?.side;
+const hallSlots={send:'900000000000001a',take:'900000000000001b'};
+function hallLogin(req,res,q,ip,uid){
+ const side=q.side,slot=req.headers['x-tt13-pair'];
+ valid(['send','take'].includes(side)&&slot===hallSlots[side],'请重新打开入口');
+ if(uid){
+  valid(!desk.blocked(uid)&&hallSide(uid)===side,'该账号暂时不可用');
+  return {account:account(uid)};
+ }
+ allowRate('hall-create'+ip,180,3600000);allowRate('hall-total',900,3600000);
+ return txn(()=>{
+  const role=side==='send'?'a':'b';
+  const id=Number(run('INSERT INTO user(login,nick,salt,digest,created,tutorial) VALUES(?,?,?,?,?,1)','!hall-'+salt(),'',salt(),crypto.randomBytes(64).toString('hex'),Date.now()).lastInsertRowid);
+  run('UPDATE user SET nick=? WHERE id=?',(role==='a'?'同学':'跑腿员')+String(id).padStart(3,'0'),id);
+  const sid=Number(run('INSERT INTO space(owner,data) VALUES(?,?)',id,JSON.stringify(newDB())).lastInsertRowid);
+  run('INSERT INTO member VALUES(?,?,?)',sid,id,role);
+  run('INSERT INTO hall_access VALUES(?,?)',id,side);
+  issue(res,id,ttl,slot);
+  return {account:account(id)}
+ })
+}
+function routeDispute(sid,orderId){
+ const source=orderId>1000000?get('SELECT sid FROM campus WHERE id=?',orderId-1000000)?.sid:sid;
+ if(!source||get("SELECT 1 FROM member WHERE sid=? AND role='m'",source))return;
+ if(orderId<=1000000)return live.route(source);
+ const mods=all("SELECT m.uid FROM member m JOIN primaryroom p ON p.uid=m.uid AND p.sid=m.sid WHERE m.role='m' AND NOT EXISTS(SELECT 1 FROM blocked WHERE uid=m.uid) AND NOT EXISTS(SELECT 1 FROM member WHERE sid=? AND uid=m.uid) AND NOT EXISTS(SELECT 1 FROM campus WHERE id=? AND winner=m.uid)",source,orderId-1000000);
+ if(mods.length===1)run("INSERT OR IGNORE INTO member VALUES(?,?,'m')",source,mods[0].uid)
+}
 function room(id,req,op,session){
  const sid=Number(req.sid),now=Date.now();
  valid(Number.isSafeInteger(sid),'请先选择空间');
@@ -77,14 +109,21 @@ function room(id,req,op,session){
   valid(q&&typeof q.type==='string'&&/^[a-f0-9]{32}$/.test(req.uuid||''),'操作信息不完整');
   valid(q.id==null||Number.isSafeInteger(q.id),'订单编号无效');
   valid(!get('SELECT 1 FROM request WHERE uid=? AND uuid=?',id,req.uuid),'操作已处理，请刷新');
+  const side=hallSide(id);
+  if(side)valid(q.type!=='new'&&!(side==='take'&&q.type==='publish')&&!(side==='send'&&q.type==='grab'),'请使用对应的派单或接单入口');
   if(q.type==='new')valid(names[q.b],'同伴还没有加入');
   if(['new','limits','publish'].includes(q.type))valid(req.rev===s.rev,'账本有更新，请核对后重试');
   if(isolated)valid(!['publish','grab'].includes(q.type)&&!(q.id>1000000),'现场体验只支持同组互助');
   if(q.type==='publish')extra.last=campus.publish(ctx,q);
   else if(q.type==='grab'||q.id>1000000)extra.last=campus.change(ctx,q);
   else extra.last=doAction(s,role,q,now);
+  if(q.type==='new'&&!isolated)campus.alerts.queue(ctx,s.orders[extra.last],new Set());
   changed=true;
-  if(q.type==='dispute'&&!names.m){const moderator=live.route(sid);if(moderator)names.m=moderator}
+  if(q.type==='dispute'){
+   routeDispute(sid,q.id);
+   const mod=get("SELECT u.nick FROM member m JOIN user u ON u.id=m.uid WHERE m.sid=? AND m.role='m'",sid);
+   if(mod)names.m=mod.nick
+  }
   run('INSERT INTO request VALUES(?,?,?)',id,req.uuid,now);
  }
  if(changed)persist(sid,s);
@@ -99,9 +138,13 @@ function room(id,req,op,session){
 async function api(req,res,q){
  valid(q&&typeof q.op==='string','请求无效');
  const op=q.op,ip=req.headers['x-real-ip']||req.socket.remoteAddress;
- if(!['sync','liveStatus','liveNew','liveLogin'].includes(op))allowRate('common'+ip,450);
+ if(!['sync','liveStatus','liveNew','liveLogin','hallStats'].includes(op))allowRate('common'+ip,450);
+ if(op==='hallStats'){
+  allowRate('hall-stat'+ip,500);
+  return get("SELECT COUNT(*) AS waiting FROM campus c WHERE c.school='school' AND c.winner IS NULL AND c.due>? AND NOT EXISTS(SELECT 1 FROM blocked WHERE uid=c.uid)",Date.now())
+ }
  if(op==='modelPoll'||op==='modelResult')return desk.worker(q);
- if(op==='liveNew'||op==='liveStatus')return live.manage(q,ip);
+ if(op==='liveNew'||op==='liveStatus')throw Error('入口已升级，请刷新后选择派单或接单');
  if(op==='liveLogin')return txn(()=>{
   const p=live.redeem(q,ip);
   issue(res,p.uid,p.life,p.slot);
@@ -109,8 +152,11 @@ async function api(req,res,q){
  });
  const token=sessionToken(req);
  const uid=token?get('SELECT uid FROM session WHERE id=? AND expires>?',hash(token),Date.now())?.uid:null;
+ if(op==='hallLogin')return hallLogin(req,res,q,ip,uid);
+ if(Object.values(hallSlots).includes(req.headers['x-tt13-pair']))valid(!['login','register','scanLogin','join','invite','password'].includes(op),'请从青年卡首页登录正式账号');
+ if(uid&&['join','invite','password','scanLogin','register','login'].includes(op))valid(!hallSide(uid),'请从青年卡首页登录正式账号');
  if(op==='sync')allowRate(uid?'syncUser'+uid:'syncIP'+ip,uid?240:450);
- if(op==='logout'){if(token)run('DELETE FROM session WHERE id=?',hash(token));cookie(res,'',0,req.headers['x-tt13-pair']);return {out:true}}
+ if(op==='logout'){if(token){campus.geo.forget(hash(token));run('DELETE FROM session WHERE id=?',hash(token))}cookie(res,'',0,req.headers['x-tt13-pair']);return {out:true}}
  if(['join','invite','password','scanLogin'].includes(op))valid(!live.guest(uid),'现场组只供同组两人体验');
  if(op==='scanLogin'){
   allowRate('scan'+ip,30);
@@ -164,6 +210,17 @@ async function api(req,res,q){
  }
  if(!uid||desk.blocked(uid)){res.statusCode=401;return {out:true}}
  if(op==='who')return {account:account(uid)};
+ if(op==='landmarks'){
+  valid(desk.operator(uid),'仅限管理员');
+  allowRate('landmark'+uid,30);
+  return campus.geo.marks(uid,q)
+ }
+ if(op==='locate'||op==='alerts'){
+  valid(!live.guest(uid)&&!desk.operator(uid)&&get("SELECT 1 FROM member WHERE sid=? AND uid=? AND role IN ('a','b','c','d')",Number(q.sid),uid),'请使用同学身份');
+  if(op==='alerts')return campus.alerts.device(uid,hash(token),q);
+  allowRate('location'+uid,30);
+  return campus.geo.location(uid,hash(token),q)
+ }
  if(['feedback','tickets','readReply','desk','extract','manage','addUser','ticketReply','modelToggle'].includes(op))return desk.process(uid,{...q,fresh:newDB});
  valid(!desk.operator(uid),'请使用普通账号进入互助');
  if(op==='tutorial'){run('UPDATE user SET tutorial=1 WHERE id=?',uid);return {done:true}}
@@ -200,6 +257,18 @@ const web=http.createServer(async(req,res)=>{
  }
  if(req.url==='/health'){res.end('OK');return}
  res.setHeader('Content-Type','application/json;charset=utf-8');
+ if(req.url==='/saig/13/mobile/inbox'){
+  if(req.method!=='POST'||req.headers['x-tt13']!=='1'||req.headers.origin||!/^application\/json(?:;|$)/i.test(req.headers['content-type']||'')){res.statusCode=403;res.end('{}');return}
+  try{
+   let data='';req.setEncoding('utf8')
+   for await(const part of req){data+=part;valid(Buffer.byteLength(data)<=2048,'请求过长')}
+   const out=await campus.alerts.android.receive(JSON.parse(data),req.headers['x-real-ip']||req.socket.remoteAddress,res)
+   if(!res.destroyed)res.end(JSON.stringify(out))
+  }catch(e){
+   if(!res.destroyed){res.statusCode=/操作频繁/.test(e.message)?429:400;res.end(JSON.stringify({err:/^[\u4e00-\u9fa5]/.test(e.message)?e.message:'请求无效'}))}
+  }
+  return
+ }
  if(!['/saig/13/api','/saig/13/voice'].includes(req.url)||req.method!=='POST'||req.headers['x-tt13']!=='1'||(prod&&!['https://js-sfhy.com','https://www.js-sfhy.com'].includes(req.headers.origin))){res.statusCode=403;res.end('{}');return}
  try{
   if(req.url==='/saig/13/voice'){res.end(JSON.stringify(await desk.speech(req,res)));return}

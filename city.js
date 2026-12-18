@@ -56,15 +56,15 @@ function cityCard(){
  const m=role==='m',isChat=focus&&(focus.reason||unseen(focus));
  const notify=focus?note(isChat?'chat':'bell',alarm?(alarm.reason?'有新的争议或留言':'收到订单留言'):review?'有互助正在调解':pending.length+' 笔互助等你处理',esc(focus.title)+' · '+(isChat?(focus.reason?'调解记录':'联系对方'):status[focus.state]),(isChat?'thread:':'order:')+focus.id):'';
  const title=m?'豚豚调解台':'豚豚互助';
- const shortcuts=m?[['订单列表','orders','list'],['查看消息','inbox','bell'],['我的','me','user']]:[['发互助','new','plus'],['互助单','orders','list'],['积分账本','ledger','ledger'],['语音发单','voice','mic']];
+ const shortcuts=account?.side==='take'?[['接单大厅','take','people'],['我的配送','orders','list'],['积分账本','ledger','ledger'],['消息','inbox','bell']]:m?[['订单列表','orders','list'],['查看消息','inbox','bell'],['我的','me','user']]:[['发互助','new','plus'],['互助单','orders','list'],['积分账本','ledger','ledger'],['语音发单','voice','mic']];
  const card='<div class="citizen">'+skyline()+'<div class="cardText"><div class="simlabel">'+ic('shield',15)+(demo?'体验区':account?.group?'现场第 '+account.group+' 组':'比赛沙盒')+'</div><h1>武汉市青年卡</h1><span>江城有你　青春有约</span></div><div class="cardOwner">'+avatar(role)+'<b>'+esc(users[role])+'</b></div></div>';
  const main='<div class="card coop">'+btn('<span class="coopart">'+swim()+'</span><span class="grow"><strong>'+title+'</strong><small>'+(m?'核实双方说明 · 处理争议':'校园互助 · 虚拟积分担保')+'</small></span><span class="enter">'+(m?'去处理':'进入')+ic('right',15)+'</span>','go:home','entry')+notify+ 
  '<div class="smallgrid">'+shortcuts.map(([t,k,i])=>btn(ic(i,25)+t,'go:'+k)).join('')+'</div>'+
- (!m?'<div class="fastlane">'+topics.slice(0,4).map((name,i)=>btn(pic(name)+name,'quick:'+i)).join('')+'</div>':'')+'</div>';
+ (!m&&account?.side!=='take'?'<div class="fastlane">'+topics.slice(0,4).map((name,i)=>btn(pic(name)+name,'quick:'+i)).join('')+'</div>':'')+'</div>';
  const stampCount=spots.filter((x,i)=>storage.get(spotKey(i))==='yes').length;
  const find=btn('<span>'+ic('pin',17)+'武汉</span><i></i>'+ic('search',18)+'<span class="grow">搜服务、订单、景点</span><b>搜索</b>','find','finder','aria-label="搜索服务、订单和景点"');
  return '<div class="top cityTop">'+cityTitle()+'<div class="row">'+btn(ic('hint',18)+'指引','tour','link')+btn(ic('chat',20),'go:inbox','link','aria-label="卡内消息"')+'</div></div>'+find+card+replyTip()+main+
- (!demo&&!m&&!account?.group?'<div class="marketLinks"><a class="soft" href="/saig/13/mobile/#send">豚豚派单</a><a class="btn" href="/saig/13/mobile/#take">全校抢单</a></div>':'')+
+ (hasDispatch()?(account.side?btn(account.side==='take'?'进入接单大厅':'我要派单','go:'+account.side,'btn full'):'<div class="marketLinks">'+btn('我要派单','go:send','soft')+btn(account.group?'同组接单':'接单大厅','go:take','btn')+'</div>')+delivery.reminders('card'):'')+
  section('江城漫游','<small>我的足迹　'+stampCount+' / 3</small>')+'<div class="places">'+spots.map(([n,s],i)=>btn(placeArt(i)+'<strong>'+n+'</strong><small>'+(storage.get(spotKey(i))==='yes'?'已打卡 ✓':s)+'</small>','visit:'+i)).join('')+'</div>'+
  '<div class="sandboxlabel">比赛沙盒 · 仅用虚拟积分 · 不连接官方卡账户</div>'
 }
@@ -82,13 +82,15 @@ function cityLaunch(file){
 glyphs.search='M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l5 5';
 function findService(){
  const tools=[['豚豚互助','go:home','people'],['互助单','go:orders','list'],['卡内消息','go:inbox','bell'],['新手指引','tour','hint']];
- if(role!=='m')tools.push(['发互助','go:new','plus'],['语音发单','go:voice','mic'],['积分账本','go:ledger','ledger'],['智能客服','go:chat','chat'],...topics.map((t,i)=>[t,'quick:'+i,'send']));
+ if(hasDispatch()&&!account.side)tools.push(['帮我带饭','quick:1','people'],[account.group?'同组接单':'全校抢单','go:take','people'],['我的信用','kit:credit','star'],['带饭与隐私','kit:prefs','shield'])
+ if(account?.side==='take')tools.push(['接单大厅','go:take','people'],['积分账本','go:ledger','ledger'],['智能客服','go:chat','chat']);else if(role!=='m')tools.push(['发互助','go:new','plus'],['语音发单','go:voice','mic'],['积分账本','go:ledger','ledger'],['智能客服','go:chat','chat'],...topics.map((t,i)=>[t,'quick:'+i,'send']));
  const places=spots.map(([t],i)=>[t,'visit:'+i,'pin']);
  show('搜一搜','<div class="findBox">'+ic('search')+'<input type="search" id="searchCity" autocomplete="off" maxlength="35" aria-label="搜索内容" placeholder="搜服务、订单、景点"></div><div id="findList" aria-live="polite"></div>');
  const input=$('searchCity'),out=$('findList');
  function update(){
   const query=input.value.trim().toLowerCase(),match=x=>x.toLowerCase().includes(query);
-  const links=[...tools,...places].filter(([t])=>match(t)),orders=mine().filter(o=>match(o.title)||match(o.cat)||match(sn(o))).slice(0,query?20:3);
+  const links=[...tools,...places].filter(([t])=>match(t)||t==='帮我带饭'&&/带份饭|帮我带一份饭|吃饭|点餐|外卖/.test(query)),orders=mine().filter(o=>match(o.title)||match(o.cat)||match(sn(o))).slice(0,query?20:3);
+  if(query&&hasDispatch())links.unshift(...delivery.dishes.filter(([name])=>match(name)))
   out.innerHTML=(links.length?section('服务与景点')+'<div class="findLinks">'+links.map(([label,k,g])=>btn(ic(g,16)+label,k,'soft mini')).join('')+'</div>':'')+(orders.length?section(query?'互助单':'最近互助')+list(orders):'')||'<p>暂时没找到，试试其他关键词。</p>'
  }
  input.oninput=update;update();input.focus()

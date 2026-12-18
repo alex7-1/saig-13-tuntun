@@ -1,0 +1,87 @@
+
+.kit{--gray:#637590;--gold:#ffad28;--bg:var(--paper);font-size:15px;line-height:1.55;color:var(--ink)}
+.kit .box,.kit .hero,.kit .runner{margin:0 0 14px;border-radius:17px;box-shadow:var(--shadow);border:none}
+.kit .box{padding:16px;background:#fff;display:block}
+.kit .box.task{width:100%}
+.kit .switchline{padding:0 0 12px}
+.kit .switch{background:#dceafd;max-width:270px}
+.kit .switch button,.kit .quiet,.kit .soft,.kit .round,.kit .link{color:#125dc3}
+.kit .round,.kit .soft,.kit .tag,.kit .bannerlink,.kit .reply .brand{background:#e8f2ff;color:#135bc8}
+.kit .tag.warm,.kit .starrow button.soft{background:#fff2df;color:#ad5100}
+.kit .hero,.kit .runner{background:var(--ocean);color:white}
+.kit .hero{padding:0 14px 14px;position:relative;overflow:hidden}
+.kit .greet,.kit .greet p,.kit .runner h1,.kit .runner small,.kit .runner span,.kit .runner .location,.kit .runner .numbers strong{color:white}
+.kit .greet{height:100px}
+.kit .greet .swim{right:-6px;bottom:4px;max-height:96px}
+.kit .ask{background:white;color:var(--ink)}
+.kit textarea,.kit input:not([type=checkbox]),.kit select{border-color:#dce6f4;background-color:#f7faff;border-radius:10px;box-shadow:none}
+.kit .ask textarea{padding:8px;border:0;background:white}
+.kit .primary,.kit .primary:hover,.kit .claim,.kit .grab .claim{background:var(--orange);color:#fff;border:none}
+.kit .switch .current,.kit .route i,.kit .person.picked i{background:#0969ec;color:#fff}
+.kit .picked,.kit .chips .chosen,.kit .bubble,.kit .ticket,.kit .dispatch,.kit .dispatch.filters{background:#eaf3ff;color:var(--green);border-color:#88bbff}
+.kit .chips .chosen,.kit .dispatch button.active,.kit .price,.kit .cash b,.kit .sky{color:var(--green)}
+.kit .price,.kit .deadline,.kit .grab .deadline{color:#e46713}
+.kit .route div+div i{background:#ff8826}
+.kit .kitExtras{background:white;border-radius:14px;padding:10px 16px;margin-bottom:12px}
+.kit .kitFoot{text-align:center;color:var(--gray);font-size:12px;padding:16px 0}
+.kit .samples{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.kit .samples .sample{display:flex;flex-direction:column;align-items:center;min-width:0}
+.kit .row,.kit .between{flex-wrap:nowrap}
+.kit .checks input{accent-color:var(--green);flex:none}
+.kit .reply p{color:#264e88}
+.kit .alert{background:#ff7e21}
+.kit .followup{border-color:#d1e3fc}
+.kit .adminhead{margin:8px 0 14px}
+.kit .tag,.kit .line,.kit .sample,.kit .task,.kit .switch,.kit .route,.kit .chips,.kit .person,.kit .row{min-width:0}
+.kit dialog{color:var(--ink)}
+.kit dialog p{font-size:14px}
+.kit dialog::backdrop{background:#0c244c70}
+.kit .formbox{display:flex;flex-direction:column;gap:12px}
+.kit .formbox .split,.kit #prefs .split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kit .formbox label{margin:0}
+.kit button.bannerlink{margin:0 0 12px}
+.kit #words{line-height:1.5;font-size:16px;height:auto;min-height:44px;resize:none}
+.kit .ask .link,.kit .ask .quiet{font-size:14px}
+.kit .box.scores,.kit .box.askbox{border:1px solid #d6e6ff}
+.kit .switch button.current{color:white}
+.kit .reply>svg{border-radius:12px}
+.kit .reply>svg rect{fill:#176bff}
+.kit .price small{display:inline;color:inherit}
+.kit .price{white-space:nowrap}
+.kit .shell,.kit .empty{margin-top:12px}
+.kit .box.scores+.box,.kit .box.askbox+.box{margin-top:8px}
+.kit .box:last-child{margin-bottom:12px}
+.kit input:focus,.kit textarea:focus,.kit select:focus{border-color:#106eec;outline-color:#106eec}
+.kit .greet .swim{border-radius:14px}
+.kit .greet p{margin-top:4px}
+.kit .greet h1{letter-spacing:0}
+.kit .hero+.samples{margin-top:12px}
+.kit .runner .location{padding:0}
+#toast:not(:empty){background:#11376a}
+.kit .ask button{width:auto}
+.kit .sample b,.kit .person b,.kit .kitExtras button{font-size:14px}
+.kit .bars progress{accent-color:#1475ff}
+.kit #warn{color:#be3419}
+.staff .staffTabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));overflow:visible;gap:3px;padding:4px}
+.staff .staffTabs button{min-width:0;font-size:14px;padding:9px 0;white-space:nowrap}
+.staff .staffHero{background:var(--ocean)}
+.staff .staffHero button{color:white}
+.staff .kit .links{padding:0 12px}
+.marketLinks button{flex:1}
+.kit .askbox .match svg{flex:none}
+nav.tabbar button{min-width:0}
+.hallChoice{display:grid;width:100%;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.hallChoice a{border-radius:16px;color:white;text-decoration:none;background:linear-gradient(115deg,#0877fa,#0057dc);box-shadow:0 4px 14px #055cbc23;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:62px}
+.hallChoice a+a{background:linear-gradient(115deg,#005194,#102f70)}
+.kit .hallTitle{padding:4px 2px 12px;margin:0}
+.kit .hallTitle h2{font-size:22px;line-height:1.3;margin:2px 0 0;color:#122c50;letter-spacing:1px}
+.kit .hallTitle small{color:#576c88;line-height:1.6;font-size:12px}
+.kit .hallTitle .cash{border-radius:23px;background:white;padding:9px 12px;border:1px solid #dcecff}
+.kit .hallOnline{color:white;font-size:13px}
+.kit .grab .row{flex-wrap:wrap}
+.kit .grab .price{flex:none}
+.kit .task.grab .claim{min-height:44px;min-width:90px}
+.kit .grab .row small{font-size:11px;letter-spacing:.2px}
+.kit .hallTitle+.runner{margin-top:0}
+@media(max-width:400px){.staff .staffTabs{grid-template-columns:repeat(4,1fr)}.kit .box{padding:12px}.kit .greet h1{font-size:18px}.kit .primary,.kit .soft{padding-left:11px;padding-right:11px}.kit .kitExtras{padding:10px 12px}.kit .hero{padding:0 10px 10px}.kit .switch button{font-size:13px;gap:3px;padding:0 4px}.kit .ask .quiet{font-size:12px}.kit .ask .link{font-size:13px}}
+
