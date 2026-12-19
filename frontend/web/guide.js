@@ -67,9 +67,7 @@ const Guide=(()=>{
  // 进门时调用。返回 true 表示已经开始或已给出提示。
  function auto(){
   if(location.protocol==='file:'||demo||!account||seen())return false
-  // 12-19 本人：“手机端扫码，不要出那个重复的教程”。扫码链接（?side=）登录的和手机页（/mobile/）不自动弹，记成看过，
-  // 免得每次进来又弹；页面顶上的橙色「让豚豚帮我找人」就是入口。要看从派单页右上「新手指引」或「我的 → 帮助」点。
-  if(kind()==='account'&&(typeof pendingSide==='string'&&pendingSide||location.pathname.includes('/mobile/'))){remember();return false}
+  // 12-19 本人定：开头的新手指引“弹一次，以后不再弹”，手机和扫码进来也一样（D-044，取代 D-042 里手机不弹那条）。看完或跳过记到账号。
   const saved=storage.get(key())||''
   const m=/^run:(\w+):(\d+)$/.exec(saved)
   if(m&&flows[m[1]]){start(m[1],Number(m[2]));return true}
@@ -77,6 +75,8 @@ const Guide=(()=>{
   if(!f)return false
   // 扫码身份不挡住大厅（D-005）：先在页面里放一条“跟我走一遍”，点了再开始。
   if(kind()==='scan'){offer=true;paint(true);return true}
+  // 从扫码链接 ?side=send / ?side=take 登录进来的，已经选好了那边，直接走那边的指引。
+  if(f==='choose'&&typeof pendingSide==='string'&&flows[pendingSide]&&screen==='home'){const s=pendingSide;pendingSide='';start(s);return true}
   start(f);return true
  }
  function start(f,at=0){

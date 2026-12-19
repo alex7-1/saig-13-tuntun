@@ -27,7 +27,7 @@ footer,.bar{font-size:14px;color:#566b86}.bar{justify-content:center;gap:24px;fl
 <body><main>
 <header><a href="./"><img src="./app.png" alt="">武汉市青年卡 · 豚豚互助</a><span id="status" role="status">正在同步</span></header>
 <div id="scanGuides"></div>
-<div class="scanIntro"><div><h1>校园互助 <a class="scanLearn" href="./learn.html">看图教程</a></h1><p>扫码或点击进入。附近优先，先接先得。</p></div><span id="scanMascot"></span></div>
+<div class="scanIntro"><div><h1>校园互助 <a class="scanLearn" href="./learn.html?read=1">看图教程</a></h1><p>扫码或点击进入。附近优先，先接先得。</p></div><span id="scanMascot"></span></div>
 <div class="grid">
 <article>
 <div class="title"><div class="icon"><svg viewBox="0 0 24 24"><path d="m3 9 18-6-6 18-4-8zM11 13 21 3"/></svg></div><h2>我要派单</h2></div>

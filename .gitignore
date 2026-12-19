@@ -9,9 +9,9 @@ private/
 *.log
 
 # npm run build 生成
-city/index.html
-city/live.html
-city/mediate.html
+frontend/city/index.html
+frontend/city/live.html
+frontend/city/mediate.html
 
 .DS_Store
 Thumbs.db

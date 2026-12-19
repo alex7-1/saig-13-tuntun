@@ -1,8 +1,10 @@
 'use strict';
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),{promisify}=require('node:util'),{DatabaseSync}=require('node:sqlite');
 const mapArea=require('./amap.cjs')();
-const compile=(fn)=>fs.readFileSync(path.join(__dirname,fn),'utf8');
-const core=new Function(compile('core.js')+'\n'+compile('support.js')+'\nreturn {users,valid,newDB,doAction,settleDue,subset,auditAll,words,points,canpay,move,topics,chatReply,usage,fee,caseTick,caseStates,caseLimit}')();
+// 页面、页面脚本和图片在 frontend/city/（页面由 npm run build 生成）。
+const PAGES=process.env.SAIG13_PAGES||path.join(__dirname,'..','frontend','city');
+const compile=(fn)=>fs.readFileSync(path.join(PAGES,fn),'utf8');
+const core=new Function(fs.readFileSync(path.join(__dirname,'core.js'),'utf8')+'\n'+fs.readFileSync(path.join(__dirname,'support.js'),'utf8')+'\nreturn {users,valid,newDB,doAction,settleDue,subset,auditAll,words,points,canpay,move,topics,chatReply,usage,fee,caseTick,caseStates,caseLimit}')();
 const {users,valid,newDB,doAction,settleDue,subset,auditAll,caseTick}=core;
 const salt=()=>crypto.randomBytes(24).toString('hex'),hash=v=>crypto.createHash('sha256').update(v).digest('hex');
 const derive=promisify(crypto.scrypt);
@@ -415,13 +417,13 @@ const web=http.createServer((req,res)=>personal(req,res,async()=>{
  if(!prod&&req.method==='GET'&&['/saig/13/live.html','/saig/13/qr.js','/saig/13/admin.html','/saig/13/mediate.html'].includes(req.url)){
   res.setHeader('Content-Type',req.url.endsWith('.js')?'text/javascript;charset=utf-8':'text/html;charset=utf-8');return res.end(compile(path.basename(req.url)))
  }
- if(!prod&&req.method==='GET'&&req.url==='/saig/13/phone.png'){res.setHeader('Content-Type','image/png');return res.end(fs.readFileSync(path.join(__dirname,'phone.png')))}
+ if(!prod&&req.method==='GET'&&req.url==='/saig/13/phone.png'){res.setHeader('Content-Type','image/png');return res.end(fs.readFileSync(path.join(PAGES,'phone.png')))}
  if(!prod&&req.method==='GET'&&/^\/saig\/13\/step-[1-5]\.png$/.test(req.url)){
   const file=path.basename(req.url);
-  for(const f of [path.join(__dirname,file),path.join(__dirname,'..','05-关键截图',file)])if(fs.existsSync(f)){res.setHeader('Content-Type','image/png');return res.end(fs.readFileSync(f))}
+  for(const f of [path.join(PAGES,file)])if(fs.existsSync(f)){res.setHeader('Content-Type','image/png');return res.end(fs.readFileSync(f))}
  }
  if(!prod&&req.method==='GET'&&['/saig/13/small.png','/saig/13/app.png','/saig/13/app.webmanifest','/saig/13/guide.pdf','/saig/13/flow.pdf'].includes(req.url)){
-  const f=path.join(__dirname,path.basename(req.url));if(fs.existsSync(f)){res.setHeader('Content-Type',f.endsWith('.png')?'image/png':f.endsWith('.pdf')?'application/pdf':'application/manifest+json');return res.end(fs.readFileSync(f))}
+  const f=path.join(PAGES,path.basename(req.url));if(fs.existsSync(f)){res.setHeader('Content-Type',f.endsWith('.png')?'image/png':f.endsWith('.pdf')?'application/pdf':'application/manifest+json');return res.end(fs.readFileSync(f))}
  }
  if(!prod&&req.method==='GET'&&['/saig/13/','/saig/13/index.html'].includes(req.url.split('?')[0])){
   res.setHeader('Content-Type','text/html;charset=utf-8');return res.end(compile('index.html'))

@@ -5,7 +5,7 @@
 process.env.PAL_SIM='1'
 const assert=require('node:assert/strict'),{randomBytes}=require('node:crypto'),{DatabaseSync}=require('node:sqlite')
 const stop=require('./local-server.cjs')
-const server=require('../city/server.cjs')
+const server=require('../backend/server.cjs')
 const base='http://127.0.0.1:'+(process.env.TT13_TEST_PORT||18987)+'/saig/13/'
 let checks=0;const ok=(v,m)=>{assert.ok(v,m);checks++}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms))
@@ -27,7 +27,7 @@ const asks=[
 ]
 ;(async()=>{
  try{
-  const people=require('../city/pal-people.json')
+  const people=require('../backend/pal-people.json')
   ok(server.pal.demo(people).length===17,'17 个模拟同学')
   const A=await person('小林'),B=await person('阿宁'),C=await person('小雨')
   await A.c('pal',{do:'prefs',prefs:P()})

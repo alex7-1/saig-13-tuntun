@@ -21,7 +21,8 @@ const talkControl=()=>btn('talkSettings','<span data-talk-sound>'+soundName()+'<
 const talkButton=()=>'<div class="talkDock"><div class="talkActions">'+btn('talk',ic('mic',21)+'语音对话<span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>','talkEntry')+talkControl()+'</div><small data-talk-use>'+soundUse()+'</small></div>'
 function focusTalk(){
  if(!isStudent()||document.hidden||phoneTalk)return
- const control=document.querySelector('.kit [data-a="talk"]')
+ // 派单页没有「语音对话」条（D-044）时落到页面上的豚豚
+ const control=document.querySelector('.kit [data-a="talk"]')||document.querySelector('.kit [data-a="buddy"]')
  if(!control)return
  if(document.activeElement?.matches(':focus-visible'))control.focus({preventScroll:true})
  if(control.getBoundingClientRect().bottom>innerHeight-95)control.scrollIntoView({block:'center'})

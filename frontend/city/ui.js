@@ -168,7 +168,7 @@ function me(){
  group('显示',[menu('深色模式','themeMenu',window.SaigTheme?.get()==='dark'?'moon':'sun',{auto:'跟随系统',dark:'开',light:'关'}[window.SaigTheme?.choice()||'auto'])])+
  group('帮助',[!demo?menu('问题反馈','feedback','chat',account.unread?'有新回复':''):'',menu('新手指引',demo?'tour':'guide','hint',demo?'':'再走一遍'),!m&&!demo&&!account?.group?menu('看图教程','tour','book'):'',!m?menu('问豚豚','go:chat','chat'):'',menu('使用说明','help','list'),menu('隐私说明','privacy','shield'),!demo&&!side?menu('离线练习','demo','switch'):'',web?menu('添加到桌面','install','plus','手机快捷入口'):'',web?menu('管理后台','adminLogin','shield','管理员登录'):''])+
  (demo?btn(account?'回到我的账号':'登录或注册','leaveDemo','btn full'):btn('退出登录','logout','outline full'))+
- '<div class="sitefoot">豚豚互助 · 仅用虚拟积分<br>'+(location.protocol==='file:'?'':'<a href="./guide.pdf" target="_blank" rel="noopener">一页说明</a><a href="./flow.pdf" target="_blank" rel="noopener">状态图</a>'+'<a href="./learn.html" rel="noopener" target="_blank">看图教程</a>')+'</div>'
+ '<div class="sitefoot">豚豚互助 · 仅用虚拟积分<br>'+(location.protocol==='file:'?'':'<a href="./guide.pdf" target="_blank" rel="noopener">一页说明</a><a href="./flow.pdf" target="_blank" rel="noopener">状态图</a>'+'<a href="./learn.html?read=1" rel="noopener" target="_blank">看图教程</a>')+'</div>'
 }
 function paint(keep=false){
  if(!model)return auth();

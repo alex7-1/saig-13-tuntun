@@ -59,7 +59,8 @@ function home(){
  const incoming=all().filter(o=>o.b===me&&o.state==='wait').length+newAsks()
  const tasks=mine().filter(open)
  if(mode==='take')return hall(tasks)
- return ownBlock()+pendingReviews()+'<article class="hero ttHero"><div class="greet"><div><h1>让豚豚帮你跑一趟</h1><p>'+(record?(record.phase==='识别中'?'正在整理你的需求':'说完我就帮你填单'):voiceNote?.kind==='fail'?'没听清，可以重说或打字':'我会听，也会说')+'</p></div>'+speechBuddy(true)+'</div>'+(record?'':talkButton())+composer()+'</article>'+
+ // 12-19 本人：派单页的「语音对话」条也去掉（D-044）。说话点这里的豚豚或右下角会游的豚豚；对话方式在接单页的条上换，本机记住。
+ return ownBlock()+pendingReviews()+'<article class="hero ttHero"><div class="greet"><div><h1>让豚豚帮你跑一趟</h1><p>'+(record?(record.phase==='识别中'?'正在整理你的需求':'说完我就帮你填单'):voiceNote?.kind==='fail'?'没听清，可以重说或打字':'我会听，也会说')+'</p></div>'+speechBuddy(true)+'</div>'+composer()+'</article>'+
  '<div class="box samples">'+examples.map(([cat,n],i)=>btn('example:'+i,pic(cat)+'<b>'+n+'</b>','sample')).join('')+'</div>'+
  (incoming?btn('switch:take',ic('bell',18)+'有 '+incoming+' 条接单邀请'+chevron,'bannerlink'):'')+
  (!account.group&&!account.side?btn('switch:take',ic('bike',18)+'全校抢单'+(hasOffers()?' · '+offers.length+' 单可抢':'')+chevron,'bannerlink'):'')+

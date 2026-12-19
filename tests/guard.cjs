@@ -6,8 +6,8 @@ const path=require('node:path'),fs=require('node:fs'),os=require('node:os'),{ran
 const port=Number(process.env.TT13_GUARD_PORT||19550)
 const file=path.join(os.tmpdir(),'tt13-guard-'+process.pid+'-'+Date.now()+'.db')
 process.env.PORT=String(port);process.env.SAIG13_DB=file
-const web=require('../city/server.cjs')
-const astra=require('../city/astra.cjs')
+const web=require('../backend/server.cjs')
+const astra=require('../backend/astra.cjs')
 const {DatabaseSync}=require('node:sqlite')
 const base='http://127.0.0.1:'+port+'/saig/13/'
 let n=0

@@ -4,7 +4,7 @@
 process.env.PAL_SIM='1'
 const assert=require('node:assert/strict'),{randomBytes}=require('node:crypto')
 const stop=require('./local-server.cjs')
-const server=require('../city/server.cjs')
+const server=require('../backend/server.cjs')
 const base='http://127.0.0.1:'+(process.env.TT13_TEST_PORT||18987)+'/saig/13/'
 let checks=0;const ok=(v,m)=>{assert.ok(v,m);checks++}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms))
@@ -27,7 +27,7 @@ async function person(nick){
 const action=async(p,action)=>{const s=await p.sync();return p.c('action',{sid:p.sid,actor:'a',rev:s.view.rev,uuid:randomBytes(16).toString('hex'),action})}
 ;(async()=>{
  try{
-  const people=require('../city/pal-people.json')
+  const people=require('../backend/pal-people.json')
   const sims=server.pal.demo(people);ok(sims.length===17,'放 17 个模拟同学')
   const a=await person('小林'),b=await person('阿宁'),c=await person('小雨')
   // 偏好：b 只接带餐、最低 6 积分；c 只接带餐、最低 4

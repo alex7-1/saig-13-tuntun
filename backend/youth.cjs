@@ -3,7 +3,7 @@
 // 邀约标识同时用作原站防重号。响应丢失时先核账，绝不换号重下。
 const {DatabaseSync}=require('node:sqlite'),{randomBytes}=require('node:crypto')
 const fs=require('node:fs'),path=require('node:path')
-const policy=fs.readFileSync(path.join(__dirname,'lib','policy.js'),'utf8')
+const policy=fs.readFileSync(path.join(__dirname,'..','frontend','kit','lib','policy.js'),'utf8')
 const classify=new Function(policy.split('function blankStore')[0]+'\nreturn classify')()
 const {inspect,score}=require('./credit.cjs')
 const sites=require('./sites.json')
