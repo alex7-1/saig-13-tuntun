@@ -1,0 +1,31 @@
+/* 新手指引：圈住真实按钮，四周压暗；提示框跟着按钮走。 */
+.ttGuide{position:fixed;inset:0;z-index:60;pointer-events:none}
+.ttGuide.center{background:#0a1a33a6;pointer-events:auto}
+.ttHole{position:fixed;border-radius:16px;box-shadow:0 0 0 3px #ffb44a,0 0 0 9999px #0a1a338c;transition:all .2s ease;pointer-events:none}
+.ttGuide.center .ttHole,.ttGuide.loose .ttHole{display:none}
+.ttGuide.loose .ttTip{top:auto;bottom:calc(12px + env(safe-area-inset-bottom));box-shadow:0 6px 30px #04224a59}
+.ttTip{position:fixed;left:12px;right:12px;margin:0 auto;max-width:360px;background:#fff;border-radius:18px;padding:16px 16px 12px;box-shadow:0 12px 36px #04224a40;pointer-events:auto;color:#102949}
+.ttGuide.center .ttTip{top:50%;transform:translateY(-50%)}
+.ttTip h2{font-size:20px;margin:2px 0 4px}.ttTip p{margin:0 0 10px;color:#4c5f7a;font-size:15px}
+.ttStep{font-size:12px;color:#6b7d96;font-weight:650}
+.ttRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.ttBtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.ttBtns .btn{min-height:42px;padding:0 16px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.ttOffer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff7e8;border:1px solid #ffd9a1;border-radius:14px;padding:8px 12px;margin:0 0 10px;font-size:14px;color:#7a3f00}
+.ttOffer span{display:inline-flex;align-items:center;gap:5px;font-weight:650;flex:1;min-width:max-content}.ttOffer .btn.mini{min-height:34px;padding:0 12px}
+.ttTip.hot{border:2px solid #ff7a2e;box-shadow:0 12px 36px #ff63264d}
+.ttTip.hot h2{color:#e2560f}
+.ttTag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:#ff6a26;color:#fff;font-size:12px;font-weight:700;vertical-align:1px}
+.ttBtns .btn.ttHot,.btn.ttHot{background:linear-gradient(135deg,#ff9a3c,#ff6326);color:#fff;border:0;box-shadow:0 6px 16px #ff632640}
+.btn.ttPal{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:58px;margin:4px 0 10px;border-radius:16px;font-size:18px;font-weight:750;gap:2px}
+.btn.ttPal small{font-size:13px;font-weight:550;opacity:.95}
+@media(max-width:340px){.ttTip{padding:14px 12px 10px}.ttTip h2{font-size:18px}.ttBtns .btn{padding:0 12px}}
+.ttGuide .ttTip{max-height:calc(100% - 16px);overflow:auto;overscroll-behavior:contain}
+.ttGuide .ttHole,body.guiding .ttBuddy{transition:none}
+@media(max-height:440px){
+ .ttGuide:not(.center) .ttTip{padding:7px 12px}
+ .ttGuide:not(.center) .ttStep,.ttGuide:not(.center) .ttTip h2{display:inline-block;vertical-align:middle}
+ .ttGuide:not(.center) .ttTip h2{margin:0 0 0 10px;font-size:17px;line-height:22px}
+ .ttGuide:not(.center) .ttTip p{margin:2px 0 0;line-height:19px}
+ .ttGuide:not(.center) .ttRow{margin-top:3px}
+}
+@media(max-height:310px){.ttGuide:not(.center) .ttTip{padding-block:4px}}

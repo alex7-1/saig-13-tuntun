@@ -49,6 +49,12 @@
 .kit .price small{display:inline;color:inherit}
 .kit .price{white-space:nowrap}
 .kit .shell,.kit .empty{margin-top:12px}
+/* 派单页「我发的单」空着时：写清登的是谁、刚才的单在哪个账号（H1219-06） */
+.kit .empty>p{margin:0;font-size:14px;color:#33415c}
+.kit .empty .buttons,.kit .sentHint .buttons{margin-top:0;justify-content:center;gap:18px}
+.kit .sentHint{display:grid;justify-items:center;gap:4px;margin-top:12px;padding:10px 14px;text-align:center}
+.kit .sentHint p{margin:0;font-size:14px;color:#33415c}
+.kit .empty .buttons button,.kit .sentHint .buttons button{flex:0 1 auto;white-space:nowrap}
 .kit .box.scores+.box,.kit .box.askbox+.box{margin-top:8px}
 .kit .box:last-child{margin-bottom:12px}
 .kit input:focus,.kit textarea:focus,.kit select:focus{border-color:#106eec;outline-color:#106eec}
@@ -71,8 +77,46 @@
 .kit .askbox .match svg{flex:none}
 nav.tabbar button{min-width:0}
 .hallChoice{display:grid;width:100%;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-.hallChoice a{border-radius:16px;color:white;text-decoration:none;background:linear-gradient(115deg,#0877fa,#0057dc);box-shadow:0 4px 14px #055cbc23;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:62px}
-.hallChoice a+a{background:linear-gradient(115deg,#005194,#102f70)}
+.hallChoice > a{border-radius:16px;color:white;text-decoration:none;background:linear-gradient(115deg,#0877fa,#0057dc);box-shadow:0 4px 14px #055cbc23;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:62px}
+.hallChoice .ttGuides{grid-column:1/-1;padding:0}
+.hallChoice .ttGuides a{text-decoration:none}
+.launch .cityScene .ttRoam{position:absolute;right:3%;bottom:6%;--tt-size:clamp(106px,31vw,154px)}
+.kit .mascotTap{display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:inherit;flex:none;box-shadow:none;line-height:1}
+.kit .ttHero .greet{display:flex;justify-content:space-between;gap:0;height:111px}
+.kit .ttHero .greet h1{font-size:clamp(17px,4.9vw,21px)}
+.kit .ttHero .greet p{font-size:13px}
+.kit .ttHero .mascotTap{--tt-size:clamp(96px,29vw,120px)}
+.kit .ttHero .ttMascot[data-state="listening"] .ttFloat{animation:ttJump .7s var(--tt-spring)}
+.kit .ttReply .mascotTap{--tt-size:54px;background:#e4f2ff;border-radius:17px}
+.kit .ttRunner{padding-top:0}
+.kit .ttRunner .mascotTap{--tt-size:48px}
+.kit .ttRunner .ttGuides{padding:10px 0 4px}
+.kit .ttRunner .ttGuides span{color:#163b68}
+.kit .ttRunner .ttGuides button{min-height:39px}
+.coopart{--tt-size:60px;display:grid;place-items:center}
+.coop .ttGuides{padding:0 0 12px}
+.orderEntry{display:flex;gap:5px;margin:8px 0 14px}
+.orderEntry a{flex:1;border-radius:12px;font-size:13px;font-weight:650;background:#eaf3ff;color:#155eb6;text-align:center;padding:12px 4px;text-decoration:none}
+@media(max-width:360px){.kit .ttRunner .mascotTap{--tt-size:36px}.kit .ttRunner .location{font-size:12px}.coopart{--tt-size:50px}}
+@media(prefers-reduced-motion:reduce){.kit .ttHero .ttMascot[data-state="listening"] .ttFloat{animation:none}}
+.hallChoice .learnEntry{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #c5ddff;border-radius:13px;background:#fff;color:#075bcf;font-size:15px;font-weight:700;min-height:42px}
+.kit .hallTitle .howTo{font-size:14px;padding:0 3px;min-height:42px;gap:3px;color:#075ac6;white-space:nowrap}
+@media(max-width:359px){.kit .hallTitle .howTo svg{display:none}.kit .hallTitle .howTo{font-size:13px}.kit .hallTitle .cash{padding-inline:7px!important}.kit .hallTitle{gap:3px}}
+#sheet.pictureSheet{display:flex;flex-direction:column;inset:0;margin:auto;width:min(100%,460px);max-width:100%;height:min(100%,870px);height:min(100dvh,870px);max-height:100%;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);border-radius:22px;overflow:hidden;background:#f4f8ff}
+#sheet.pictureSheet:not([open]){display:none}
+#sheet.pictureSheet>.top{flex:none;margin:0;padding:5px 14px;background:white;min-height:48px;border-bottom:1px solid #e2ebf6}
+#sheet.pictureSheet .top h2{font-size:17px;display:flex;align-items:center;gap:14px}
+.saveTour{font-size:14px;font-weight:600;display:inline-flex;align-items:center;min-height:40px;text-decoration:none;color:#075bcf;padding:0 4px}
+@media(prefers-reduced-motion:no-preference){
+ .kit .howTo.firstLook{border-radius:14px;animation:noticeTour 1.35s ease-in-out 2}
+ @keyframes noticeTour{50%{background:#fff;box-shadow:0 0 0 3px #167aff44;color:#064ba7}}
+}
+#sheet.pictureSheet iframe{min-height:0;flex:1;width:100%;border:0}
+@media(max-width:480px){#sheet.pictureSheet{border-radius:0;height:100%;height:100dvh}}
+.hallChoice a.adminEntry{min-height:42px;border-radius:13px;background:#eff6ff;border:1px solid #cedff4;color:#174979;box-shadow:none;font-size:15px}
+.kit button.ownDispatch{font-size:13px;gap:5px;min-height:42px;line-height:1.45}
+.kit .ticket .acceptWindow{color:#90400e;font-size:15px;margin-top:8px}
+.kit .acceptWindow b{font-size:18px}
 .kit .hallTitle{padding:4px 2px 12px;margin:0}
 .kit .hallTitle h2{font-size:22px;line-height:1.3;margin:2px 0 0;color:#122c50;letter-spacing:1px}
 .kit .hallTitle small{color:#576c88;line-height:1.6;font-size:12px}
@@ -82,6 +126,67 @@ nav.tabbar button{min-width:0}
 .kit .grab .price{flex:none}
 .kit .task.grab .claim{min-height:44px;min-width:90px}
 .kit .grab .row small{font-size:11px;letter-spacing:.2px}
-.kit .hallTitle+.runner{margin-top:0}
+.kit .hallTitle+.runner,.kit #orderArrivalMount+.runner{margin-top:0}
+.kit #orderArrivalMount{position:sticky;top:env(safe-area-inset-top,0px);z-index:8}
+#orderArrival[hidden]{display:none}
+#orderArrival.floatArrival{position:fixed;z-index:21;left:50%;transform:translateX(-50%);width:min(calc(100% - 24px),430px);bottom:calc(75px + env(safe-area-inset-bottom))}
+#orderArrival .arrivalBox{display:flex;align-items:center;background:#fff9ec;border:1.5px solid #ffbc68;border-radius:17px;margin:0 0 10px;padding:3px 4px 3px 9px;box-shadow:0 5px 15px #ae560d14;color:#8c3a04}
+#orderArrival button{background:none;display:flex;align-items:center;margin:0;border:none;color:inherit;min-height:44px;box-shadow:none}
+#orderArrival .arrivalView{flex:1;gap:10px;text-align:left;padding:5px 0;min-width:0}
+#orderArrival .arrivalView i{width:36px;height:36px;flex:none;display:grid;place-items:center;color:white;background:#ff7b19;border-radius:12px}
+#orderArrival .arrivalView span{flex:1;font-size:15px;line-height:1.4}
+#orderArrival .arrivalView small{display:block;color:#89512a;font-size:13px;font-weight:500}
+#orderArrival .arrivalView b{background:#bf4c00;color:white;padding:7px 14px;border-radius:20px;font-size:14px}
+#orderArrival .arrivalHide{justify-content:center;min-width:39px;padding:6px}
+.kit .arrivalFocus{outline:3px solid #ff942a;outline-offset:2px}
+.kit .mapSummary{display:flex;align-items:center;gap:5px;color:#095c97;font-size:13px;margin:0 0 10px;overflow-wrap:anywhere}
+.kit .deviceRow button{padding:8px 2px;gap:4px;font-size:14px;min-height:46px;white-space:nowrap}
+@media(max-width:370px){.kit .deviceRow{gap:5px}.kit .deviceRow button{gap:2px;font-size:13px}.kit .deviceRow button svg{width:15px}}
+@media(prefers-reduced-motion:no-preference){#orderArrival .arrivalView i{animation:ttBell .52s ease-in-out 2}@keyframes ttBell{25%{transform:rotate(12deg)}75%{transform:rotate(-12deg)}}}
 @media(max-width:400px){.staff .staffTabs{grid-template-columns:repeat(4,1fr)}.kit .box{padding:12px}.kit .greet h1{font-size:18px}.kit .primary,.kit .soft{padding-left:11px;padding-right:11px}.kit .kitExtras{padding:10px 12px}.kit .hero{padding:0 10px 10px}.kit .switch button{font-size:13px;gap:3px;padding:0 4px}.kit .ask .quiet{font-size:12px}.kit .ask .link{font-size:13px}}
+#voiceChoice{position:fixed;inset:0;margin:auto;padding:22px;width:min(92vw,390px);height:max-content;max-height:90dvh;overflow:auto;border:0;border-radius:24px;color:#123661;background:white;box-shadow:0 18px 55px #0e30543d}
+#voiceChoice::backdrop{background:#08295080}
+#voiceChoice h2{font-size:21px;margin:0 0 8px}
+#voiceChoice p,#voiceChoice small{font-size:13px;line-height:1.6;color:#48617c}
+#voiceChoice button{background:#edf5ff;border:1px solid #d2e5ff;border-radius:16px;color:#1159bb;display:block;text-align:left;width:100%;padding:13px 15px;margin:12px 0}
+#voiceChoice button b{font-size:16px;display:block;margin-bottom:3px}
+#voiceChoice button:last-child{margin:0;padding:10px;text-align:center;border:0;background:transparent}
+.voiceOptions,.kit .voiceOptions{display:flex;align-items:center;justify-content:space-between;gap:4px;border-top:1px solid #e3edf8;margin-top:8px;padding-top:4px}
+.kit .voiceOptions .link,.voiceOptions .link{font-size:13px;min-height:32px;padding:0 2px}
+.voiceOptions [hidden]{display:none}
+.kit .micLive .between{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kit .micLive .quiet{border-radius:12px;padding:7px 12px;color:#1456ac;background:#e5f0ff}
+.kit .micLive strong{display:flex;align-items:center;gap:7px;color:#1456ac}
+.kit .levelTrack{overflow:hidden;height:7px;border-radius:9px;background:#d7e8ff;margin:13px 0}
+#voiceLevel{display:block;height:100%;transform-origin:left;transform:scaleX(.06);transition:transform 75ms linear;background:linear-gradient(90deg,#1171ff,#0cbaa7);border-radius:9px}
 
+/* 统合骨架：身份标记、我的页分组、底栏五栏 */
+.idBadge{display:inline-flex;align-items:center;margin-left:8px;padding:2px 9px;border-radius:20px;background:#fff3e0;color:#9a4a00;font-size:12px;font-weight:650;white-space:nowrap}
+.moduleTitle{display:flex;align-items:center;min-width:0}
+.idNote{margin:10px 0 0;font-size:13px}
+nav.tabbar button{font-size:12px;white-space:nowrap}
+@media(max-width:340px){nav.tabbar{padding-left:4px;padding-right:4px}nav.tabbar button{font-size:11px}.idBadge{font-size:11px;padding:2px 7px}}
+/* 派单、接单一键切换：顶上「我要派单」「我要接单」亮着的是现在这边（同一个账号，同一份订单和积分）。 */
+.ttGuides > button.on{box-shadow:inset 0 0 0 2.5px #0969ec,0 3px 9px #072f7c24;color:#0b56c8;font-weight:800}
+/* 登录页：一键体验账号、老身份设账号、体验账号卡。 */
+.auth .trialEntry{margin-top:8px}
+.auth .trialKeys{display:grid;gap:8px;font-size:16px}
+.auth .trialKeys b{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;user-select:all;word-break:break-all}
+.auth.keepTrial .hint,.auth.trialCard .hint{margin:8px 0 12px}
+.auth .trialKeys > div{display:flex;justify-content:space-between;align-items:center;gap:12px}
+
+/* 问题反馈（city/desk.js）：右边的竖条按钮、截图格子、来回补充。 */
+.ttFeedbackTab{position:fixed;right:0;top:36%;z-index:21;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:30px;height:86px;min-height:0;padding:0;margin:0;border:0;border-radius:12px 0 0 12px;background:#115cc9;color:#fff;font:600 13px/1.15 system-ui,sans-serif;letter-spacing:2px;writing-mode:vertical-rl;text-orientation:upright;box-shadow:0 2px 9px #102e6133;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.ttFeedbackTab:focus-visible{outline:3px solid #ffc741;outline-offset:2px}
+body:has(#ttTalk) .ttFeedbackTab,body:has(dialog[open]) .ttFeedbackTab{display:none}
+@media print{.ttFeedbackTab{display:none}}
+.fbPics{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.fbPic,.fbShot{position:relative;width:72px;height:72px;min-height:0;padding:0;margin:0;border-radius:10px;overflow:hidden;background:#eef3fb;border:1px solid #dbe5f3;flex:none}
+.fbPic img,.fbShot img{width:100%;height:100%;object-fit:cover;display:block;margin:0;border-radius:0}
+.fbPic .fbDrop{position:absolute;top:3px;right:3px;width:22px;height:22px;min-height:0;padding:0;margin:0;border:0;border-radius:50%;background:#000a;color:#fff;font-size:15px;line-height:22px}
+.fbAdd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:72px;height:72px;margin:0;border:1.5px dashed #9db6d8;border-radius:10px;color:#1d5fbf;font-size:12px;font-weight:600;cursor:pointer}
+.fbAdd b{font-size:24px;line-height:1}
+.fbThread{margin:10px 0 4px;border-left:3px solid #dbe5f3;padding-left:10px}
+.fbMsg{margin:8px 0}.fbMsg b{font-size:13px;color:#1d5fbf}.fbMsg.admin b{color:#0b6b4f}.fbMsg p{margin:2px 0}
+.fbMore{margin-top:10px;padding-top:10px;border-top:1px dashed #dbe5f3}
+.fbBig{width:100%;height:auto;border-radius:10px}

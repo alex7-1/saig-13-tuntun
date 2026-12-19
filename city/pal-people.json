@@ -1,0 +1,19 @@
+[
+ {"nick":"阿远","persona":"wen","spot":"桂园食堂","slots":[],"cats":["带餐","取快递","借还书"],"min":5,"mood":0.8,"gender":"m","hist":{"ok":19,"count":20,"mean":4.8}},
+ {"nick":"可可","persona":"meng","spot":"湖畔食堂","slots":[],"cats":["带餐","打印"],"min":6,"mood":0.7,"gender":"f","hist":{"ok":14,"count":15,"mean":4.6}},
+ {"nick":"小川","persona":"yuan","spot":"3号楼下","slots":[],"cats":["带餐","取快递","借还书","打印","其他"],"min":3,"mood":0.75,"gender":"m","hist":{"ok":9,"count":10,"mean":4.5}},
+ {"nick":"栗子","persona":"meng","spot":"小麦面馆","slots":[],"cats":["带餐"],"min":8,"mood":0.85,"gender":"f","hist":{"ok":24,"count":25,"mean":4.9}},
+ {"nick":"阿杰","persona":"yuan","spot":"体育馆","slots":[{"start":"16:00","end":"22:00"}],"cats":["取快递","其他"],"min":4,"mood":0.6,"gender":"m","hist":{"ok":7,"count":9,"mean":4.2}},
+ {"nick":"米粒","persona":"meng","spot":"青豆轻食","slots":[],"cats":["带餐","打印"],"min":4,"mood":0.5,"gender":"f","hist":{"ok":5,"count":6,"mean":4.4}},
+ {"nick":"老周","persona":"wen","spot":"图书馆","slots":[],"cats":["借还书","打印"],"min":3,"mood":0.7,"gender":"m","hist":{"ok":30,"count":31,"mean":4.7}},
+ {"nick":"豆豆","persona":"yuan","spot":"南门驿站","slots":[],"cats":["取快递"],"min":2,"mood":0.9,"gender":"f","hist":{"ok":40,"count":41,"mean":4.8}},
+ {"nick":"晨晨","persona":"wen","spot":"教学楼","slots":[{"start":"07:00","end":"12:00"}],"cats":["带餐","借还书","打印"],"min":5,"mood":0.55,"gender":"f","hist":{"ok":11,"count":13,"mean":4.3}},
+ {"nick":"大鹏","persona":"yuan","spot":"7号楼下","slots":[],"cats":["带餐","取快递","其他"],"min":6,"mood":0.4,"gender":"m","hist":{"ok":6,"count":9,"mean":3.9}},
+ {"nick":"糖糖","persona":"meng","spot":"稻香小馆","slots":[],"cats":["带餐"],"min":5,"mood":0.65,"gender":"f","hist":{"ok":12,"count":12,"mean":4.9}},
+ {"nick":"小满","persona":"wen","spot":"5号楼下","slots":[],"cats":["带餐","取快递","借还书","打印"],"min":7,"mood":0.7,"gender":"f","hist":{"ok":15,"count":16,"mean":4.6}},
+ {"nick":"石头","persona":"wen","spot":"南门","slots":[],"cats":["取快递","其他"],"min":4,"mood":0.5,"gender":"m","hist":{"ok":8,"count":10,"mean":4.1}},
+ {"nick":"阿柚","persona":"yuan","spot":"打印店","slots":[],"cats":["打印","借还书"],"min":2,"mood":0.8,"gender":"f","hist":{"ok":18,"count":18,"mean":4.7}},
+ {"nick":"北北","persona":"meng","spot":"10号楼下","slots":[{"start":"18:00","end":"23:30"}],"cats":["带餐","取快递"],"min":5,"mood":0.6,"gender":"m","hist":{"ok":4,"count":5,"mean":4.5}},
+ {"nick":"小葵","persona":"yuan","spot":"1号楼下","slots":[],"cats":["带餐","其他"],"min":3,"mood":0.45,"gender":"f","hist":{"ok":3,"count":4,"mean":4.0}},
+ {"nick":"阿默","persona":"wen","spot":"12号楼下","slots":[],"cats":["取快递","借还书"],"min":6,"mood":0.35,"gender":"m","hist":{"ok":10,"count":14,"mean":3.8}}
+]

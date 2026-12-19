@@ -3,12 +3,13 @@ const Hub=(()=>{
  const {roster,shops,dorms,parse,screen,clock,distance,num}=Campus
  const {people,users,doAction,settleDue,auditAll}=Book
  const extra=[
-  ['图书馆',225,90,'图书馆|图书管|借书处|还书处|借阅室'],
-  ['南门驿站',65,154,'南门驿站|快递驿站|快递站|驿站|菜鸟站'],
-  ['打印店',305,154,'打印店|打印室|复印店|文印店'],
-  ['体育馆',350,154,'体育馆|体育场|篮球场|球场'],
+  // alias 是这个地点的全部叫法（含常见同音错字），打字、语音、核对都只读这里。长的写前面。
+  ['图书馆',225,90,'图书馆|图书管|图书館|图书室|借书处|还书处|借阅室'],
+  ['南门驿站',65,154,'南门驿站|南门意站|南门一站|南门易站|南门亿站|南门驿栈|南门意栈|菜鸟驿站|快递驿站|快递站|快递点|驿站|菜鸟站'],
+  ['打印店',305,154,'打印店|打印室|打印点|打印社|打印部|复印店|文印店'],
+  ['体育馆',350,154,'体育馆|体育管|体育场馆|体育场|篮球场|球场'],
   ['南门',185,238,'南门|校门口'],
-  ['教学楼',145,122,'教学楼|教学区']
+  ['教学楼',145,122,'教学楼|教学大楼|教室楼|教学区']
  ].map(([name,x,y,alias])=>({name,x,y,alias}))
  const sites=[...extra,...shops,...dorms.map(d=>({...d,name:d.name+'下'}))]
  const site=s=>sites.find(p=>p.name===s)
@@ -31,6 +32,30 @@ const Hub=(()=>{
   return ''
  }
  const meals=shops.flatMap(p=>p.items).sort((a,b)=>b.length-a.length)
+ // 只认“菜名+饭面粉”的完整说法；“带个饭”“午饭”“吃饭”“面馆”“饭卡”这类不是菜名。
+ const dishTail=/(盖浇饭|盖码饭|盖饭|炒饭|拌饭|焖饭|蒸饭|煲仔饭|套饭|米饭|饭团|炒面|拌面|汤面|面条|炒粉|米粉|米线|河粉|饺子|水饺|馄饨|抄手|包子|煎饼|粥|面|粉|饭)(?![卡包笔膜馆堂店票钱费盒丝试])/gu
+ const dishLead=/^(豚豚|我都说了|都说了|我说了|说了|我是说|就是|还是|是|我想吃|想吃|我要吃|要吃|我想要|想要|我要|要|就吃|就要|就|来|吃|帮我带|帮我买|给我带|给我买|帮我|给我|带|买|捎|一份|一碗|一盒|一个|一盘|份|碗|盒|个|盘)/u
+ function freeDish(raw){
+  for(const part of clean(raw).split(/[，,。.！!？?；;、~～]/)){
+   for(const m of part.matchAll(dishTail)){
+    let head=part.slice(0,m.index).match(/[\p{Script=Han}]*$/u)[0]
+    for(let k=0;k<6&&dishLead.test(head);k++)head=head.replace(dishLead,'')
+    const name=head+m[1]
+    if(head.length<1||head.length>8||name.length>12)continue
+    if(/[我你他她人帮带要吃送取到从在点分今明午晚早随便楼门馆堂站个份碗想说的了吧呢啊去见对方外里上下后前表路地全这那一]/u.test(head))continue
+    if(known(name).length||guardText(name))continue
+    return name
+   }
+  }
+  return ''
+ }
+ // “随便从哪带”：不再问从哪里取，先挑菜单最像的店（西红柿＝番茄），一样像就用第一家食堂；页面上可以改。
+ const anyWhere=/随便(从)?哪|从哪(儿|里)?(带|买)?都(行|可以|好)|哪(儿|里|家)(带|买)?都(行|可以|好)|随便(哪家|买|带)|在哪(儿|里)?买都/
+ function anyShop(item){
+  const words=String(item||'').replace(/西红柿/g,'番茄')
+  const score=p=>Math.max(0,...p.items.map(x=>[...new Set(x)].filter(c=>words.includes(c)).length))+(p.type==='食堂'?.5:0)
+  return [...shops].sort((a,b)=>score(b)-score(a))[0].name
+ }
  function group(s){
   if(/《|书|图册|小说|教材|王子|字典|词典|读物|杂志/.test(s))return '借还书'
   if(/快递|包裹|包裹箱|包邮/.test(s))return '取快递'
@@ -80,9 +105,10 @@ const Hub=(()=>{
   const validAI=aiItem&&s.includes(aiItem)&&!known(aiItem).length&&/^[\p{L}《》0-9·]{1,18}$/u.test(aiItem)&&!/(帮我|同学|积分|下单|派单|给我|带到|送到|什么|最近|哪里|中午|食堂|跑腿|空闲)/.test(aiItem)
   const bookBare=/(取|还|借|捎|拿|带|本|送|找)(一?本|一下|个)?书(?!包)|图书馆.*书|^书$/.test(s)
   const specificBook=b&&!known(b).length&&!/^(书|图书)|帮我|派单|送到|带来|在哪|取书|给我|最近|帮忙/.test(b)
-  let item=title||dish||other||(specificBook?'《'+b+'》':'')||(bookBare?'书':'')||(validAI?aiItem:'')||(base.item&&s.includes(base.item)&&!known(base.item).length?base.item:'')
+  const loose=!title&&!dish?freeDish(s):''
+  let item=title||dish||loose||other||(specificBook?'《'+b+'》':'')||(bookBare?'书':'')||(validAI?aiItem:'')||(base.item&&s.includes(base.item)&&!known(base.item).length?base.item:'')
   if(!item&&prev&&(!prev.item||prev.item==='书')&&/^[\p{Script=Han}]{2,10}$/u.test(s)&&!loc.length&&!base.fee&&!base.time&&!/书|最近|下单|派单|找人|带到|补充|顺路|如何|天气|怎么|哪[里个]|为什么|吗$|几点|改成/.test(s))item=prev.item==='书'?'《'+s+'》':s
-  if(!dish&&!other&&!title&&/(带|捎|买)(一?份|个)?(午饭|晚饭|早餐|饭|餐)(?![菜团盒])/.test(s)&&!d.item)item='饭'
+  if(!dish&&!loose&&!other&&!title&&/(带|捎|买)(一?份|个)?(午饭|晚饭|早餐|饭|餐)(?![菜团盒])/.test(s)&&!d.item)item='饭'
   if(!item&&!d.item&&/带饭|带份饭|午饭|帮我带餐/.test(s))item='饭'
   if(!item&&!d.item&&/取书|借书|还书/.test(s))item='书'
   if(item&&!(prev&&item==='书'&&prev.item&&prev.item!=='书'))d.item=item
@@ -116,6 +142,7 @@ const Hub=(()=>{
   if(from)d.from=from
   if(to)d.to=to
   if(!d.from&&dish)d.from=shops.find(x=>x.items.includes(dish)).name
+  if(!d.from&&group(d.item)==='带餐'&&anyWhere.test(s)){d.from=anyShop(d.item);d.anyFrom=true}
   if(!d.from&&d.item==='快递'&&/南门快递|到驿站|去驿站/.test(s))d.from='南门驿站'
   if(base.time)d.time=base.time
   const relative=s.match(/([零一二两三四五六七八九十百\d]+)分钟(?:后|之?内|前)/)
@@ -212,6 +239,6 @@ const Hub=(()=>{
   if(q.type==='take')approval.gate.check('take-'+o.id+'-'+o.b,approval.keys)
   state.db=db
  }
- return {fresh,guardText,init,newGate,missing,understand,rank,run,order,fingerprint,group,site,sites,extra,settleDue,offers}
+ return {fresh,guardText,init,newGate,missing,understand,rank,run,order,fingerprint,group,site,sites,extra,settleDue,offers,freeDish,anyShop}
 })();
 

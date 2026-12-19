@@ -29,24 +29,80 @@ function login(){
  '<p class="foot">与 13 号共用订单和积分 · 仅限虚构账号</p></div>'
 }
 function composer(compact=false){
- return '<form id="ask" class="ask"><textarea id="words" rows="'+(compact?1:2)+'" maxlength="120" placeholder="'+(record?'正在听，说完点结束':voiceBusy?'正在转成文字…':compact?'继续告诉豚豚…':'豚豚，帮我带份饭…')+'" aria-label="告诉豚豚">'+esc(text)+'</textarea><div class="between">'+btn('mic',ic('mic',18)+(record?'结束录音':'语音发单'),record?'red link':'link')+
- (compact?'':btn('blank',ic('edit',16)+'自己填','quiet'))+'<button class="primary small" type="submit" id="sendText">'+(busy?'处理中':'发送')+arrow+'</button></div></form>'
+ const field='<textarea id="words" rows="'+(compact?1:2)+'" maxlength="120" placeholder="'+(compact?'继续告诉豚豚…':'豚豚，帮我带份饭…')+'" aria-label="告诉豚豚">'+esc(text)+'</textarea>'
+ if(record){
+  const live=['正在听','请说话'].includes(record.phase)
+  return '<div class="ask micLive" data-voice="'+(live?'listen':record.phase==='准备中'?'ready':'think')+'"><div class="between"><strong role="status">'+ic('mic',18)+(record.phase==='识别中'?'正在想':record.phase)+'</strong>'+btn('micCancel','取消','link')+'</div>'+
+    '<div class="levelTrack"><span id="voiceLevel"></span></div><div class="between"><small>'+(live?'说完自动识别':record.phase==='准备中'?'正在打开麦克风':'正在整理草稿')+'</small>'+(live?btn('mic','说好了','quiet'):'')+'</div></div>'
+ }
+ // 没听清或麦克风打不开：留在框里，给能点的下一步。
+ const mic=['denied','nomic','busy','unsupported','insecure'].includes(voiceNote?.code)
+ const fail=voiceNote?.kind==='fail'?'<div class="voiceFail" role="alert"><p>'+esc(voiceNote.text)+'</p><div class="between">'+
+  (mic?btn('typeInstead',ic('edit',16)+'改用打字','primary small')+btn('mic','再试一次','quiet'):btn('mic',ic('mic',16)+'重说','primary small')+btn('typeInstead','改用打字','quiet'))+'</div></div>':''
+ return '<form id="ask" class="ask">'+fail+field+'<div class="between">'+btn('mic',ic('mic',18)+(compact?'语音补充':'语音填单'),'link')+
+ (compact?btn('talk','语音对话','link'):btn('blank',ic('edit',16)+'自己填','quiet'))+'<button class="primary small" type="submit" id="sendText">'+(busy?'处理中':'发送')+arrow+'</button></div>'+
+ '<div class="voiceOptions">'+btn('micSettings',SpeechInput.label()+chevron,'link')+'<small>说完自动填单</small></div></form>'
+}
+// 追问下可点的回答。一次只针对一个缺项；积分只给按钮，不预先选中。
+function askChips(d,m){
+ const list=hints||(m?Speech.choices(Speech.slot(d),d,clockNow()):[])
+ return list.length?'<div class="chips askChips" role="group" aria-label="点一下回答">'+list.map(([s,a])=>btn(a,esc(s),'')).join('')+'</div>':''
+}
+function speechBuddy(roam=false){
+ // 在听、在想、填好了（4 秒内）、没听清。
+ const mood=record?(record.phase==='识别中'?'thinking':'listening'):voiceNote?.kind==='fail'?'confused':voiceNote?.kind==='done'&&Date.now()-voiceNote.at<4000?'happy':'idle'
+ const label=record?'豚伢在听':voiceNote?.kind==='fail'?'没听清，点豚伢重说':'和豚豚语音对话'
+ // 派单页顶上那只会在画面里游、能拖（pal-stage.js）；点一下照旧打开语音对话。
+ return btn('buddy',tunyaMascot(mood),roam?'mascotTap ttRoam':'mascotTap','aria-label="'+label+'"'+(roam?' data-roam="send"':''))
 }
 function home(){
  const incoming=all().filter(o=>o.b===me&&o.state==='wait').length+newAsks()
  const tasks=mine().filter(open)
  if(mode==='take')return hall(tasks)
- return ownBlock()+pendingReviews()+'<article class="hero"><div class="greet"><div><h1>让豚豚帮你跑一趟</h1><p>告诉我取什么、送到哪儿</p></div>'+swim()+'</div>'+composer()+'</article>'+
+ return ownBlock()+pendingReviews()+'<article class="hero ttHero"><div class="greet"><div><h1>让豚豚帮你跑一趟</h1><p>'+(record?(record.phase==='识别中'?'正在整理你的需求':'说完我就帮你填单'):voiceNote?.kind==='fail'?'没听清，可以重说或打字':'我会听，也会说')+'</p></div>'+speechBuddy(true)+'</div>'+(record?'':talkButton())+composer()+'</article>'+
  '<div class="box samples">'+examples.map(([cat,n],i)=>btn('example:'+i,pic(cat)+'<b>'+n+'</b>','sample')).join('')+'</div>'+
  (incoming?btn('switch:take',ic('bell',18)+'有 '+incoming+' 条接单邀请'+chevron,'bannerlink'):'')+
  (!account.group&&!account.side?btn('switch:take',ic('bike',18)+'全校抢单'+(hasOffers()?' · '+offers.length+' 单可抢':'')+chevron,'bannerlink'):'')+
  (account.group&&peers().length?'<div class="between kitExtras">'+btn('simple',ic('edit',16)+'简易派单','link')+btn('voicePlan',ic('mic',16)+'语音问答','link')+'</div>':'')+
  top('我发的单',btn('orders','全部订单'+chevron,'quiet'))+
- (tasks.length?tasks.slice(0,3).map(card).join(''):mine().length?card(mine()[0]):empty('还没有发单',btn('example:0','试试取书','link')))+
+ sentBlock(tasks)+
  '<p class="kitFoot">'+(account.group?'现场第 '+account.group+' 组':'系统派单 · 附近优先')+' · 虚拟积分</p>'
+}
+// H1219-06：同一台手机用甲派单、换乙接单，回到派单页还登着乙，甲的单就像“没了”。
+// 这台手机记下最近一个有进行中派单的账号（只记昵称和空间号，不记登录名），
+// 别的账号在派单页没有进行中的单时，写清现在登的是谁、刚才的单在哪个账号。
+const senderKey='tt13.v2.lastSender'
+function lastSender(tasks){
+ if(!account||account.group)return null
+ const id=String(account.primary||account.rooms?.[0]?.id||space)
+ let saved=null
+ try{saved=JSON.parse(localStorage.getItem(senderKey)||'null')}catch{}
+ try{
+  if(tasks.length&&(saved?.id!==id||saved.nick!==account.nick||now()-saved.at>600000))localStorage.setItem(senderKey,JSON.stringify({id,nick:account.nick||'',at:now()}))
+  else if(!tasks.length&&saved?.id===id)localStorage.removeItem(senderKey)
+ }catch{}
+ return !tasks.length&&saved?.nick&&saved.id!==id&&now()-saved.at<6*3600000?saved:null
+}
+function sentBlock(tasks){
+ const other=lastSender(tasks)
+ if(tasks.length)return tasks.slice(0,3).map(card).join('')
+ const taken=all().filter(o=>o.b===me&&['taken','sent','review'].includes(o.state)).length
+ const note=other?'<p>刚才的单在「'+esc(other.nick)+'」</p>':''
+ const links=(other&&!account.side?btn('relogin','换账号','link'):'')+(taken?btn('switch:take','我接的 '+taken+' 单','link'):'')
+ if(mine().length)return (note||links?'<div class="box sentHint">'+note+'<div class="buttons">'+links+'</div></div>':'')+card(mine()[0])
+ return empty('「'+esc(account.nick||'这个账号')+'」还没发单',note+'<div class="buttons">'+(links||btn('example:0','试试取书','link'))+'</div>')
 }
 function inviteHint(){
  return '<div class="box invite"><b>还没有同伴</b><div class="buttons">'+btn('profile','切换空间')+(me==='a'?btn('invite','邀请同伴','primary'):btn('join','加入空间','primary'))+'</div></div>'
+}
+function ownDispatch(){
+ if(account.side||account.group)return ''
+ const sent=all().filter(o=>o.campus&&o.a===me)
+ const pending=sent.filter(o=>o.state==='wait')
+ const last=pending[0]||sent[0]
+ if(!last||(!pending.length&&(last.state!=='back'||last.ruling||day(last.last)!==day(now()))))return ''
+ const note=pending.length?'我发的 '+pending.length+' 单待接 · 不能自接':'我发的单已超时 · 积分已退回'
+ return btn(pending.length>1?'orders':'order:'+last.id,ic('list',16)+note+chevron,'bannerlink ownDispatch')
 }
 function hall(tasks){
  const direct=tasks.filter(o=>o.state==='wait')
@@ -58,13 +114,15 @@ function hall(tasks){
  else if(sort==='due')pending.sort((a,b)=>a.due-b.due)
  else if(sort==='near')pending.sort((a,b)=>(distanceOf(a)??Infinity)-(distanceOf(b)??Infinity))
  else pending.sort((a,b)=>Number(b.nearUntil>now())-Number(a.nearUntil>now())||b.at-a.at)
- return '<div class="runner"><div class="between">'+btn('point',ic('pin',17)+esc(currentPoint||'选择接单点')+chevron,'location')+(account.side?'<span class="hallOnline">● 在线接单</span>':btn('prefs',(!circle?.settings.on?'已暂停':currentPoint&&until>now()?'接单中':'带饭设置')+chevron,'location'))+'</div><div class="numbers">'+[['今日收入',point(income)],['可接订单',direct.length+available.length+newAsks()],['进行中',running.length]].map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('')+'</div></div>'+
- (account.group?'':phoneRow())+inboxBlock()+pendingReviews()+
- (running.length?top('我的配送',btn('orders','查看全部'+chevron,'quiet'))+running.map(card).join(''):'')+
+ return '<div id="orderArrivalMount"></div><div class="runner ttRunner"><div class="between">'+btn('buddy',tunyaMascot(available.length?'happy':'idle'),'mascotTap','aria-label="和豚豚语音对话"')+btn('point',ic('pin',17)+esc(currentPoint||'选择接单点')+chevron,'location')+(account.side?'<span class="hallOnline">● 在线接单</span>':btn('prefs',(!circle?.settings.on?'已暂停':currentPoint&&until>now()?'接单中':'带饭设置')+chevron,'location'))+'</div><div class="numbers">'+[['今日收入',point(income)],['可接订单',direct.length+available.length+newAsks()],['进行中',running.length]].map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('')+'</div></div>'+
+ talkButton()+(account.group?'':phoneRow())+ownDispatch()+inboxBlock()+
  top(account.side?'可接订单 · '+available.length:'接单大厅',btn('refresh',ic('redo',14)+'刷新','quiet'))+
  (account.group||account.side?'':'<div class="dispatch filters">'+[['all','全部'],['public','全校抢单 '+available.length],['direct','指定我 '+direct.length]].map(([k,n])=>btn('feed:'+k,n,feedFilter===k?'active':'')).join('')+'</div>')+
  '<div class="chips">'+[['time','最新'],['near','距离近'],['fee','积分高'],['due','快到期']].map(([k,n])=>btn('sort:'+k,n,sort===k?'chosen':'')).join('')+'</div>'+
- (pending.length?pending.map(o=>o.state?card(o):offerCard(o)).join(''):empty('正在等新单','<p>有新单会自动显示</p>'+btn('refresh','刷新订单','link')))+
+ (pending.length?pending.map(o=>o.state?card(o):offerCard(o)).join(''):
+  direct.length+available.length?empty('当前分类暂无订单',btn('feed:all','查看全部 '+(direct.length+available.length)+' 单','link')):
+  empty('正在等新单','<p>有新单会自动显示</p>'+btn('refresh','刷新订单','link')))+
+ (running.length?top('我的配送',btn('orders','查看全部'+chevron,'quiet'))+running.map(card).join(''):'')+pendingReviews()+
  '<p class="kitFoot">'+(account.group?'现场第 '+account.group+' 组 · 仅组内互助':'附近优先 · 先接先得 · 虚拟积分')+'</p>'
 }
 function offerCard(o){
@@ -85,10 +143,11 @@ function countdown(t){
  return (s>3600?Math.floor(s/3600)+'时':'')+Math.floor(s%3600/60)+'分'+String(s%60).padStart(2,'0')+'秒'
 }
 function card(o){
+ const byPal=o.viaPal===true||o.campus&&typeof Pal!=='undefined'&&Pal.state?.data?.talks?.[o.id]?.state==='booked'
  const r=routeInfo(o),dist=o.b===me?distanceOf(o):null,accept=o.state==='wait'&&o.b===me
- return btn('order:'+o.id,'<div class="between"><div class="row">'+tag(status[o.state],o.state==='review'?'redtag':o.state==='wait'?'warm':'')+'<small>'+sn(o)+' · '+esc(o.cat)+'</small></div><strong class="price">'+point(o.n)+' <small>积分</small></strong></div><h3>'+esc(o.title)+'</h3>'+
+ return btn('order:'+o.id,'<div class="between"><div class="row">'+tag(status[o.state],o.state==='review'?'redtag':o.state==='wait'?'warm':'')+'<small>'+sn(o)+' · '+esc(o.cat)+'</small></div><strong class="price">'+point(o.n)+' <small>积分</small></strong></div><h3>'+esc(o.title)+'</h3>'+(typeof Shell==='object'?Shell.slot('item',o):'')+
  (r.from&&r.to?route(r.from,r.to):o.desc?'<p class="desc">'+esc(o.desc)+'</p>':'')+
- '<div class="between tail"><div><small>'+esc(o.b===me?'来自 '+names[o.a]:(o.campus?'全校抢单 · ':'邀请 ')+names[o.b])+(dist===null?'':' · 距取件点 '+dist+' 米')+'</small>'+
+ '<div class="between tail"><div><small>'+esc(o.b===me?'来自 '+names[o.a]:(byPal?'豚豚派单 · ':o.campus?'全校抢单 · ':'邀请 ')+names[o.b])+'<tt-companion hidden data-seat="'+(o.b===me?o.a:o.b)+'"></tt-companion>' +(dist===null?'':' · 距取件点 '+dist+' 米')+'</small>'+
  (o.state==='wait'?'<p class="deadline" data-until="'+o.due+'">'+countdown(o.due)+' 后退回</p>':r.time?'<p>'+esc(r.time)+'前送达</p>':'')+'</div><span class="view '+(accept?'accent':'')+'">'+(accept?'去接单':o.state==='sent'&&o.a===me?'核对收货':'查看')+chevron+'</span></div>','box task')
 }
 function drafts(){
@@ -100,17 +159,18 @@ function drafts(){
  '<div class="split">'+select('from','从哪里取',[['','请选择'],...sites],d.from)+select('to','送到哪里',[['','请选择'],...sites],d.to)+'</div>'+
  '<div class="split">'+field('time','送达时间',d.time,'','type="time"')+field('fee','跑腿积分',d.fee,'最多 50','type="number" inputmode="decimal" min="0.01" max="50" step="0.01"')+'</div>'+
  '<div class="between metadata"><small id="when">'+(d.time?esc(when(d))+' 前':'按北京时间')+'</small>'+btn('plus30','半小时内','link')+'</div>'+
- select('ttl','无人接单退回',[...(d.auto?[]:[[10,'10 秒（演示）']]),[60,'1 分钟'],[300,'5 分钟'],[900,'15 分钟'],[1800,'30 分钟'],[3600,'1 小时']],d.ttl||300)+'</form>'
+ select('ttl','无人接单退回',[...(d.auto||typeof inMiniApp!=='undefined'&&inMiniApp?[]:[[10,'10 秒（演示）']]),[60,'1 分钟'],[300,'5 分钟'],[900,'15 分钟'],[1800,'30 分钟'],[3600,'1 小时']],d.ttl||300)+'</form>'
  const peersBlock='<article class="box pick">'+top('派单方式',tag(d.auto?'系统派单':account.group?'现场第 '+account.group+' 组':'空间 '+space))+
  (account.side||!choices.length&&!account.group?'':account.group?'<p>现场第 '+account.group+' 组 · 仅组内互助</p>':'<div class="dispatch">'+btn('dispatch:auto',ic('bike',17)+'豚豚自动派单',d.auto?'active':'')+btn('dispatch:direct',ic('people',17)+(meal(d)?'询问同伴':'指定同伴'),!d.auto?'active':'')+'</div>')+
  (d.auto?pickupBlock(d):meal(d)?'':choices.length?
- choices.map(k=>btn('select:'+k,avatar(k)+'<div><b>'+esc(names[k])+'</b><p>'+badge(k)+'</p></div><i>'+(pick===k?ic('check',15):'')+'</i>','person '+(pick===k?'picked':''))).join(''):inviteHint())+'</article>'
+ choices.map(k=>btn('select:'+k,avatar(k)+'<div><b>'+esc(names[k])+'<tt-companion hidden data-seat="'+k+'"></tt-companion></b><p>'+badge(k)+'</p></div><i>'+(pick===k?ic('check',15):'')+'</i>','person '+(pick===k?'picked':''))).join(''):inviteHint())+'</article>'
  return head('豚豚派单','discard',btn('redo','重新填','quiet'))+
  (question?'<div class="bubble">'+esc(question)+'</div>':'')+
- '<div class="reply">'+brand()+'<div><b>豚豚</b><p id="prompt">'+esc(response||prompt)+'</p></div></div>'+
- (meal(d)?'<div class="followup">'+composer(true)+'</div>':'')+
+ '<div class="reply ttReply">'+speechBuddy()+'<div><b>豚豚</b><p id="prompt">'+esc(response||prompt)+'</p></div></div>'+
+ askChips(d,m)+
+ (meal(d)||m?'<div class="followup">'+composer(true)+'</div>':'')+
  (d.direction?ways:menuBlock(d)+peersBlock+fields+(meal(d)&&!d.auto?matches():'')+'<button id="approve" data-a="approve" class="primary wide" '+(m?'disabled':'')+'>'+(meal(d)&&!d.auto?'问问同伴':'核对派单')+arrow+'</button>')+
- (meal(d)?'':'<div class="next">'+composer(true)+'</div>')
+ (meal(d)||m?'':'<div class="next">'+composer(true)+'</div>')
 }
 function orders(){
  const entries=mine().filter(o=>filter==='all'||(filter==='active'?open(o):filter==='done'?!open(o):o.state===filter))
@@ -138,16 +198,15 @@ function detail(){
  if((a||b)&&['taken','sent'].includes(s))btns.push(btn('dispute','申请调解','soft'))
  if(b&&s==='taken')btns.push(btn('send','标记送达','primary'))
  if(a&&s==='sent')btns.push(btn('pay','确认收到','primary'))
- if(m&&s==='review')btns.push(btn('refund','退给发单人','soft'),btn('release','付给接单人','primary'))
  return head('订单详情',m?'cases':prevPage||'orders',tag(sn(o)))+'<div class="box summary"><div class="between"><h2>'+status[s]+'</h2><strong class="price">'+point(o.n)+' 积分</strong></div><p'+(s==='wait'&&o.campus?' data-expand="'+o.nearUntil+'"':'')+'>'+hints[s]+'</p>'+
  (s==='wait'?'<p class="deadline" data-until="'+o.due+'">'+countdown(o.due)+' 后退回</p>':'')+
  '<div class="row item">'+pic(o.cat)+'<div><h3>'+esc(o.title)+'</h3><p>'+(o.campus?'全校抢单 · ':'')+esc(names[o.a])+' 发单 · '+esc(names[o.b])+(o.campus&&!o.runner?'':' 接单')+'</p></div></div>'+
  (r.from&&r.to?route(r.from,r.to)+'<p>'+esc(r.time)+' 前送达</p>':'')+
  (o.desc&&(!r.from||!o.desc.startsWith(r.from+' → '))?'<p>'+esc(o.desc)+'</p>':'')+
- (o.reason?'<p class="issue">异议 · '+esc(o.reason)+'</p>':'')+(o.ruling?'<p>调解结果 · '+esc(o.ruling)+'</p>':'')+
+ (o.reason?'<p class="issue">异议 · '+esc(o.reason)+'</p>':'')+(o.case?((c)=>'<p class="caseLine"><b>'+esc(c.label)+(c.mine?' · 等你补充':'')+'</b> · '+esc(c.text)+'</p>')(caseInfo(o,me)):o.ruling?'<p>调解结果 · '+esc(o.ruling)+'</p>':'')+
  (btns.length?'<div class="buttons">'+btns.join('')+'</div>':'')+'</div>'+
  outcome(o)+
- (!(o.campus&&s==='wait')&&(open(o)||o.thread?.length)?'<div class="box thread">'+top('订单留言')+(o.thread||[]).map(e=>'<p><b>'+esc(names[e.u])+'</b>　'+esc(e.text)+'</p>').join('')+(open(o)?btn('message',ic('chat',16)+'写留言','soft wide'):'')+'</div>':'')+
+ (!(o.campus&&s==='wait')&&(open(o)||o.thread?.length)?'<div class="box thread">'+top('订单留言')+(o.thread||[]).map(e=>'<p><b>'+esc(e.u==='m'?(e.name||'调解员'):names[e.u])+'</b>　'+esc(e.text)+'</p>').join('')+(open(o)?btn('message',ic('chat',16)+'写留言','soft wide'):'')+'</div>':'')+
  top('订单流水')+'<div class="box">'+events(o.id)+'</div>'
 }
 function profile(){
@@ -164,6 +223,11 @@ function cases(){
  return head('争议调解','desk')+(rows.length?rows.map(card).join(''):empty('暂无争议订单'))
 }
 function report(){
+ function reportTimeLabel(o){
+  const at=t=>new Date(t+28800000).toISOString().slice(5,19).replace('T',' ')
+  const returned=o.campus&&o.state==='back'&&!o.wr
+  return '发单 '+at(o.at)+(returned?'<br>超时退回 '+at(o.last):'')
+ }
  if(!panel)return head('管理概览','profile')+empty('暂时无法同步',btn('refresh','重新加载','link'))+(!manager()?btn('cases','争议调解','primary wide'):originalLink('打开管理台'))
  const rooms=panel.batch.filter(roomVisible)
  const sum=k=>rooms.reduce((t,r)=>t+r[k],0)
@@ -173,16 +237,16 @@ function report(){
  const ok=rooms.every(r=>r.valid&&r.held+r.paid+r.back===r.total)
  const labelGood=tag(ok?'账目相符':'需要复核',ok?'':'redtag')
  if(page==='report'&&manager()){
-  const list=rooms.flatMap(r=>r.orders.map(o=>({...o,sid:r.id}))).filter(onBoard).sort((x,y)=>y.last-x.last)
-  return above+'<div class="dispatch filters">'+[['','全部方式'],['public','全校抢单'],['direct','指定同伴']].map(([k,v])=>btn('deskMode:'+k,v,deskMode===k?'active':'')).join('')+'</div><div class="chips">'+[['','全部'],...Object.entries(status)].map(([k,v])=>btn('deskFilter:'+k,v,filterDesk===k?'chosen':'')).join('')+'</div>'+top('订单明细',btn('export','导出明细','link'))+
-  (list.length?list.map(o=>'<div class="box record"><div class="between"><b>空间 '+o.sid+' · '+sn(o)+'</b>'+tag(status[o.state])+'</div><p>'+(o.campus?'全校抢单':'指定同伴')+' · '+esc(o.cat)+' · '+fmt(o.at)+'</p>'+(o.campus?'<p>'+esc(o.pick)+' → '+esc(o.dest)+'</p>':'')+'<div class="between"><small>席位 '+esc(o.a.toUpperCase())+' → '+esc(recipient(o))+'</small><b>'+point(o.n)+' 积分</b></div></div>').join(''):empty('暂无订单'))
+  const list=rooms.flatMap(r=>r.orders.map(o=>({...o,sid:r.id,trial:!!r.group}))).filter(onBoard).sort((x,y)=>y.last-x.last)
+  return above+'<div class="dispatch filters">'+[['','全部方式'],['public','全校抢单'],['direct','指定同伴']].map(([k,v])=>btn('deskMode:'+k,v,deskMode===k?'active':'')).join('')+'</div><div class="chips">'+[['','全部'],['run','执行中'],...Object.entries(status)].map(([k,v])=>btn('deskFilter:'+k,v,filterDesk===k?'chosen':'')).join('')+'</div>'+top('订单明细',btn('export','导出明细','link'))+
+  (list.length?list.map(o=>'<div class="box record"><div class="between"><b>'+(o.trial?'体验 ':'空间 ')+o.sid+' · '+sn(o)+'</b>'+tag(status[o.state])+'</div><p>'+(o.campus?'全校抢单':'指定同伴')+' · '+esc(o.cat)+'</p><small>'+reportTimeLabel(o)+'</small>'+(o.campus?'<p>'+esc(o.pick)+' → '+esc(o.dest)+'</p>':'')+'<div class="between"><small>席位 '+esc(o.a.toUpperCase())+' → '+esc(recipient(o))+'</small><b>'+point(o.n)+' 积分</b></div></div>').join(''):empty('暂无订单'))
  }
  if(page==='finance'&&manager()){
   return above+top('积分核对',labelGood)+rooms.map(r=>'<div class="box bank">'+top('空间 '+r.id,tag(r.valid?'核对相符':'异常'))+
    '<div class="rowgrid"><b>成员</b><b>可用</b><b>冻结</b></div>'+r.wallet.map(w=>'<div class="rowgrid"><span>席位 '+esc(w.role.toUpperCase())+'</span><b>'+point(w.cash)+'</b><b>'+point(w.hold)+'</b></div>').join('')+'<p>已放款 '+point(r.paid)+' · 退回 '+point(r.back)+'</p></div>').join('')
  }
  const total=sum('volume')
- return above+'<div class="runner"><div class="between"><span>全部互助单</span>'+labelGood+'</div><h1>'+total+' <small>单</small></h1><div class="numbers">'+[['待接单',count('wait')],['执行中',count('taken')+count('sent')],['待调解',count('review')]].map(([k,n])=>'<div><small>'+k+'</small><strong>'+n+'</strong></div>').join('')+'</div></div>'+
+ return above+'<div class="runner"><div class="between"><span>我的单</span>'+labelGood+'</div><h1>'+total+' <small>单</small></h1><div class="numbers">'+[['待接单',count('wait'),'wait'],['执行中',count('taken')+count('sent'),'run'],['待调解',count('review'),'review']].map(([k,n,f])=>btn('deskJump:'+f,'<small>'+k+'</small><strong>'+n+'</strong>','tile','aria-label="'+k+' '+n+' 单，点开看"')).join('')+'</div></div>'+
  top('虚拟积分',tag('累计 '+point(sum('total'))))+
  '<div class="box breakdown">'+[['担保中','held'],['已放款','paid'],['已退回','back']].map(([n,k])=>'<div class="between"><span>'+n+'</span><b>'+point(sum(k))+'</b></div>').join('')+'</div>'+
  top('订单分布')+'<div class="box bars">'+Object.entries(status).map(([k,n])=>'<div><span>'+n+'</span><progress max="'+(total||1)+'" value="'+count(k)+'"></progress><b>'+count(k)+'</b></div>').join('')+'</div>'+

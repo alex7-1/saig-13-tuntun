@@ -1,0 +1,280 @@
+/* 第五线：我的豚豚、让豚豚找人、豚豚来问、主人偏好、豚豚日记 */
+.palPage .card h3{margin-bottom:8px}
+.palPage textarea{min-height:64px}
+.palHero{display:flex;align-items:center;gap:14px}
+.palHero p{color:#4b6478;font-size:14px;margin-top:4px}
+.palPig{width:64px;height:64px;border-radius:50%;background:#fff0f4;display:grid;place-items:center;flex:none}
+.palPersona{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.palPersona .hint{grid-column:1/-1}
+.palPick{flex-direction:column;align-items:flex-start;white-space:normal;text-align:left;border:1.5px solid #d7e3ee;border-radius:14px;padding:10px;background:#fff;min-height:44px;gap:3px}
+.palPick small{font-weight:400;font-size:12px;line-height:1.45}
+.palPick.small{align-items:center;padding:8px}
+.palPick.on{border-color:#0965db;background:#eef5ff;color:#0b4f8a}
+.palWho{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid #eef2f6}
+.palWho:first-of-type{border-top:0}
+.palWho small{white-space:normal;line-height:1.5}
+.palWho .tag{margin-left:6px}
+.palWho>.tag,.palWho>button{flex:none;align-self:center}
+.palRank{width:24px;height:24px;border-radius:50%;background:#eef5ff;color:#0965db;display:grid;place-items:center;font-size:13px;flex:none}
+.palScore{font-weight:700;color:#0965db;align-self:center}
+.palSim{background:#f1effa!important;color:#5b4b9a!important}
+.palCheck{display:flex;align-items:flex-start;gap:8px;font-weight:500;margin:10px 0;line-height:1.5}
+.palCheck input{width:20px;height:20px;flex:none;margin:1px 0 0;padding:0}
+.palChips{display:flex;flex-wrap:wrap;gap:4px 14px}
+.palChips .palCheck{margin:6px 0}
+.palTalk{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.palMsg{max-width:88%;padding:8px 11px;border-radius:14px;background:#f3f6f9;align-self:flex-start}
+.palMsg p{font-size:14px;line-height:1.55;white-space:normal;word-break:break-word}
+.palMsg small{font-size:11px;margin-bottom:2px}
+.palMsg.mine{align-self:flex-end;background:#e8f1ff}
+.palMsg.owner{align-self:center;background:#fff6e5;max-width:96%}
+.palTalkCard summary{display:flex;flex-direction:column;cursor:pointer;list-style:none}
+.palTalkCard summary::-webkit-details-marker{display:none}
+.palStatus h2{font-size:18px}
+.palStatus p{margin-top:6px;line-height:1.6}
+.palAsk p{margin-top:4px}
+.palAsk .two{margin-top:12px}
+.palDiary p{margin-top:8px;line-height:1.7;font-size:15px}
+.palDiary small{margin-top:2px}
+.palShot{width:100%;border-radius:12px;border:1px solid #e3e9ef;margin-bottom:8px}
+.palFoot{text-align:center;margin:6px 0}
+/* 派单页顶上的「让豚豚帮我找人」：整条橙色大卡（2026-12-19 本人反馈 H1219-07“不够明显”） */
+.palEntry{display:flex;width:100%;align-items:center;gap:12px;text-align:left;background:linear-gradient(135deg,#ff9a3c,#ff6326);color:#fff;border:0;border-radius:20px;padding:14px;margin:4px 0 14px;white-space:normal;box-shadow:0 8px 20px #ff632640;min-height:86px}
+.palEntry b{display:block;font-size:19px;line-height:1.3;color:#fff}
+.palEntry small{display:block;margin-top:3px;font-weight:500;font-size:13.5px;line-height:1.45;color:#fff;opacity:.95;text-wrap:balance}
+.palEntry.live{background:linear-gradient(135deg,#3b8cf0,#1c5fd0);box-shadow:0 8px 20px #1c5fd040}
+.palEntryGo{flex:none;display:inline-flex;align-items:center;gap:2px;background:#fff;color:#d9480f;font-weight:700;font-size:14.5px;border-radius:999px;padding:8px 9px 8px 13px;white-space:nowrap;animation:palNudge 2.6s ease-in-out infinite}
+.palEntryGo svg{width:15px;height:15px}
+.palEntry.live .palEntryGo{color:#1c5fd0}
+@keyframes palNudge{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.08)}90%{transform:scale(.98)}}
+@media (prefers-reduced-motion:reduce){.palEntryGo{animation:none}}
+@media (max-width:360px){.palEntry{gap:9px;padding:12px 11px}.palEntry b{font-size:17px}.palEntry small{font-size:12.5px}.palEntryGo{font-size:13.5px;padding:7px 7px 7px 11px}}
+/* 跟豚豚说一句、任务卡：语音输入（H1219-07） */
+.palSayGo{display:flex;gap:8px;margin-top:10px}
+.palSayGo button{flex:1;min-height:46px;gap:6px}
+.palCard>.bt{margin-bottom:6px}.palCard>.bt h3{margin:0}
+.palMicBtn{gap:4px;white-space:nowrap}
+.palMicLive{margin:10px 0 4px;padding:10px 12px;border-radius:14px;background:#fff4ea;border:1.5px solid #ffc999}
+.palMicLive b{display:inline-flex;align-items:center;gap:6px;color:#c2410c}
+.palMicLive[data-voice=listen] b svg{animation:palBlink 1s ease-in-out infinite}
+.palMicLive small{color:#8a5a3a}
+.palMicTrack{overflow:hidden;height:7px;border-radius:9px;background:#ffe0c7;margin:9px 0 8px}
+.palMicTrack #voiceLevel{background:linear-gradient(90deg,#ff9a3c,#ff6326)}
+@keyframes palBlink{50%{opacity:.35}}
+.palMicFail{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 4px;padding:9px 11px;border-radius:12px;background:#fff1f0;color:#a8322a}
+.palMicFail p{margin:0;font-size:14px;line-height:1.5}
+.palMicFail button{flex:none}
+.palHeard{margin:0 0 8px;padding:8px 10px;border-radius:12px;background:#eef7f1;color:#17663f;font-size:13.5px;line-height:1.5;overflow-wrap:anywhere}
+#palBell{position:fixed;left:12px;right:12px;bottom:calc(var(--bar,64px) + 14px + env(safe-area-inset-bottom,0px));z-index:30;max-width:560px;margin:auto;display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #ffcf9c;border-radius:16px;padding:10px 12px;box-shadow:0 8px 24px #0b2b4a26;text-align:left;white-space:normal}
+#palBell small{font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.palDot{width:10px;height:10px;border-radius:50%;background:#ff7a1a;flex:none}
+.palGo{color:#e5600b;font-weight:700;flex:none}
+@media (max-width:360px){.palPersona{grid-template-columns:1fr}.palPick{flex-direction:row;align-items:center;gap:8px}}
+.palBellOn .wrapbox{padding-bottom:calc(var(--bar,64px) + 110px)}
+.palTalkCard details{margin-top:8px}.palTalkCard summary{padding:6px 0;color:#0965db}
+/* 食堂菜单 */
+.palMenu .palChips{gap:6px;margin:4px 0 8px}
+.palMenu .palChips button{border:1px solid #d6dde5;background:#fff;border-radius:999px;padding:5px 12px;font-size:14px;min-height:32px}
+.palMenu .palChips button.on{background:#ffe3ea;border-color:#ff9fb6;color:#a33c58;font-weight:600}
+.palDish{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #eef2f6}
+.palDish small{display:block;white-space:normal;line-height:1.5}
+.palDish .tag{margin-left:6px}
+.palDish>button{flex:none}
+.palAll summary{cursor:pointer;padding:8px 0;font-weight:600}
+.palAll h4{margin:10px 0 2px;font-size:15px}
+.palAll h4 small{font-weight:400;color:#6b7785}
+/* 豚豚群聊：左边我家豚豚，右边对方豚豚，主人的话在中间 */
+.palChat{gap:10px;max-height:62vh;overflow-y:auto;overflow-x:hidden;padding:4px 2px 6px;overscroll-behavior:contain}
+.palLine{display:flex;align-items:flex-end;gap:6px;min-width:0}
+.palLine.them{flex-direction:row-reverse}
+.palLine .palFace{flex:0 0 auto;filter:drop-shadow(0 1px 1px rgba(0,0,0,.12))}
+.palSay{min-width:0;max-width:calc(100% - 48px);padding:7px 10px;border-radius:14px;background:#f3f6f9}
+.palLine.me .palSay{border-bottom-left-radius:4px;background:#eef4ff}
+.palLine.them .palSay{border-bottom-right-radius:4px;background:#fff4ec}
+.palSay small{display:block;font-size:11px;color:#6b7580;margin-bottom:2px;overflow-wrap:anywhere}
+.palSay p{font-size:14px;line-height:1.5;margin:0;overflow-wrap:anywhere;word-break:break-word}
+.palLine.owner{justify-content:center}
+.palLine.owner span{font-size:12px;color:#7a5b16;background:#fff6e5;border-radius:10px;padding:4px 10px;max-width:94%;text-align:center;overflow-wrap:anywhere}
+.palPrice{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin-top:4px;padding:2px 8px;border-radius:999px;background:#fff;border:1px dashed #f0a35e;font-size:12px}
+.palPrice s{color:#98a2ad}
+.palPrice b{color:#d4540c}
+.palPrice.deal{border-style:solid;border-color:#3fae6a}.palPrice.deal b{color:#1f8a4c}
+.palHide{display:none}
+.palTyping .palSay p,.palThinking .palSay p{color:#8a96a3}
+.palTyping i,.palThinking i{font-style:normal;animation:palDot 1s infinite}
+.palTyping i:nth-child(2),.palThinking i:nth-child(2){animation-delay:.2s}.palTyping i:nth-child(3),.palThinking i:nth-child(3){animation-delay:.4s}
+@keyframes palDot{0%,100%{opacity:.2}50%{opacity:1}}
+.palPop{animation:palIn .28s ease-out}
+@keyframes palIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.palPop[data-mood=happy] .palFace{animation:palHop .6s ease-out 2}
+.palPop[data-mood=sad] .palFace{animation:palDroop 1.2s ease-in-out}
+.palPop[data-mood=wink] .palFace{animation:palTilt .5s ease-in-out 2}
+@keyframes palHop{0%,100%{transform:none}40%{transform:translateY(-9px)}70%{transform:translateY(0) scaleY(.9)}}
+@keyframes palDroop{0%{transform:none}50%{transform:translateY(3px) rotate(-6deg)}100%{transform:none}}
+@keyframes palTilt{0%,100%{transform:none}50%{transform:rotate(12deg)}}
+.palPeek{margin:6px 0 8px}.palPeek summary{padding:4px 0;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.palPop,.palPop .palFace,.palTyping i{animation:none!important}}
+@media (max-width:340px){.palLine .palFace{width:30px;height:30px}.palSay{max-width:calc(100% - 38px);padding:6px 8px}.palSay p{font-size:13px}}
+.palPrice i{font-style:normal;color:#1f8a4c;font-weight:600}
+/* 派单人状态卡：贴在按钮上方，滑动时粘在底栏上面 */
+.palWait{position:sticky;bottom:calc(var(--bar,64px) + 8px + env(safe-area-inset-bottom,0px));z-index:5;border:1.5px solid #ffcf9c;box-shadow:0 6px 18px #0b2b4a1f}
+.palWait p{margin:0 0 4px;font-size:14px;line-height:1.5}
+.palWait .sub{font-size:12px;margin:0}
+.palWait .palFold{float:right;margin:-4px -4px 0 8px}
+.palWait.mini{display:flex;align-items:center;gap:8px;padding:10px 14px}
+.palWait.mini p{flex:1;margin:0;font-size:13.5px}
+.palYes{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0;flex-wrap:wrap}
+.palYes span{font-size:13px;min-width:0;overflow-wrap:anywhere}
+/* 对方豚豚跟它自己主人说的话：灰色、小一号 */
+.palLine.aside .palSay{background:#f2f3f5}
+.palLine.aside .palSay p{font-size:12.5px;color:#7a838c}
+.palLine.aside .palFace{opacity:.6;width:28px;height:28px}
+/* ---- 一次几单、豚豚圆桌（2026-12-18 用户：“画面要做得很壮观”） ---- */
+.palDot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:1px;flex:none}
+.palHello,.palAdvice,.palGrow{display:flex;gap:10px;align-items:flex-start}
+.palHello p,.palAdvice p{margin:0;font-size:14px;line-height:1.55}
+.palHello{background:linear-gradient(135deg,#fff8ef,#fff);border:1.5px solid #ffd9ad}
+.palAdvice{background:linear-gradient(135deg,#f3f7ff,#fff);border:1.5px solid #bcd3ff}
+.palAdvice small{display:block;color:#6b7580;margin-bottom:2px}
+.palAdvice .two{margin-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:8px}
+.palAdvice .grow,.palAdvice .two>button{min-width:0}
+.palAdvice .two>button{width:100%;height:auto;white-space:normal;overflow-wrap:anywhere;line-height:1.45;min-height:44px;padding:8px}
+.palGrow b{display:block;font-size:15px}.palGrow small{color:#6b7580}
+.palBadges{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.palBadges span{font-size:11px;padding:2px 7px;border-radius:999px;background:#eef1f4;color:#98a2ad}
+.palBadges span.on{background:#fff1d6;color:#b26a00;font-weight:600}
+.palMode{display:inline-flex;background:#eef1f4;border-radius:999px;padding:2px}
+.palMode button{border:0;background:none;padding:4px 12px;border-radius:999px;font-size:13px;color:#56616c;min-height:0}
+.palMode button.on{background:#fff;color:#0b2b4a;font-weight:600;box-shadow:0 1px 3px #0b2b4a22}
+.palLegend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#56616c;margin:6px 0 2px}
+.palHideBox{display:none}
+.palTicker{overflow:hidden;white-space:nowrap;border-radius:10px;background:#0b2b4a;color:#fff;font-size:12px;padding:5px 0;margin:6px 0 4px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.palTicker>div{display:inline-block;animation:palRoll 26s linear infinite}
+.palTicker span{margin:0 18px}
+@keyframes palRoll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.palRing{position:relative;width:100%;max-width:min(420px,calc((100dvh - 330px) / 1.08));aspect-ratio:1/1.08;margin:0 auto;background:radial-gradient(circle at 50% 50%,#fff7ec 0 18%,#f6f9ff 19% 64%,#fff 65%);border-radius:24px}
+.palRing>svg{position:absolute;inset:0;width:100%;height:100%}
+.palRing line{stroke-width:.55;opacity:.35;stroke-linecap:round}
+.palRing line.on{stroke-width:1.3;opacity:1;stroke-dasharray:2.2 1.6;animation:palFlow .7s linear infinite}
+.palRing line.on.in{animation-direction:reverse}
+.palRing line.off{opacity:.12;stroke-dasharray:1 1.5}
+@keyframes palFlow{to{stroke-dashoffset:-3.8}}
+.palSeat{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;width:76px;text-align:center;z-index:2}
+.palSeat small{font-size:11px;color:#3c4650;max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.palSeat.me{width:96px;z-index:3}
+.palSeat.me small{font-weight:700;color:#0b2b4a}
+.palSeat .palFace{transition:transform .3s}
+.palSeat.b-yes .palFace,.palSeat.b-deal .palFace{animation:palHop .7s ease-out 2}
+.palSeat.b-no{opacity:.55;filter:grayscale(.6)}
+.palBadge{font-style:normal;font-size:10.5px;line-height:1;padding:3px 6px;border-radius:999px;margin-top:-4px;background:#eef1f4;color:#56616c;font-weight:600;white-space:nowrap}
+.b-think .palBadge{background:#eef4ff;color:#2f6fd6}.b-haggle .palBadge{background:#fff1e6;color:#d4540c}
+.b-deal .palBadge,.b-yes .palBadge{background:#e6f7ec;color:#1f8a4c}.b-no .palBadge{background:#f2f3f5;color:#98a2ad}
+.b-mix .palBadge{background:#f4ecff;color:#7a3fd1}
+.palChips{display:flex;gap:2px;flex-wrap:wrap;justify-content:center;margin-top:1px}
+.palChip{font-size:10.5px;line-height:1.2;padding:1px 5px;border-radius:999px;background:#fff;border:1.2px solid;white-space:nowrap}
+.palChip s{color:#98a2ad;margin-right:4px}.palChip b{color:#d4540c}
+.palChip.fly{animation:palFly .9s cubic-bezier(.2,1.6,.4,1)}
+@keyframes palFly{0%{transform:translateY(-14px) scale(1.5);opacity:0}60%{opacity:1}100%{transform:none}}
+.palPuff{position:absolute;bottom:calc(100% - 4px);left:50%;transform:translateX(-50%);background:#fff;border:1px solid #dfe5ec;border-radius:10px;padding:3px 7px;font-size:11px;line-height:1.3;white-space:nowrap;color:#56616c;box-shadow:0 3px 10px #0b2b4a1c;z-index:4;animation:palIn .25s ease-out}
+.palPuff.say{color:#1d2833;max-width:120px;overflow:hidden;text-overflow:ellipsis}
+.palPuff i{font-style:normal;animation:palDot 1s infinite}.palPuff i:nth-child(2){animation-delay:.2s}.palPuff i:nth-child(3){animation-delay:.4s}
+.palNow{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;margin-top:8px;padding:8px 10px;border-radius:12px;background:#f7f9fb}
+.palNow p{flex:1;min-width:0;margin:0;font-size:13.5px;line-height:1.5;overflow-wrap:anywhere}
+.palNow p small{display:block;font-size:11px;color:#6b7580}
+.palNow .palPrice{margin-left:38px}
+.palQueue .palYes span{font-size:13px}
+@media (max-width:340px){.palSeat{width:64px}.palSeat small{max-width:64px;font-size:10px}.palSeat .palFace{width:32px;height:32px}.palSeat.me .palFace{width:50px;height:50px}.palPuff.say{max-width:96px}.palChip{font-size:10px;padding:1px 4px}}
+/* 看圆桌或群聊时，浮动豚豚贴到原来那一边，仍可点开对话。 */
+body:is(.palTableOn,:has(.palChats:not(.palHideBox))) .ttBuddy:not(.dragging){transform:translateX(34px) scale(.72);opacity:.85;transition:transform .25s ease,opacity .25s ease}
+body:is(.palTableOn,:has(.palChats:not(.palHideBox))) .ttBuddy[data-side="l"]:not(.dragging){transform:translateX(-34px) scale(.72)}
+@media (prefers-reduced-motion:reduce){.palTicker>div,.palRing line.on,.palChip.fly,.palSeat .palFace{animation:none!important}}
+/* ---- 2026-12-18 商量画面改版（照 11 号三席界面）：大卡、进度条、动作标签、彩色同学卡、起名选性格 ---- */
+.palBar{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 12px;margin-bottom:10px;border:1px solid #cae8d8;border-radius:16px;background:#f2faf5;color:#153d37}
+.palBar b{display:block;font-size:15px}.palBar small{display:block;font-size:12px;color:#59746c;font-weight:400}
+.palBar .palGo{flex:none;color:#087564;font-weight:600;font-size:13px}
+.palBig{position:relative;overflow:hidden;border:1px solid #cae8d8;border-radius:22px;background:linear-gradient(107deg,#ddf4e8 2%,#e3f5e8 54%,#f1f7d9 100%);color:#153d37}
+.palBig h2{font-size:24px;line-height:1.25;margin:4px 0 6px;letter-spacing:.5px}
+.palEyebrow{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#0a7763}
+.palLive{width:8px;height:8px;border-radius:50%;background:#1aa37f;box-shadow:0 0 0 4px #1aa37f22;animation:palPulse 1.6s infinite}
+@keyframes palPulse{50%{box-shadow:0 0 0 7px #1aa37f10}}
+.palExplain{font-size:14.5px;line-height:1.65;color:#2d5a4f;margin:0 0 10px}
+.palOrder{border-top:1px dashed #b9dcc9;padding-top:10px;margin-top:10px}
+.palOrder>p{margin:0;font-size:14px;line-height:1.5}.palOrder>p b{color:var(--c)}
+.palOrder small{display:block;color:#59746c;font-size:12.5px}
+.palOrder s{color:#98a2ad}
+.palSteps{display:flex;gap:4px;margin-top:8px}
+.palSteps span{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;color:#7a9389;white-space:nowrap}
+.palSteps i{display:block;width:100%;height:4px;border-radius:2px;background:#c9e0d4}
+.palSteps .past{color:var(--c)}.palSteps .past i{background:var(--c)}
+.palSteps .now{color:var(--c);font-weight:700}.palSteps .now i{background:linear-gradient(90deg,var(--c) 50%,#c9e0d4 50%)}
+.palBid{display:flex;align-items:flex-start;gap:8px;margin-top:8px;padding:8px 10px;border-radius:12px;background:#ffffffb8}
+.palBid .grow{display:flex;flex-wrap:wrap;gap:6px}
+.palBidItem{font-size:12.5px;padding:2px 8px;border-radius:999px;background:#f3f6f4;color:#3d5a52}
+.palBidItem b{color:#d4540c}.palBidItem.s-no{opacity:.55}.palBidItem.s-no b{color:#7a838c}.palBidItem.s-yes{background:#e3f6ec}.palBidItem.s-yes b{color:#0a7763}
+.palAct{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:6px;font-size:12px;font-weight:700;line-height:1.6;vertical-align:1px;white-space:nowrap;background:#eef2f6;color:#4b6478}
+.palAct.a-up{background:#fff0e6;color:#c2490c}.palAct.a-down{background:#e8f1ff;color:#1d5fc4}.palAct.a-mix{background:#f3ebff;color:#6f3fc8}
+.palAct.a-no{background:#f2f3f5;color:#6b7580}.palAct.a-yes{background:#e3f6ec;color:#0a7763}.palAct.a-late{background:#fff7d6;color:#8a6400}
+.palAct.a-idea{background:#fff3c4;color:#8a5a00}.palAct.a-bid{background:#ffe7ef;color:#c0275d}.palAct.a-ask{background:#e6f6f3;color:#087564}
+.palLine .palSay small b{color:#2c3e50;font-weight:600}
+.palStatus{border-left:4px solid var(--c)}
+.palMates{display:grid;gap:8px;margin-top:10px}
+.palMate{align-items:center;gap:10px;padding:10px;border:0;border-left:4px solid hsl(var(--h),70%,68%);border-radius:14px;background:hsl(var(--h),85%,97%)}
+.palMate+.palMate{border-top:0}
+.palMateTop{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.palMate .palPrice{margin-right:6px}.palPrice.plain{border-style:solid;border-color:#e3e8ee}.palPrice.plain b{color:#3d4b57}
+.palState{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:#eef2f6;color:#4b6478}
+.palState.s-yes{background:#0a7763;color:#fff}.palState.s-up{background:#fff0e6;color:#c2490c}.palState.s-late{background:#fff7d6;color:#8a6400}
+.palState.s-no,.palState.s-end{background:#f2f3f5;color:#7a838c}.palState.s-think{background:#e8f1ff;color:#1d5fc4}
+.palMate.m-no,.palMate.m-end{opacity:.72}
+.palSetup h2{font-size:19px;margin:0}
+.palSetupHead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.palSetup label{display:block;margin-top:10px}
+.palSetup textarea{width:100%}
+.palPersona.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.palSetup .palPersona{margin-top:6px}
+.palSample{display:flex;align-items:center;gap:8px;margin:10px 0 2px;padding:8px 10px;border-radius:12px;background:#f2faf5;font-size:13.5px;color:#2d5a4f}
+.palSample p{margin:0}
+@media (max-width:360px){.palBig h2{font-size:21px}.palSteps span{font-size:10.5px}.palPersona.four{grid-template-columns:1fr}.palExplain{font-size:13.5px}}
+.palOrders{border-top:1px dashed #b9dcc9;margin-top:8px;padding-top:4px}
+.palOrder.slim{border:0;margin-top:6px;padding-top:0}
+.palOrder.slim>p{display:flex;align-items:baseline;gap:8px}.palOrder.slim>p small{display:inline}
+.palSteps.bare{margin-top:4px}.palSteps.bare span{gap:0}
+.palOrder.slim .palBid{margin-top:4px;padding:4px 8px}
+.palSteps.names{margin-top:4px}.palSteps.names span{color:#7a9389;font-size:11px}
+.palBigTop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.palPill{margin-left:auto;display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:2px 8px 2px 3px;border:1px solid #b9dcc9;border-radius:999px;background:#ffffffc8;font-size:12px;color:#153d37;min-height:30px}
+.palPill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.palPill b{color:#087564}
+.palPick b{white-space:nowrap;flex:none}
+.palHero>.card,.palHero>.palBar{flex:1;min-width:0;margin-bottom:0}
+/* D-029：约时间、约地点、换一样、找替补、照旧的标签；约的时间地点、加分理由写在句子下面 */
+.palAct.a-time{background:#e8f1ff;color:#1d5fc4}.palAct.a-place{background:#e6f6f3;color:#087564}.palAct.a-swap{background:#fff3c4;color:#8a5a00}
+.palAct.a-sub{background:#ffe7ef;color:#c0275d}.palAct.a-habit{background:#f3ebff;color:#6f3fc8}
+.palPlan{display:inline-flex;flex-wrap:wrap;gap:4px;margin:4px 0 0 6px;padding:2px 8px;border-radius:999px;background:#f1f7ff;color:#2b4c6f;font-size:12px}
+.palPlan b{color:#1d5fc4}.palPlan.why{background:#fff4ea;color:#9e4107}.palPlan s{color:#98a2ad}
+.palWhyTxt{font-style:normal;color:#9e4107}
+.palRow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
+.palHabit small{display:block;margin-top:2px;color:#6b7580;font-size:12.5px;overflow-wrap:anywhere}
+.palSwapBar{padding:8px 10px;border-radius:12px;background:#fff8ef;margin:8px 0}
+/* 换一样之后订单卡片、详情标题下那一行（D-029） */
+.palSwapped{display:table;margin:3px 0 2px;padding:1px 8px;border-radius:999px;background:#e6f6ee;color:#13794a;font-size:12.5px;font-weight:600;line-height:1.6;overflow-wrap:anywhere}
+.palSwapBar .sub{flex:1 1 100%;margin:0;font-size:13px}
+.palSwapAsk{margin:8px 0;padding:10px;border-radius:12px;background:#e6f6f3}
+.palSwapAsk p{margin:0 0 8px;font-size:14px;line-height:1.55}
+.palPromised{border:1.5px solid #bfe6d6}
+.palEntryFace{flex:none;width:60px;height:60px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px #00000018}.palEntryFace .ttMascot{--tt-size:52px}
+@media (max-width:360px){.palEntryFace{width:50px;height:50px}.palEntryFace .ttMascot{--tt-size:44px}}
+/* 我派过的单：左边点开看单，右边一键派送（2026-12-19 用户反馈 H1219-05） */
+.palSent .bt{margin-bottom:2px}
+.palSentRow{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid #eef2f6}
+.palSentInfo{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:none;border:0;padding:0;color:inherit}
+.palSentInfo b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.palSentInfo small{display:block;color:#6b7580;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
+.palSentGo{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.palSentGo .btn{white-space:nowrap}
+.palSentGo .link{padding:0;min-height:0;font-size:12.5px}
+/* 先选人（D-039）：还没回话的同学也能「选这位」；选中的一行、对方的来问卡标出“已选你” */
+.palWaitRow{padding:6px 8px;border-radius:12px;background:#f5f8fb}
+.palWaitRow.on{background:#e9f7ef;outline:1.5px solid #2f9e62}
+.palWaitRow .btn{white-space:nowrap}
+.palChosen{outline:2px solid #2f9e62}
+.palChosenTip{margin:6px 0 2px;padding:6px 10px;border-radius:10px;background:#e9f7ef;color:#1d6b41;font-weight:700;font-size:13.5px}

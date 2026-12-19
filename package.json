@@ -1,11 +1,16 @@
 {
-  "name":"tt13-campus",
-  "version":"1.0.0",
-  "private":true,
-  "scripts":{
-    "build":"node build.cjs",
-    "test":"node tests/test.cjs && node tests/hall-test.cjs",
-    "start":"node server/local.cjs"
+  "name": "tt13-campus",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "start": "node build.cjs && node local.cjs",
+    "test": "node build.cjs && node tests/run.cjs"
   },
-  "dependencies":{"web-push":"4.0.0"}
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "web-push": "4.0.0"
+  }
 }

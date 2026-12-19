@@ -1,0 +1,77 @@
+.kit button.talkEntry,.hallChoice>a.talkEntry{
+ grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:48px;
+ border:0;border-radius:16px;background:linear-gradient(116deg,#125bd7,#0079d4);box-shadow:0 6px 16px #17479a28;
+ margin:8px 0 12px;color:white;font-size:17px;font-weight:750;letter-spacing:.04em
+}
+.hallChoice>a.talkEntry{margin:0}
+.kit .talkDock{margin:8px 0 12px;text-align:center}
+.kit .talkActions{display:flex;align-items:stretch;border-radius:16px;background:linear-gradient(116deg,#125bd7,#0079d4);box-shadow:0 5px 12px #17479a21}
+.kit .talkActions button.talkEntry{flex:1;min-width:0;gap:7px;background:none;box-shadow:none;margin:0;color:#fff}
+.kit .talkActions button.talkSettings{flex:none;padding:0 12px;background:none;display:flex;gap:4px;align-items:center;justify-content:center;color:white;font-size:14px;font-weight:680;border-radius:14px}
+.kit .talkSettings:before{content:"";width:1px;height:20px;background:currentColor;opacity:.32;margin-right:9px}
+.kit .talkDock small[data-talk-use],.coop .entry small[data-talk-use]{display:block;font-size:12px;line-height:1.45;color:#445d7c;white-space:normal;margin-top:6px}
+.kit .ttHero .talkDock{margin:0 0 10px}
+.kit .ttHero .talkActions{background:white}
+.kit .ttHero .talkActions button{color:#0756c8}
+.kit .ttHero .talkDock small[data-talk-use]{color:white;text-shadow:0 1px 3px #1656a4}
+.kit .talkActions button:focus-visible{outline:2px solid #ffb443;outline-offset:2px}
+.coop .talkCoop{display:flex;gap:10px;align-items:center}
+.coop .talkCoop button.coopart{border:0;padding:0;display:grid}
+.coop .talkCoop .entry{flex:1;min-width:0;gap:5px;align-items:center}
+@media(max-width:355px){.kit .talkActions button.talkSettings{font-size:13px;padding:0 8px}.kit .talkActions button.talkEntry{font-size:16px;gap:5px}.kit .talkActions .talkEntry span{display:none}.coop .talkCoop button.coopart{width:49px;height:53px}.coop .talkCoop .entry strong{font-size:16px}}
+#ttTalk button.talkChange{background:none;color:#0d579a;font-weight:600;min-height:44px;margin-top:6px}
+#ttTalk .talkOption b span{font-size:12px;margin-left:auto}
+.kit .ttHero .talkEntry span i{background:#1680e5}
+.kit .talkEntry span{display:flex;align-items:center;gap:3px;height:22px}
+.kit .talkEntry span i{background:#c6f9ff;width:3px;height:6px;border-radius:6px}
+.kit .talkEntry i:nth-child(even){height:13px}.kit .talkEntry i:nth-child(3){height:20px}
+#ttTalk{
+ box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(382px,calc(100vw - 24px));max-width:none;
+ max-height:94vh;max-height:94dvh;overflow-y:auto;overscroll-behavior:contain;padding:18px 20px;border:0;border-radius:26px;
+ background:radial-gradient(ellipse at 50% 8%,#d6f2ff 0%,#f2f9ff 42%,#fff 76%);
+ color:#132f50;text-align:center;box-shadow:0 20px 80px #00235438;--tt-size:104px
+}
+#ttTalk::backdrop{background:#09204699;backdrop-filter:blur(4px)}
+#ttTalk button{font:inherit;cursor:pointer;line-height:1.4;border:none}
+#ttTalk .talkHeader{display:flex;align-items:center;justify-content:space-between;font-size:17px}
+#ttTalk .talkHeader button{background:#ffffffdb;color:#1659aa;font-size:14px;padding:9px 14px;border-radius:20px;font-weight:650}
+#ttTalk .talkHello{display:flex;align-items:center;justify-content:center;gap:12px;font-size:21px;margin:4px 0 12px}
+#ttTalk .talkOption{display:block;text-align:left;width:100%;color:#134874;background:#fff;padding:13px 16px;margin:10px 0;border-radius:17px;border:1px solid #cce2f8}
+#ttTalk .talkOption b{display:flex;align-items:center;gap:7px;font-size:18px}
+#ttTalk .talkOption small{display:block;color:inherit;white-space:normal;overflow-wrap:anywhere;font-size:14px;margin-top:5px;line-height:1.55}
+#ttTalk .talkOption[aria-pressed=true]{background:linear-gradient(118deg,#1155c6,#036ec3);color:white;border-color:transparent;box-shadow:0 5px 14px #0055ae22}
+#ttTalk .talkPrivacy,#ttTalk .talkMode{font-size:13px;line-height:1.5;color:#526c85;margin:13px 2px 0}
+#ttTalk .talkPrivacy{text-align:left}
+#ttTalk .talkStatus{font-size:17px;font-weight:700;color:#095cba;margin:7px 0}
+#ttTalk .talkBar{width:110px;background:#cde8ff;border-radius:10px;height:5px;margin:0 auto 16px;overflow:hidden}
+#ttTalk .talkBar i{display:block;height:100%;background:#1677ec;transform:scaleX(.12);transition:transform .08s}
+#ttTalk[data-phase=speak] .talkBar i{animation:ttSpeak .58s ease-in-out alternate infinite}
+#ttTalk[data-phase=listen] .talkStatus{color:#00755c}
+#ttTalk[data-phase=listen] .talkBar i{background:#00ab83}
+#ttTalk .talkWords{background:white;border:1px solid #deebf9;border-radius:18px;font-size:18px;font-weight:630;line-height:1.65;text-align:left;word-break:break-word;padding:14px 16px;box-shadow:0 5px 16px #1855930c}
+#ttTalk .talkMe,#ttTalk .talkLast{font-size:14px;text-align:left;line-height:1.5;color:#425e78;margin:10px 6px;overflow-wrap:anywhere}
+#ttTalk .talkHelp{margin:15px auto;font-size:15px;font-weight:600;color:#155ca7}
+#ttTalk .talkEnd{width:100%;border-radius:16px;background:#ce3542;color:#fff;font-weight:750;font-size:17px;min-height:48px}
+#ttTalk .talkError{color:#a62e16;font-weight:650}
+@keyframes ttSpeak{from{transform:scaleX(.28)}to{transform:scaleX(.98)}}
+@media(max-height:650px),(max-width:350px){#ttTalk{padding:12px 14px;--tt-size:72px}#ttTalk .talkWords{font-size:16px;padding:10px}#ttTalk .talkHelp{margin:9px 0}}
+@media(prefers-reduced-motion:reduce){#ttTalk[data-phase=speak] .talkBar i{animation:none;transform:scaleX(1)}}
+/* 对话时停在底部，不盖住页面；页面上的按钮照常能点，点了先停朗读。 */
+#ttTalk.talkDocked{inset:auto 0 calc(var(--bar,0px) + 8px) 0;z-index:7;max-height:calc(100vh - var(--bar,0px) - 150px);max-height:calc(100dvh - var(--bar,0px) - 150px);box-shadow:0 -6px 40px #00235433;--tt-size:52px;padding:10px 16px}
+#ttTalk.talkDocked .talkStatus{margin:2px 0}#ttTalk.talkDocked .talkBar{margin-bottom:8px}#ttTalk.talkDocked .talkMe{margin:6px 4px}#ttTalk.talkDocked .talkMode{margin-top:6px}
+#ttTalk.talkDocked .talkWords{font-size:16px;padding:10px 12px}
+#ttTalk.talkDocked .talkHelp{margin:8px 0}
+/* “开口打断”开关：开着是蓝底，关了是灰色。 */
+#ttTalk .talkHeader span{display:flex;gap:6px}
+#ttTalk .talkHeader button[value=barge][aria-pressed=true]{background:#1659aa;color:#fff}
+#ttTalk .talkHeader button[value=barge][aria-pressed=false]{background:#e6edf5;color:#5a6b7d}
+/* 对话框里也能打字；读回条款时出「一键派单」（和说确认词一样，核对后才提交）。 */
+#ttTalk .talkGo{display:block;width:100%;margin:10px 0 2px;border-radius:16px;background:linear-gradient(116deg,#f27a00,#ff5a1f);color:#fff;font-weight:800;font-size:18px;min-height:50px;box-shadow:0 6px 16px #ff6a0033;letter-spacing:.04em}
+#ttTalk .talkGo[hidden]{display:none}
+#ttTalk .talkType{display:flex;gap:6px;margin:8px 0 0}
+#ttTalk .talkType input{flex:1;min-width:0;box-sizing:border-box;font:inherit;font-size:16px;padding:9px 12px;border:1px solid #c4dcf5;border-radius:14px;background:#fff;color:#132f50}
+#ttTalk .talkType input:focus{outline:2px solid #1677ec;outline-offset:0;border-color:transparent}
+#ttTalk .talkType button{flex:none;padding:0 15px;border-radius:14px;background:#1659aa;color:#fff;font-weight:700;font-size:15px;min-height:42px}
+#ttTalk .talkType button:disabled{opacity:.45;cursor:default}
+#ttTalk.talkDocked .talkType{margin-top:6px}
+@media(max-height:650px){#ttTalk.talkDocked .talkStatus{font-size:16px;margin:0}#ttTalk.talkDocked .talkBar{margin-bottom:5px}#ttTalk.talkDocked .talkWords{padding:8px 10px}#ttTalk.talkDocked .talkMe{margin:4px}#ttTalk.talkDocked .talkType{margin-top:4px}#ttTalk.talkDocked .talkType button,#ttTalk.talkDocked .talkType input{min-height:40px;padding-top:7px;padding-bottom:7px}#ttTalk.talkDocked .talkHelp{margin:5px 0;font-size:14px}#ttTalk.talkDocked .talkEnd{min-height:42px}#ttTalk.talkDocked .talkGo{min-height:46px;margin-top:8px}}

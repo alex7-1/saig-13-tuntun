@@ -14,7 +14,7 @@ const field=(k,label,val='',hint='',attrs='')=>'<label><span>'+label+'</span><in
 const select=(k,name,items,v)=>'<label><span>'+name+'</span><select name="'+k+'" id="f-'+k+'">'+items.map(([x,s])=>'<option value="'+esc(x)+'" '+(String(v)===String(x)?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select></label>'
 const sites=Hub.sites.map(p=>[p.name,p.name])
 const point=n=>String(Number(n||0)/100)
-const status={wait:'待接单',taken:'配送中',sent:'待确认',paid:'已完成',review:'调解中',back:'已退回'}
+const status={wait:'待接单',taken:'进行中',sent:'待确认',paid:'已完成',review:'调解中',back:'已退回'}
 const sn=o=>'TT'+String(o.id).padStart(4,'0')
 const open=o=>!['paid','back'].includes(o.state)
 const fmt=t=>new Date(t+28800000).toISOString().slice(5,16).replace('T',' ')
@@ -25,7 +25,7 @@ const desired=location.hash.slice(1)
 let account=null,space=0,me='',names={},data=null,sig='',online=true,clockOffset=0,mode=desired==='take'?'take':'send',page='start',sel=0,filter='all',filterDesk='',sort='time',prevPage='',draft=null,question='',response='',text='',peer='',panel=null,team={},currentPoint='',until=0,loginCreate=false,quiet=false,busy=false,reading=false,modal='',lastTouch=0,stamp=0,record=null,voiceBusy=false,maySpeak=false,tipTimer,pointSeq=0,adminRoom=0,justSent=false,authorization=null
 let reportTime=0,where='',loadedFor='',taskRequest=null
 let offers=[],deskMode='',feedFilter='all'
-const onBoard=o=>(!filterDesk||o.state===filterDesk)&&(!deskMode||deskMode===(o.campus?'public':'direct'))
+const onBoard=o=>(!filterDesk||(filterDesk==='run'?o.state==='taken'||o.state==='sent':o.state===filterDesk))&&(!deskMode||deskMode===(o.campus?'public':'direct'))
 const hasOffers=()=>offers.some(o=>o.due>now())
 const manager=()=>!!account?.operator
 const staff=()=>manager()||me==='m'
@@ -52,16 +52,17 @@ function popConfirm(type,title,content,yes,desc){
  pop(type,title,content+'<div class="buttons">'+btn('close','返回','soft')+btn(yes,desc,'primary')+'</div>')
 }
 function forget(){
- resetPhone()
+ resetPhone();clearArrivals()
  circle=null;circleSeq++;circleKey=''
  offers=[];deskMode='';filterDesk='';feedFilter='all'
  stamp++;pointSeq++;closeSheet();stopMic(false)
  account=null;space=0;me='';names={};data=null;sig='';draft=null;text='';question='';response='';panel=null;team={};peer='';currentPoint='';until=0;adminRoom=0;loadedFor='';taskRequest=null;lastTouch=0;busy=false;voiceBusy=false
 }
+window.__ttPeople=()=>account&&space&&['a','b','c','d'].includes(me)?{key:'space-'+space+'-'+me,load:async look=>{const x=await request('ttlooks',{sid:space,look});return x?.scope?{...x,peers:{...window.__ttSeats?.(x.scope),...x.peers}}:x}}:null
 async function request(op,obj={},extra=false){
  const url=extra?original+'mobile/data':original+'api'
  let r
- try{r=await fetch(url,{method:'POST',credentials:'same-origin',redirect:'error',cache:'no-store',headers:{'Content-Type':'application/json','X-TT13':'1',...liveHeaders()},body:JSON.stringify({op,...obj}),signal:AbortSignal.timeout(op==='extract'?11200:9000)})}
+ try{r=await fetch(url,{method:'POST',credentials:'same-origin',redirect:'error',cache:'no-store',headers:{'Content-Type':'application/json','X-TT13':'1',...liveHeaders()},body:JSON.stringify({op,...obj}),signal:AbortSignal.timeout(op==='extract'?50000:9000)})}
  catch{throw Error('连接中断，请先刷新查看订单再重试。')}
  if(r.status===401){
   if(op==='who')return {out:true}
@@ -88,13 +89,14 @@ async function board(){
 }
 function takeMarket(x,alert=false){
  if(!x||x.sid!==space||me!==x.role)return false
- const next=x.offers||[],fresh=next.find(o=>!offers.some(v=>v.id===o.id))
- const changed=JSON.stringify([team,currentPoint,offers,until,gps.until,mapped])!==JSON.stringify([x.team,x.own,next,x.until,x.gps?.until||0,!!x.mapped])
+ const next=x.offers||[]
+ const changed=JSON.stringify([team,currentPoint,offers,until,gps.until,gps.area,mapped])!==JSON.stringify([x.team,x.own,next,x.until,x.gps?.until||0,x.gps?.area,!!x.mapped])
  gps=x.gps||{until:0};mapped=!!x.mapped
  offers=next;team=x.team;currentPoint=x.own;until=x.until;loadedFor=x.pick
  if(alert&&authorization?.q.type==='grab'&&!offers.some(o=>o.id===authorization.q.id)){
   closeSheet();notify('已被抢走或已过期。')
- }else if(alert&&fresh&&!modal&&mode==='take')notify((fresh.nearUntil>now()?'附近有新单':'全校有新单')+' · '+fresh.cat+' '+point(fresh.n)+' 积分')
+ }
+ queueMicrotask(checkArrivals)
  return changed
 }
 async function availability(place){

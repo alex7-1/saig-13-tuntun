@@ -1,0 +1,8 @@
+/* 浮动豚豚：原图、眨眼和轻跳沿用 tunya-art.css；这里只管位置、拖动和对话时藏起。 */
+.ttBuddy{position:fixed;left:auto;top:auto;right:8px;bottom:calc(var(--bar,64px) + 16px);z-index:20;width:64px;height:64px;padding:0;margin:0;border:0;border-radius:50%;background:none;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;transition:left .22s ease,top .22s ease;--tt-size:64px}
+.ttBuddy .ttMascot{width:64px;pointer-events:none}
+.ttBuddy:focus-visible{outline:3px solid #0c56ca;outline-offset:2px}
+.ttBuddy.dragging{transition:none;cursor:grabbing;transform:scale(1.08);filter:drop-shadow(0 8px 10px #0e388644)}
+/* 语音对话开着时藏起来，关掉再出来（对话框 #ttTalk 由语音线 kit/talk.js 管）。 */
+body:has(#ttTalk) .ttBuddy{display:none}
+@media print{.ttBuddy{display:none}}

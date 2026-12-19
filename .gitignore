@@ -1,13 +1,17 @@
-.env*
+node_modules/
+private/
 *.db
 *.db-*
 *.sqlite*
+.env*
 *.pem
 *.key
 *.log
-private/
-node_modules/
-__pycache__/
-*.pyc
+
+# npm run build 生成
+city/index.html
+city/live.html
+city/mediate.html
+
 .DS_Store
 Thumbs.db

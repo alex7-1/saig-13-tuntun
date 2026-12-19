@@ -1,0 +1,25 @@
+/* 12 号授权设置、防护记录、问问豚豚（guard.js） */
+.guardPage .card{display:block}
+.guardField{padding:10px 0;border-bottom:1px solid #eef1f5}
+.guardField:last-child{border-bottom:0}
+.guardField input:not([type=checkbox]){margin-top:6px}
+.guardCheck{display:flex;align-items:center;gap:8px;font-weight:650;margin:0}
+.guardCheck small{font-weight:400;color:#8a5a00}
+.guardChips{display:flex;flex-wrap:wrap;gap:6px}
+.guardTag{display:inline-block;padding:3px 9px;border-radius:999px;background:#eef3fb;color:#24456e;font-size:13px;white-space:nowrap}
+.guardTag.warn{background:#fff3df;color:#8a4b00}
+.guardRow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #eef1f5;flex-wrap:wrap}
+.guardRow:last-child{border-bottom:0}
+.guardRow>span:first-child{min-width:0;overflow-wrap:anywhere}
+.guardQuote{margin:8px 0;padding:8px 10px;background:#f6f8fb;border-radius:10px;overflow-wrap:anywhere}
+.guardInline{display:flex;gap:8px;margin-top:10px}
+.guardInline input{flex:1;min-width:0}
+.guardChat{display:flex;flex-direction:column;gap:8px}
+.guardMsg{max-width:85%;padding:8px 11px;border-radius:14px;overflow-wrap:anywhere}
+.guardMsg small{display:block;color:#6b7686;font-size:12px}
+.guardMsg.me{align-self:flex-end;background:#0965db;color:#fff}
+.guardMsg.pig{align-self:flex-start;background:#f1f4f8}
+.guardChat[hidden]{display:none}
+.guardCheck{justify-content:flex-start;text-align:left;width:100%}
+.guardCheck input[type=checkbox]{width:20px;height:20px;min-height:0;flex:0 0 auto;margin:0;padding:0}
+.guardCheck small{margin-left:auto}

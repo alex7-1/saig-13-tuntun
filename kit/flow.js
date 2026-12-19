@@ -39,7 +39,7 @@ function matches(){
  return '<article class="box pick">'+top('同伴意向',tag('未冻结'))+select('askOnly','指定同伴',options,target)+ordered.filter(k=>!target||k===target).map(k=>{
   const p=circle?.partners[k],fresh=circleKey===draftKey()
   const hint=!fresh?'待核对':p?.reason||'可询问'
-  return '<div class="match">'+avatar(k)+'<div><b>'+esc(names[k])+'</b><p>信用 '+(p?.credit??'—')+(fresh&&p?.meters!=null?' · '+p.meters+' 米':'')+'</p>'+(p?.info?'<p>'+esc(p.info)+'</p>':'')+'</div>'+tag(hint,p?.reason?'warm':'')+'</div>'
+  return '<div class="match">'+avatar(k)+'<div><b>'+esc(names[k])+'<tt-companion hidden data-seat="'+k+'"></tt-companion></b><p>信用 '+(p?.credit??'—')+(fresh&&p?.meters!=null?' · '+p.meters+' 米':'')+'</p>'+(p?.info?'<p>'+esc(p.info)+'</p>':'')+'</div>'+tag(hint,p?.reason?'warm':'')+'</div>'
  }).join('')+'<p>先问报酬和时间，选定后再共享取送点。</p></article>'
 }
 function inboxBlock(){

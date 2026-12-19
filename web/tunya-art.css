@@ -1,0 +1,85 @@
+/* 豚伢原图是 8:9，眼睑与红晕相对图像定位。 */
+.ttMascot {
+ --tt-spring:cubic-bezier(.34,1.56,.64,1);
+ display:inline-block; position:relative; flex:0 1 auto; width:var(--tt-size,110px);
+ max-width:100%; aspect-ratio:1; vertical-align:middle; isolation:isolate;
+ touch-action:manipulation; user-select:none; -webkit-user-select:none;
+}
+.ttMascot span,.ttMascot i,.ttMascot img {display:block; pointer-events:none}
+.ttMascot::before {
+ content:""; position:absolute; left:20%; right:20%; bottom:0; height:10%; border-radius:50%;
+ background:radial-gradient(closest-side,#0d285a50,transparent); animation:ttShade 3.6s ease-in-out infinite;
+}
+.ttMascot .ttFloat {position:absolute; width:80%; left:10%; bottom:4%; aspect-ratio:8/9; animation:ttBob 3.6s ease-in-out infinite}
+.ttMascot .ttBody {position:absolute; inset:0; filter:drop-shadow(0 4px 5px #0e388638); transition:transform .28s var(--tt-spring)}
+.ttMascot .ttBody img {width:100%; height:100%; margin:0; border-radius:0; -webkit-user-drag:none}
+.ttMascot .ttLid {
+ position:absolute; width:15.5%; height:15%; border-radius:50%; transform:scaleY(0); transform-origin:50% 0;
+ background:radial-gradient(circle at 50% 30%,#8cc8f5,#6db6ee 70%); animation:ttBlink 5.3s linear infinite;
+}
+.ttMascot .ttLid.ttLeft {left:22.9%; top:31%}
+.ttMascot .ttLid.ttRight {left:61.5%; top:30.4%}
+.ttMascot .ttLid::after {
+ content:""; position:absolute; left:14%; right:14%; bottom:26%; height:34%;
+ border-bottom:2px solid #1b2b4a; border-radius:0 0 50% 50%;
+}
+.ttMascot .ttCheek {
+ position:absolute; top:47%; width:16%; height:7%; border-radius:50%; background:#ff788c8c;
+ filter:blur(3px); opacity:0; transition:opacity .22s;
+}
+.ttMascot .ttCheek.ttLeft {left:15%}
+.ttMascot .ttCheek.ttRight {right:15%}
+.ttMascot .ttMood {
+ display:none; position:absolute; top:9%; right:0; width:32%; height:20%; border-radius:40% / 60%;
+ gap:10%; align-items:center; justify-content:center; background:#fff; box-shadow:0 2px 7px #0d285a29;
+}
+.ttMascot .ttMood i {width:12%; height:19%; border-radius:50%; background:#0969ec; animation:ttDot 1.1s ease-in-out infinite}
+.ttMascot[data-state="thinking"] .ttMood,.ttMascot[data-state="listening"] .ttMood {display:flex}
+.ttMascot[data-state="thinking"] .ttBody {animation:ttSway 1.4s ease-in-out infinite}
+.ttMascot[data-state="listening"] .ttBody {transform:rotate(-5deg)}
+.ttMascot[data-state="listening"] .ttCheek {opacity:.72}
+.ttMascot[data-state="listening"] .ttMood i {width:10%; height:50%; border-radius:8px; background:#007b7b; animation:ttHear .66s ease-in-out infinite}
+/* 没听清：歪头，气泡里一个问号。 */
+.ttMascot[data-state="confused"] .ttMood {display:flex}
+.ttMascot[data-state="confused"] .ttMood i {display:none}
+.ttMascot[data-state="confused"] .ttMood::after {content:"?"; font:800 calc(var(--tt-size,80px) * .17)/1 system-ui,sans-serif; color:#e8590c}
+.ttMascot[data-state="confused"] .ttBody {transform:rotate(9deg)}
+.ttMascot .ttMood i:nth-child(2) {animation-delay:-.15s}
+.ttMascot .ttMood i:nth-child(3) {animation-delay:-.3s}
+.ttMascot .ttBubbles {position:absolute; inset:0; z-index:-1}
+.ttMascot .ttBubbles i {
+ position:absolute; width:8%; aspect-ratio:1; border-radius:50%; left:10%; top:46%; opacity:0;
+ border:1px solid #77caff; background:radial-gradient(circle at 35% 35%,#fff,#8cc8ff55 60%,transparent 70%);
+}
+.ttMascot .ttBubbles i:nth-child(2n) {left:83%}
+.ttMascot .ttBubbles i:nth-child(3),.ttMascot .ttBubbles i:nth-child(4) {top:36%; width:5%}
+.ttMascot .ttBubbles i:nth-child(5),.ttMascot .ttBubbles i:nth-child(6) {top:55%; width:11%}
+.ttMascot .ttBubbles i:nth-child(3n+1) {--tt-delay:.08s}
+.ttMascot .ttBubbles i:nth-child(3n+2) {--tt-delay:.15s}
+.ttMascot:active .ttBody {transform:scale(.92,.88) translateY(4%); transition-duration:.08s}
+.ttMascot:is(.ttBoing,[data-state="happy"]) .ttFloat {animation:ttJump .7s var(--tt-spring)}
+.ttMascot:is(.ttBoing,[data-state="happy"]) .ttLid {animation:ttSmile .7s ease}
+.ttMascot:is(.ttBoing,[data-state="happy"]) .ttLid::after {border-bottom:0; border-top:2px solid #1b2b4a; border-radius:50% 50% 0 0; bottom:auto; top:38%}
+.ttMascot:is(.ttBoing,[data-state="happy"]) .ttCheek {opacity:1}
+.ttMascot:is(.ttBoing,[data-state="happy"]) .ttBubbles i {animation:ttRise .55s ease-out var(--tt-delay,0s)}
+@keyframes ttBob {50% {transform:translateY(-5%)}}
+@keyframes ttShade {50% {transform:scaleX(.8);opacity:.6}}
+@keyframes ttBlink {0%,63%,67%,100% {transform:scaleY(0)} 64.5%,65.5% {transform:scaleY(1)}}
+@keyframes ttSmile {0%,100% {transform:scaleY(0)} 12%,85% {transform:scaleY(1)}}
+@keyframes ttJump {
+ 0%,100% {transform:translateY(0) scale(1)}
+ 20% {transform:translateY(4%) scale(1.12,.86)}
+ 45% {transform:translateY(-7%) scale(.92,1.1)}
+ 70% {transform:translateY(0) scale(1.06,.95)}
+}
+@keyframes ttSway {0%,100% {transform:rotate(-6deg)} 50% {transform:rotate(6deg)}}
+@keyframes ttDot {0%,80%,100% {opacity:.3} 40% {opacity:1; transform:translateY(-55%)}}
+@keyframes ttHear {0%,100% {transform:scaleY(.4)} 45% {transform:scaleY(1.26)}}
+@keyframes ttRise {0% {opacity:0} 20% {opacity:1} 100% {opacity:0; transform:translateY(-430%) scale(1.3)}}
+@media (prefers-reduced-motion:reduce) {
+ .ttMascot::before,.ttMascot * {animation:none !important; transition:none !important}
+ .ttMascot .ttBody {transform:none !important}
+}
+
+/* 本人装扮的豚豚（tunya-art.js 的 ttOwn）：装扮层铺满原图的位置，保留外层轻跳和状态。 */
+.ttMascot.ttOwn .ttBody .pwPet {width:100%; height:100%; font-size:12px}

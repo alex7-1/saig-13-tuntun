@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><!--theme--><script>(function(){var d=document.documentElement,k='saig-theme',q=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+function saved(){try{var v=localStorage.getItem(k);return v==='dark'||v==='light'?v:''}catch(e){return ''}}
+function apply(){var t=saved()||(q&&q.matches?'dark':'light');d.setAttribute('data-theme',t);d.style.colorScheme=t;
+var m=document.querySelector('meta[name="theme-color"]');if(m){if(!m.getAttribute('data-light'))m.setAttribute('data-light',m.getAttribute('content')||'');m.setAttribute('content',t==='dark'?'#0e1218':m.getAttribute('data-light'))}
+else if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});
+try{window.dispatchEvent(new CustomEvent('saig-theme',{detail:t}))}catch(e){}}
+window.SaigTheme={get:function(){return d.getAttribute('data-theme')||'light'},choice:function(){return saved()||'auto'},
+set:function(t){try{if(t==='dark'||t==='light')localStorage.setItem(k,t);else localStorage.removeItem(k)}catch(e){}apply()},
+toggle:function(){this.set(this.get()==='dark'?'light':'dark');return this.get()}};
+apply();if(q){var f=function(){if(!saved())apply()};q.addEventListener?q.addEventListener('change',f):q.addListener&&q.addListener(f)}
+window.addEventListener('storage',function(e){if(e.key===k)apply()})})();</script><!--/theme-->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
+<title>管理和调解 · 豚豚互助</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:clamp(24px,10vh,100px) 16px 40px;background:linear-gradient(145deg,#d7f4ea,#f2f6f4 70%);color:#10343a;font:15px/1.6 "Microsoft YaHei",system-ui,sans-serif}
+main,header,footer{max-width:450px;margin:auto}header{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-size:19px;font-weight:bold}header img{border-radius:12px}header small{margin-left:auto;color:#38716b;font-size:13px}
+main{padding:clamp(20px,6vw,32px);border-radius:25px;background:white;box-shadow:0 14px 45px #11443b0d}h1{margin:0 0 4px;font-size:26px}p{margin:0;color:#56716d;font-size:14px}label{font-weight:bold;display:block;margin:19px 0 6px}input,button{font:inherit;border-radius:13px}input{width:100%;height:52px;border:1px solid #cfe1dd;background:#f4f8f7;padding:0 14px;font-size:16px;color:#123f3a}input:focus{outline:2px solid #168b79}
+button{cursor:pointer;background:#007568;color:#fff;border:0;width:100%;min-height:50px;font-weight:bold}button:disabled{opacity:.6}.row{position:relative}.row input{padding-right:68px}.row button{position:absolute;right:0;top:0;width:64px;color:#006d60;background:transparent}#msg{font-size:14px;color:#9a4825;margin:10px 0;min-height:20px}a{color:#006e61;text-decoration:none;font-weight:bold}footer{text-align:center;margin-top:21px}#enter{display:block;padding:12px;border-radius:13px;background:#007568;color:white;text-align:center;margin-top:18px}#enter[hidden]{display:none}.keep{display:flex;align-items:center;gap:8px;font-weight:normal;margin:14px 0 0}.keep input{width:20px;height:20px;margin:0}.keepHint{font-size:12px;margin:2px 0 0 28px}
+body{color:#122441;background:linear-gradient(180deg,#d1e8ff,#f4f7fc 60%)}header small,p{color:#526780}#submit,#enter{background:linear-gradient(110deg,#ff9e17,#ff6518);border-radius:25px}a,.row button{color:#0965df}input:focus{outline-color:#0965df;border-color:#0965df}input{background:#f6f9ff;border-color:#d9e5f8}
+</style>
+<!--theme--><style>html[data-theme="dark"] body{background:linear-gradient(145deg,#0e201b,#0d1117 70%);color:#acd3da}
+html[data-theme="dark"] header small{color:#86c0b9}
+html[data-theme="dark"] main{background:#161a20;box-shadow:0 14px 45px rgba(17,68,59,0.051)}
+html[data-theme="dark"] p{color:#9bb8b4}
+html[data-theme="dark"] input{border:1px solid #2c3b38;background:#0f1319;color:#a4d2cb}
+html[data-theme="dark"] input:focus{outline:2px solid #168b79}
+html[data-theme="dark"] button{background:#007568;color:#ffffff;border:0}
+html[data-theme="dark"] .row button{color:#74c9b9;background:transparent}
+html[data-theme="dark"] #msg{color:#f49a76}
+html[data-theme="dark"] a{color:#73c9b9;text-decoration:none}
+html[data-theme="dark"] #enter{background:#007568;color:#ffffff}
+html[data-theme="dark"] body{color:#b9d1f7;background:linear-gradient(180deg,#13202e,#0e1319 60%)}
+html[data-theme="dark"] header small,html[data-theme="dark"] p{color:#9fb6d2}
+html[data-theme="dark"] #submit,html[data-theme="dark"] #enter{background:linear-gradient(110deg,#ff9e17,#ff6518)}
+html[data-theme="dark"] a,html[data-theme="dark"] .row button{color:#80b1fe}
+html[data-theme="dark"] input:focus{outline-color:#0965df;border-color:#0965df}
+html[data-theme="dark"] input{background:#10141a;border-color:#2c3544}
+</style><!--/theme--></head>
+<body>
+<header><img src="./small.png" width="38" height="38" alt="">豚豚互助<small>青年卡 · 比赛沙盒</small></header>
+<main>
+<h1>管理和调解</h1>
+<p id="hint">管理员和调解员从这里进</p>
+<form id="login" method="post" action="./">
+<label for="id">账号</label>
+<input id="id" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="管理员或调解员账号" maxlength="20" required>
+<label for="pw">密码</label>
+<div class="row"><input type="password" id="pw" autocomplete="current-password" maxlength="96" required placeholder="请输入密码"><button type="button" id="reveal">查看</button></div>
+<label class="keep"><input type="checkbox" id="remember" checked> 记住 30 天</label>
+<p class="keepHint">只在自己的手机或电脑上勾选。</p>
+<p role="alert" id="msg"></p>
+<button id="submit" type="submit">登录</button>
+</form>
+<a id="enter" href="./#admin" hidden>打开管理台</a>
+<noscript>请用支持脚本的浏览器登录。</noscript>
+</main>
+<footer><a href="./">返回青年卡</a></footer>
+<script>
+const get=id=>document.getElementById(id);
+// 旧链接 mediate.html 由 build.cjs 从本页生成，只把这里换成 '调解'，登录后直接打开调解板块。
+const goto='';
+const target='./'+(goto?'?desk='+encodeURIComponent(goto):'')+'#admin';
+const allowed=a=>!!(a&&(a.operator||a.mediator));
+let submitted=false;
+async function send(op,extra={}){
+ const r=await fetch('./api',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'X-TT13':'1','Content-Type':'application/json'},body:JSON.stringify({op,...extra}),signal:AbortSignal.timeout(12000)});
+ const result=await r.json();
+ if(result.err)throw new Error(result.err);
+ return result
+}
+function panel(){
+ get('login').hidden=true;get('enter').hidden=false;get('enter').href=target;get('hint').textContent='已登录，正在打开……';location.replace(target)
+}
+get('reveal').onclick=()=>{const p=get('pw');p.type=p.type==='password'?'text':'password';get('reveal').textContent=p.type==='password'?'查看':'隐藏'};
+get('login').addEventListener('submit',async e=>{
+ e.preventDefault();submitted=true;get('submit').disabled=true;get('msg').textContent='正在登录…';
+ try{
+  const result=await send('login',{login:get('id').value.trim(),password:get('pw').value,remember:get('remember').checked});
+  get('pw').value='';
+  if(!allowed(result.account)){get('msg').textContent='这里只给调解员和管理员用。';return}
+  panel()
+ }catch(e){get('msg').textContent=/^[\u4e00-\u9fa5]/.test(e.message)?e.message:'暂时连不上，请稍后重试。'}
+ finally{get('submit').disabled=false}
+});
+send('who').then(r=>{
+ if(submitted)return;
+ if(allowed(r.account))panel();
+ else if(r.account)get('hint').textContent='已登录普通账号。这里只给调解员和管理员用，用调解员或管理员账号登录会切换身份。';
+}).catch(()=>{if(!submitted)get('msg').textContent='网络暂时不可用，请稍后重试。'});
+</script>
+</body>
+</html>

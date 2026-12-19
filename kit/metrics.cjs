@@ -53,7 +53,7 @@ function read(q,session){
  if(l.at<now()){l.at=now()+60000;l.n=0}
  limits.set(uid,l)
  if(++l.n>120)denied(429)
- const admin=has('operators',uid)
+ const admin=has('operators',uid)||has('viewers',uid)
  if(q.op==='report'&&admin){
   const batch=[]
   for(const row of db.prepare('SELECT id,data FROM space ORDER BY id DESC').iterate())batch.push(cleanSpace(row,true))
@@ -105,7 +105,7 @@ const web=http.createServer(async(req,res)=>{
  const end=(code,data={})=>{res.writeHead(code,{'Content-Type':'application/json;charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(data))}
  if(req.url==='/health'&&req.method==='GET')return end(200,{ready:exists('space')&&exists('session')})
  const origin=req.headers.origin
- if(req.url!=='/saig/13/mobile/data'||req.method!=='POST'||req.headers['x-tt13']!=='1'||!(origin==='https://js-sfhy.com'||origin==='https://www.js-sfhy.com'||process.env.TEST_ORIGIN&&origin===process.env.TEST_ORIGIN))return end(403)
+ if(req.url!=='/saig/13/mobile/data'||req.method!=='POST'||req.headers['x-tt13']!=='1'||!(origin==='https://js-sfhy.com'||origin==='https://www.js-sfhy.com'||origin==='https://tuntun13.jidingding.cn'||process.env.TEST_ORIGIN&&origin===process.env.TEST_ORIGIN))return end(403)
  try{
   const slot=req.headers['x-tt13-pair']||''
   if(slot&&!/^[1-9]\d{0,14}[ab]$/.test(slot))return end(401)

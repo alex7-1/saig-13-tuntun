@@ -1,10 +1,12 @@
 let gps={until:0},mapped=false,pin=null,geoBusy=false,nextFix=0,geoTicket=0
-const androidPhone=/Android/i.test(navigator.userAgent)
+// 在微信小程序的 web-view 里：网页推送和安卓安装包都用不了（审核也不允许下载安装包），整组藏起来。
+const inMini=(()=>{try{if(/miniProgram/i.test(navigator.userAgent)||window.__wxjs_environment==='miniprogram'||/[?&]mp=1(&|$)/.test(location.search))sessionStorage.setItem('tt13mp','1');return sessionStorage.getItem('tt13mp')==='1'}catch{return /miniProgram/i.test(navigator.userAgent)}})()
+const androidPhone=/Android/i.test(navigator.userAgent)&&!inMini
 let androidLive=false,noticeEnabled=false,noticeKey='',workerReady=null,landmarks=[],selectedSite=''
 const applePhone=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
 const needsHome=()=>applePhone&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches
 const geoOn=()=>gps.until>now()
-const canPush=()=>isSecureContext&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&!needsHome()
+const canPush=()=>!inMini&&isSecureContext&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&!needsHome()
 function resetPhone(){
  gps={until:0};mapped=false;pin=null;geoTicket++;androidLive=false;noticeEnabled=false;noticeKey='';landmarks=[];selectedSite=''
 }
@@ -21,22 +23,24 @@ function asFix(p){
  if(age>60000||age< -3000)throw Error('定位已过期，请重新获取。')
  return {lat:p.lat,lng:p.lng,accuracy:p.accuracy,age:Math.max(0,age)}
 }
-const phoneRow=()=>'<div class="deviceRow">'+btn('locate',ic('pin',18)+'<span>'+(geoOn()?'定位中 · '+fmt(gps.until).slice(-5)+' 止':'开启定位')+'</span>'+chevron,geoOn()?'live':'')+btn('alerts',ic('bell',17)+(androidLive||noticeEnabled?'提醒已开':'锁屏提醒')+chevron,androidLive||noticeEnabled?'live':'')+'</div>'
+const mapSummary=()=>geoOn()&&gps.amap?'<div class="mapSummary">'+ic('pin',15)+'<span>'+esc(gps.area?'高德地图 · '+gps.area:'高德暂不可用，已用手机定位')+'</span></div>':''
+const phoneRow=()=>'<div class="deviceRow">'+btn('locate',ic('pin',18)+'<span>'+(geoOn()?'定位中':'开启定位')+'</span>',geoOn()?'live':'')+(inMini?'':btn('alerts',ic('bell',17)+(androidLive||noticeEnabled?'提醒已开':'锁屏提醒'),androidLive||noticeEnabled?'live':''))+toneButton()+'</div>'+mapSummary()
+const amapChoice='<p>选「高德定位」，本次坐标会发给高德查询所在区域。选「仅用手机」不发给高德。</p>'
 function geoPanel(){
- pop('geo','接单定位','<div class="deviceInfo"><b>'+(geoOn()?'已开启至 '+fmt(gps.until).slice(-5):'附近优先')+'</b><p>开启后，豚豚用手机定位计算到取件点的直线距离。其他同学看不到坐标。</p><p>位置只在内存保留 15 分钟。前台定时更新，锁屏后用最近有效位置。</p></div>'+
-  (geoOn()?'<div class="buttons">'+btn('gps:off','停止定位')+btn('gps:on','再开15分钟','primary')+'</div>':btn('gps:on','同意定位','primary wide')))
+ pop('geo','接单定位','<div class="deviceInfo"><b>'+(geoOn()?'已开启至 '+fmt(gps.until).slice(-5):'附近优先')+'</b>'+mapSummary()+'<p>豚豚用手机定位计算到取件点的直线距离。其他同学看不到你的位置。</p><p>本站在内存保留位置 15 分钟，前台更新。锁屏后用最近一次有效定位。</p>'+amapChoice+'</div>'+
+  '<div class="buttons">'+btn('gps:on','仅用手机')+btn('gps:map','高德定位','primary')+'</div>'+(geoOn()?btn('gps:off','停止定位','soft wide'):''))
 }
-async function changeGPS(command){
+async function changeGPS(command,amap=false){
  const epoch=stamp,ticket=++geoTicket
  const p=command==='stop'?null:await locateOnce()
  if(ticket!==geoTicket||epoch!==stamp||!account)return
- const state=await request('locate',{sid:space,command,consent:command==='start',...(p?{fix:asFix(p)}:{})})
+ const state=await request('locate',{sid:space,command,consent:command==='start',amap,...(p?{fix:asFix(p)}:{})})
  if(ticket!==geoTicket||epoch!==stamp)return
  gps=state;nextFix=Date.now()+45000
  if(command!=='refresh'){
   await availability()
   if(epoch!==stamp)return
-  closeSheet();render();notify(command==='stop'?'接单定位已关闭。':'定位已开启，有效 15 分钟。')
+  closeSheet();render();notify(command==='stop'?'接单定位已关闭。':amap&&!gps.area?'高德暂不可用，手机定位已开启。':'定位已开启，有效 15 分钟。')
  }
 }
 async function refreshFix(){
@@ -57,19 +61,24 @@ async function refreshFix(){
 function pickupBlock(d){
  const here=pin&&pin.name===d.from&&Date.now()-pin.at<60000
  const ready=mapped&&loadedFor===d.from
- const info=here?'本单已用现场定位':ready?'已登记公共取件点':'未登记坐标 · 按演练点排序'
- return '<div class="pickupGeo"><div class="between"><small>'+info+'</small>'+btn(here?'unpin':'pinHere',here?'撤销定位':'我在取件点','link')+'</div><p>真实定位按直线距离计算，300 米内优先 15 秒。附近无人时直接公开。</p></div>'
+ const info=here?(pin.area?'高德地图 · '+pin.area:pin.amap?'高德暂不可用，已用手机定位':'本单已用现场定位'):ready?'已登记公共取件点':'未登记坐标 · 按演练点排序'
+ return '<div class="pickupGeo"><div class="between"><small>'+esc(info)+'</small>'+btn(here?'unpin':'pinHere',here?'撤销定位':'我在取件点','link')+'</div><p>真实定位按直线距离计算，300 米内优先 15 秒。附近无人时直接公开。</p></div>'
 }
 async function pinHere(){
  detailsForm()
  if(!draft?.from)throw Error('请先选择取件点。')
- pop('here','本次取件点','<p>请确认你就在「'+esc(draft.from)+'」。仅本单使用当前位置配对，抢到或到期后删除。请在公共场所使用。</p>'+btn('fixHere','同意定位','primary wide'))
+ pop('here','本次取件点','<p>请确认你就在「'+esc(draft.from)+'」。仅本单使用当前位置配对，抢到或到期后删除。请在公共场所使用。</p>'+amapChoice+'<div class="buttons">'+btn('fixHere','仅用手机')+btn('fixMap','高德定位','primary')+'</div>')
 }
-async function fixHere(){
+async function fixHere(amap=false){
  const epoch=stamp,site=draft.from
  const p=await locateOnce()
  if(epoch!==stamp||modal!=='here'||draft?.from!==site)return
- pin={...p,name:site};closeSheet();render();notify('已定位，请在一分钟内确认。')
+ let area=''
+ if(amap){
+  try{area=(await request('mapPickup',{sid:space,amap:true,consent:true,fix:asFix(p)})).area||''}catch{}
+  if(epoch!==stamp||modal!=='here'||draft?.from!==site)return
+ }
+ pin={...p,name:site,amap,area};closeSheet();render();notify('已定位，请在一分钟内确认。')
 }
 async function adminSites(){
  const r=await request('landmarks',{command:'list'})
@@ -132,11 +141,11 @@ async function androidPanel(command='androidState'){
   '<div class="androidOptions">'+btn('webAlerts','网页提醒','link')+(link?btn('androidDrop','取消连接','link'):state.paired?btn('android','刷新状态','link'):'')+'</div>')
 }
 function notifyPanel(){
- const tips=needsHome()?'在苹果手机上，用 Safari 浏览器打开，点分享，再选“添加到主屏幕”。从桌面图标进入后开启提醒。':
+ const tips=inMini?'小程序里暂不支持锁屏提醒。':needsHome()?'在苹果手机上，用 Safari 浏览器打开，点分享，再选“添加到主屏幕”。从桌面图标进入后开启提醒。':
   !canPush()?'当前浏览器不支持锁屏推送。请用支持网页通知的系统浏览器打开。':
   Notification.permission==='denied'?'通知已被阻止。请在手机和浏览器设置中允许本站通知，再重新打开。':''
  pop('alerts','锁屏提醒','<div class="deviceInfo"><b>'+(noticeEnabled?'本机已开启':'有新单时提醒我')+'</b><p>只提示有新单，不显示姓名、物品和地点。退出账号或登录到期后停止。</p><p>'+(tips||'需允许手机在锁屏显示通知。是否送达取决于浏览器、网络和系统设置。')+'</p></div>'+
- (noticeEnabled?'<div class="buttons">'+btn('pushOff','关闭提醒')+btn('pushTest','测试提醒','primary')+'</div>':tips?'':btn('pushOn','允许提醒','primary wide'))+(applePhone?'':btn('android','安卓直连','soft wide')))
+ (noticeEnabled?'<div class="buttons">'+btn('pushOff','关闭提醒')+btn('pushTest','测试提醒','primary')+'</div>':tips?'':btn('pushOn','允许提醒','primary wide'))+(applePhone||inMini?'':btn('android','安卓直连','soft wide')))
 }
 async function changePush(enable){
  const epoch=stamp
@@ -176,16 +185,16 @@ if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('messag
 async function phoneAction(k,a){
  switch(k){
  case 'locate':return geoPanel()
- case 'gps':return changeGPS(a==='on'?'start':'stop')
+ case 'gps':return changeGPS(a==='off'?'stop':'start',a==='map')
  case 'pinHere':return pinHere()
- case 'fixHere':return fixHere()
+ case 'fixHere':case 'fixMap':return fixHere(k==='fixMap')
  case 'unpin':pin=null;render();return
  case 'sites':return adminSites()
  case 'markSite':case 'eraseSite':return popConfirm('site','确认'+(k==='markSite'?'登记':'移除'),' <p>'+esc(selectedSite)+' · '+(k==='markSite'?'我已到达该公共地点，同意登记当前位置。':'停止使用此地点的坐标。')+'</p>',k==='markSite'?'siteSave':'siteErase',k==='markSite'?'同意定位':'确认移除')
  case 'siteSave':case 'siteErase':return changeSite(k==='siteSave')
  case 'alerts':if(androidPhone)return androidPanel()
  case 'webAlerts':await readDevice().catch(()=>{});notifyPanel();return
- case 'android':return androidPanel()
+ case 'android':return inMini?notifyPanel():androidPanel()
  case 'androidPair':return androidPanel('androidPair')
  case 'androidCopy':{
   const value=document.getElementById('ttPair')?.textContent
